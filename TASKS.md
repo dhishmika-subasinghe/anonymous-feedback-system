@@ -99,10 +99,10 @@ Design patterns to apply and justify (need ≥ 3): **Factory** (QuestionFactory)
 Owner tags come from Worksheet B (G55 … G78). Take the ones assigned to you; the rest show what you depend on.
 
 ### Phase 0 – Foundation (Nov 30 – Dec 1)
-- [ ] **T01** Create GitHub repo, README skeleton, `.gitignore`, branch rules · *G55/G70* · `chore: initial repo`
-- [ ] **T02** Maven `pom.xml` with Spring Boot, Thymeleaf, JDBC, H2, JUnit, JaCoCo; "Hello" page runs · *G70*
-- [ ] **T03** Create package structure above (empty `package-info.java`) · *G57*
-- [ ] **T04** `application.properties` + `application-example.properties`, `ConfigLoader` · *G70*
+- [x] **T01** Create GitHub repo, README skeleton, `.gitignore`, branch rules · *G55/G70* · `chore: initial repo`
+- [x] **T02** Maven `pom.xml` with Spring Boot, Thymeleaf, JDBC, H2, JUnit, JaCoCo; "Hello" page runs · *G70*
+- [x] **T03** Create package structure above (empty `package-info.java`) · *G57*
+- [x] **T04** `application.properties` + `application-example.properties`, `ConfigLoader` · *G70*
 - [ ] **T05** GitHub Issues for T01–T60, project board, `docs/sprints/sprint-1.md` · *G55*
 - [ ] **T06** Enums and exceptions: `ReportStatus`, `DeliveryStatus`, all custom exceptions · *G57*
 - [ ] **T07** Shared interfaces: `SessionClosedListener`, `AnalysisStrategy`, `ReportGenerator`, `NotificationService` · *G57*
@@ -133,7 +133,7 @@ Owner tags come from Worksheet B (G55 … G78). Take the ones assigned to you; t
 ### Phase 4 – Admin panel (Dec 7 – 9)
 - [ ] **T25** `ModuleService`, `LecturerService` (incl. LIC email) · *G58*
 - [ ] **T26** `AdminController` + pages: modules, lecturers, semesters · *G58*
-- [ ] **T27** `QuestionService` (add, edit, deactivate, assign to session) + pages · *G58*
+- [x] **T27** `QuestionService` (add, edit, deactivate, assign to session comes with T28) + pages · *G58*
 - [ ] **T28** `SessionService`, `SessionScheduler` (open/close windows, manual close, notify `SessionClosedListener`), enrolment + min-response settings + pages · *G58*
 
 ### Phase 5 – Student side (Dec 7 – 10)
