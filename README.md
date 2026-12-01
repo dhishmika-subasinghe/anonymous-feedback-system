@@ -27,4 +27,4 @@ See `application-example.properties`.
 See `docs/` and `TASKS.md`.
 
 ## AI-use declaration
-(Record here what AI tools were used and for what; copied into the group report.)
+(Claude (Anthropic) was used as a learning aid for T27: help designing and writing the Question model, QuestionService, admin pages and tests. I reviewed and ran the code myself.)
