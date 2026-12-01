@@ -1,0 +1,30 @@
+# Anonymous Student Feedback System
+
+EC2943 Object Oriented Programming semester project - SLIIT Faculty of Engineering.
+Students give anonymous module feedback via link/QR; the system analyses it, produces a PDF
+report, the Dean approves it, and it is emailed to the Lecturer in Charge.
+
+## Requirements
+- Java 17+
+- Maven 3.9+
+
+## Build and run
+```
+mvn clean test
+mvn spring-boot:run
+```
+Open http://localhost:8080
+
+## Configuration
+Edit `src/main/resources/application.properties` (database path, minimum responses).
+SMTP credentials go in `application-local.properties` (git-ignored, never commit).
+See `application-example.properties`.
+
+## Default test accounts
+(added in T24)
+
+## Documents
+See `docs/` and `TASKS.md`.
+
+## AI-use declaration
+(Record here what AI tools were used and for what; copied into the group report.)

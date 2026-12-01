@@ -1,0 +1,11 @@
+target/
+data/
+*.db
+*.mv.db
+*.trace.db
+reports/
+application-local.properties
+.idea/
+*.iml
+.vscode/
+.DS_Store
