@@ -13,7 +13,7 @@ report, the Dean approves it, and it is emailed to the Lecturer in Charge.
 mvn clean test
 mvn spring-boot:run
 ```
-Open http://localhost:8080
+Open http://localhost:8081
 
 ## Configuration
 Edit `src/main/resources/application.properties` (database path, minimum responses).
