@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sessions - Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<main class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Feedback sessions</h1>
+    <a class="btn btn-primary" th:href="@{/admin/sessions/new}">Schedule session</a>
+  </div>
+
+  <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
+  <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>#</th><th>Module</th><th>Lecturer</th><th>Semester</th><th>Opens</th><th>Closes</th>
+          <th>Enrolment</th><th>Min. responses</th><th>Questions</th><th>Status</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:if="${#lists.isEmpty(sessions)}">
+          <td colspan="11" class="text-muted text-center">No sessions yet. Click "Schedule session".</td>
+        </tr>
+        <tr th:each="s : ${sessions}">
+          <td th:text="${s.id}">1</td>
+          <td><span th:text="${s.moduleCode}">EC2943</span><br><small class="text-muted" th:text="${s.moduleName}">Name</small></td>
+          <td><span th:text="${s.lecturerName}">Lecturer</span><br><small class="text-muted" th:text="${s.lecturerEmail}">mail</small></td>
+          <td th:text="${s.semester}">Y2S1</td>
+          <td th:text="${#temporals.format(s.openAt, 'yyyy-MM-dd HH:mm')}">open</td>
+          <td th:text="${#temporals.format(s.closeAt, 'yyyy-MM-dd HH:mm')}">close</td>
+          <td th:text="${s.enrolment}">60</td>
+          <td th:text="${s.minResponses}">5</td>
+          <td th:text="${s.questionCount}">8</td>
+          <td>
+            <span class="badge" th:text="${s.status}"
+                  th:classappend="${s.status.name() == 'OPEN'} ? 'bg-success' : (${s.status.name() == 'SCHEDULED'} ? 'bg-primary' : 'bg-secondary')">SCHEDULED</span>
+          </td>
+          <td>
+            <form method="post" th:if="${s.status.name() == 'OPEN'}"
+                  th:action="@{/admin/sessions/{id}/close(id=${s.id})}">
+              <button class="btn btn-sm btn-outline-danger" type="submit">Close now</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-muted small">Sessions open and close automatically (checked every minute). Reload the page to see the new status.</p>
+  <a th:href="@{/}">Back to home</a>
+</main>
+</body>
+</html>

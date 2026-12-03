@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schedule session - Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<main class="container py-4" style="max-width: 720px;">
+  <h1 class="h4 mb-3">Schedule feedback session</h1>
+
+  <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+  <form method="post" th:action="@{/admin/sessions}">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label" for="moduleCode">Module code</label>
+        <input class="form-control" id="moduleCode" name="moduleCode" th:value="${form['moduleCode']}">
+      </div>
+      <div class="col-md-8">
+        <label class="form-label" for="moduleName">Module name</label>
+        <input class="form-control" id="moduleName" name="moduleName" th:value="${form['moduleName']}">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="lecturerName">Lecturer in charge</label>
+        <input class="form-control" id="lecturerName" name="lecturerName" th:value="${form['lecturerName']}">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="lecturerEmail">Lecturer email</label>
+        <input class="form-control" id="lecturerEmail" name="lecturerEmail" th:value="${form['lecturerEmail']}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="semester">Semester</label>
+        <input class="form-control" id="semester" name="semester" placeholder="Y2S1 2026" th:value="${form['semester']}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="openAt">Opens</label>
+        <input class="form-control" type="datetime-local" id="openAt" name="openAt" th:value="${form['openAt']}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="closeAt">Closes</label>
+        <input class="form-control" type="datetime-local" id="closeAt" name="closeAt" th:value="${form['closeAt']}">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="enrolment">Enrolment (number of students)</label>
+        <input class="form-control" type="number" min="1" id="enrolment" name="enrolment" th:value="${form['enrolment']}">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="minResponses">Minimum responses for a report</label>
+        <input class="form-control" type="number" min="1" id="minResponses" name="minResponses" th:value="${form['minResponses']}">
+      </div>
+    </div>
+
+    <div class="mt-4 mb-3">
+      <label class="form-label">Questions for this session</label>
+      <div class="text-muted" th:if="${#lists.isEmpty(questions)}">
+        No active questions. <a th:href="@{/admin/questions/new}">Add questions first</a>.
+      </div>
+      <div class="form-check" th:each="q : ${questions}">
+        <input class="form-check-input" type="checkbox" name="questionIds"
+               th:id="'q' + ${q.id}" th:value="${q.id}"
+               th:checked="${#lists.contains(selectedIds, q.id)}">
+        <label class="form-check-label" th:for="'q' + ${q.id}" th:text="${q.text + ' (' + q.type + ')'}">Question</label>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Schedule</button>
+    <a class="btn btn-link" th:href="@{/admin/sessions}">Cancel</a>
+  </form>
+</main>
+</body>
+</html>
