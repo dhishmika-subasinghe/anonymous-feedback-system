@@ -7,7 +7,7 @@ import com.sliit.feedback.domain.question.TextQuestion;
 import com.sliit.feedback.exception.ValidationException;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
+import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -44,8 +44,8 @@ class QuestionTest {
     @Test
     void multipleChoiceNeedsTwoOptionsAndChecksAnswer() {
         assertThrows(ValidationException.class,
-                () -> new MultipleChoiceQuestion("Workload?", true, List.of("Light")));
-        Question q = new MultipleChoiceQuestion("Workload?", true, List.of("Light", "Heavy"));
+                () -> new MultipleChoiceQuestion("Workload?", true, Arrays.asList("Light")));
+        Question q = new MultipleChoiceQuestion("Workload?", true, Arrays.asList("Light", "Heavy"));
         assertDoesNotThrow(() -> q.validateAnswer("Heavy"));
         assertThrows(ValidationException.class, () -> q.validateAnswer("Medium"));
     }
