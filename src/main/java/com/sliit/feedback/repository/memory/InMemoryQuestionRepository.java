@@ -5,37 +5,45 @@ import com.sliit.feedback.repository.QuestionRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.Optional;
 
-/**
- * Temporary storage in memory (lost when the app stops). It will be replaced by a
- * JDBC repository when the database layer is ready.
- */
+/** Keeps the questions in a list in memory. The data is lost when the program stops. */
 @Repository
 public class InMemoryQuestionRepository implements QuestionRepository {
 
-    private final Map<Long, Question> store = new LinkedHashMap<>();
+    private List<Question> questions = new ArrayList<>();
     private long nextId = 1;
 
     @Override
     public synchronized Question save(Question question) {
         if (question.getId() == 0) {
-            question.setId(nextId++);
+            // new question: give it an id and add it to the list
+            question.setId(nextId);
+            nextId++;
+            questions.add(question);
+        } else {
+            // old question: replace the one that has the same id
+            for (int i = 0; i < questions.size(); i++) {
+                if (questions.get(i).getId() == question.getId()) {
+                    questions.set(i, question);
+                }
+            }
         }
-        store.put(question.getId(), question);
         return question;
     }
 
     @Override
-    public synchronized Optional<Question> findById(long id) {
-        return Optional.ofNullable(store.get(id));
+    public synchronized Question findById(long id) {
+        for (Question question : questions) {
+            if (question.getId() == id) {
+                return question;
+            }
+        }
+        return null;   // not found
     }
 
     @Override
     public synchronized List<Question> findAll() {
-        return new ArrayList<>(store.values());
+        return new ArrayList<>(questions);   // a copy
     }
 }

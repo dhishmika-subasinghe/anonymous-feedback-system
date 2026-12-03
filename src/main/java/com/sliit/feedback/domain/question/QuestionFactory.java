@@ -2,40 +2,47 @@ package com.sliit.feedback.domain.question;
 
 import com.sliit.feedback.exception.ValidationException;
 
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Factory pattern: the rest of the program asks for a question by type name and
- * does not need to know which subclass is created.
+ * Factory pattern: other classes just say the type name ("RATING", "TEXT" ...)
+ * and this class creates the correct object. They do not need to know
+ * which child class is used.
  */
-public final class QuestionFactory {
+public class QuestionFactory {
 
-    private QuestionFactory() {
-    }
-
-    /**
-     * @param type        RATING, MULTIPLE_CHOICE or TEXT
-     * @param optionsText options separated by commas or new lines (only used for MULTIPLE_CHOICE)
-     * @throws ValidationException if the type is unknown or the data is invalid
-     */
     public static Question create(String type, String text, boolean mandatory, String optionsText) {
-        String t = type == null ? "" : type.trim().toUpperCase();
-        return switch (t) {
-            case "RATING" -> new RatingQuestion(text, mandatory);
-            case "MULTIPLE_CHOICE" -> new MultipleChoiceQuestion(text, mandatory, parseOptions(optionsText));
-            case "TEXT" -> new TextQuestion(text, mandatory);
-            default -> throw new ValidationException("Unknown question type: " + type);
-        };
+        if (type == null) {
+            throw new ValidationException("Question type is required");
+        }
+
+        String t = type.trim().toUpperCase();
+
+        if (t.equals("RATING")) {
+            return new RatingQuestion(text, mandatory);
+        } else if (t.equals("TEXT")) {
+            return new TextQuestion(text, mandatory);
+        } else if (t.equals("MULTIPLE_CHOICE")) {
+            return new MultipleChoiceQuestion(text, mandatory, splitOptions(optionsText));
+        } else {
+            throw new ValidationException("Unknown question type: " + type);
+        }
     }
 
-    private static List<String> parseOptions(String optionsText) {
+    /** Turns "Light, Heavy" (or one option per line) into a list of options. */
+    private static List<String> splitOptions(String optionsText) {
+        List<String> result = new ArrayList<>();
         if (optionsText == null) {
-            return List.of();
+            return result;
         }
-        return Arrays.stream(optionsText.split("[,\\n]"))
-                .map(String::trim)
-                .filter(s -> !s.isEmpty())
-                .toList();
+        String[] parts = optionsText.split("[,\n]");
+        for (String part : parts) {
+            String option = part.trim();
+            if (!option.isEmpty()) {
+                result.add(option);
+            }
+        }
+        return result;
     }
 }

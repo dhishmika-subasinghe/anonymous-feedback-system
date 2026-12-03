@@ -2,13 +2,14 @@ package com.sliit.feedback;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 /**
- * Entry point of the Anonymous Student Feedback System.
+ * Start of the program. Spring Boot starts the web server from here.
+ * @EnableScheduling lets the SessionScheduler run every minute.
  */
 @SpringBootApplication
-@ConfigurationPropertiesScan
+@EnableScheduling
 public class FeedbackApplication {
 
     public static void main(String[] args) {

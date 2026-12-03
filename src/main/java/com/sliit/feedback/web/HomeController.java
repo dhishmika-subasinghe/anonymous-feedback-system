@@ -5,7 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
-/** Temporary landing page that proves the web layer and configuration work. */
+/** Temporary home page. It shows that the web page and the settings file work. */
 @Controller
 public class HomeController {
 
@@ -17,7 +17,7 @@ public class HomeController {
 
     @GetMapping("/")
     public String home(Model model) {
-        model.addAttribute("minResponses", settings.minResponses());
+        model.addAttribute("minResponses", settings.getMinResponses());
         return "index";
     }
 }
