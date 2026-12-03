@@ -3,57 +3,33 @@ package com.sliit.feedback.domain.question;
 import com.sliit.feedback.exception.ValidationException;
 
 /**
- * A question on the feedback form. This is the parent class: every question has
- * text, a mandatory flag and an active flag. Each question TYPE (rating, multiple
- * choice, free text) decides for itself what a valid answer looks like.
+ * Parent class of all questions on the feedback form.
+ * It is abstract, so we can never write "new Question(...)".
+ * We only create its children: RatingQuestion, MultipleChoiceQuestion, TextQuestion.
+ *
+ * OOP used here:
+ *  - Encapsulation: the fields are private, we use getters and setters.
+ *  - Abstraction: the three abstract methods have no body, every child writes its own.
  */
 public abstract class Question {
 
-    private static final int MAX_TEXT_LENGTH = 300;
+    private long id;            // 0 means "not saved yet"
+    private String text;        // the question itself
+    private boolean mandatory;  // true = the student must answer
+    private boolean active;     // false = hidden from new sessions
 
-    private long id;                 // 0 = not saved yet
-    private String text;
-    private boolean mandatory;
-    private boolean active = true;   // deactivated questions are hidden from new sessions
-
-    /**
-     * @param text      the question text (must not be empty)
-     * @param mandatory true if the student must answer it
-     */
-    protected Question(String text, boolean mandatory) {
-        setText(text);
+    public Question(String text, boolean mandatory) {
+        setText(text);          // uses the setter so the text is checked
         this.mandatory = mandatory;
+        this.active = true;
     }
 
-    /** @return the type name shown in the admin page, e.g. RATING */
+    // each child class must write these three methods (polymorphism)
     public abstract String getType();
 
-    /** @return a short description of the answer format, shown in the admin page */
     public abstract String getDetails();
 
-    /**
-     * Checks a student's answer. Every subclass has its own rule (polymorphism).
-     *
-     * @param answer the raw answer from the form (may be null or empty for optional questions)
-     * @throws ValidationException if the answer is not acceptable
-     */
     public abstract void validateAnswer(String answer);
-
-    /**
-     * Shared helper for subclasses.
-     *
-     * @return true if the answer is empty AND the question is optional (nothing more to check)
-     * @throws ValidationException if the answer is empty but the question is mandatory
-     */
-    protected boolean isEmptyOptional(String answer) {
-        if (answer == null || answer.isBlank()) {
-            if (mandatory) {
-                throw new ValidationException("This question is required");
-            }
-            return true;
-        }
-        return false;
-    }
 
     public long getId() {
         return id;
@@ -67,13 +43,13 @@ public abstract class Question {
         return text;
     }
 
-    /** Validated setter: text cannot be empty or longer than 300 characters. */
+    /** Setter with a check: the text cannot be empty or too long. */
     public void setText(String text) {
-        if (text == null || text.isBlank()) {
+        if (text == null || text.trim().isEmpty()) {
             throw new ValidationException("Question text must not be empty");
         }
-        if (text.trim().length() > MAX_TEXT_LENGTH) {
-            throw new ValidationException("Question text must be at most " + MAX_TEXT_LENGTH + " characters");
+        if (text.trim().length() > 300) {
+            throw new ValidationException("Question text must be at most 300 characters");
         }
         this.text = text.trim();
     }
@@ -90,7 +66,7 @@ public abstract class Question {
         return active;
     }
 
-    /** Hides the question from future sessions (we never delete, old reports still need it). */
+    /** We never delete a question (old reports need it). We only hide it. */
     public void deactivate() {
         this.active = false;
     }

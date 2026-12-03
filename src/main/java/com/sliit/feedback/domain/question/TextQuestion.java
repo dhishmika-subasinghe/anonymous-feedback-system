@@ -2,10 +2,8 @@ package com.sliit.feedback.domain.question;
 
 import com.sliit.feedback.exception.ValidationException;
 
-/** A free-text comment question. */
+/** A question where the student writes a free comment. */
 public class TextQuestion extends Question {
-
-    public static final int MAX_LENGTH = 1000;
 
     public TextQuestion(String text, boolean mandatory) {
         super(text, mandatory);
@@ -18,16 +16,20 @@ public class TextQuestion extends Question {
 
     @Override
     public String getDetails() {
-        return "Free text (max " + MAX_LENGTH + " characters)";
+        return "Free text (max 1000 characters)";
     }
 
     @Override
     public void validateAnswer(String answer) {
-        if (isEmptyOptional(answer)) {
+        if (answer == null || answer.trim().isEmpty()) {
+            if (isMandatory()) {
+                throw new ValidationException("This question is required");
+            }
             return;
         }
-        if (answer.length() > MAX_LENGTH) {
-            throw new ValidationException("Comment must be at most " + MAX_LENGTH + " characters");
+
+        if (answer.length() > 1000) {
+            throw new ValidationException("Comment must be at most 1000 characters");
         }
     }
 }

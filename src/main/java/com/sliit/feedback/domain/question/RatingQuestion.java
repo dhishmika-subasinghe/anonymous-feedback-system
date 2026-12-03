@@ -2,14 +2,11 @@ package com.sliit.feedback.domain.question;
 
 import com.sliit.feedback.exception.ValidationException;
 
-/** A question answered with a whole number from 1 to 5. */
+/** A question that is answered with a number from 1 to 5. Child of Question (inheritance). */
 public class RatingQuestion extends Question {
 
-    public static final int MIN = 1;
-    public static final int MAX = 5;
-
     public RatingQuestion(String text, boolean mandatory) {
-        super(text, mandatory);
+        super(text, mandatory);   // the parent constructor does the common work
     }
 
     @Override
@@ -19,22 +16,30 @@ public class RatingQuestion extends Question {
 
     @Override
     public String getDetails() {
-        return "Rating " + MIN + " to " + MAX;
+        return "Rating 1 to 5";
     }
 
     @Override
     public void validateAnswer(String answer) {
-        if (isEmptyOptional(answer)) {
+        // empty answer: fine if the question is optional, error if it is mandatory
+        if (answer == null || answer.trim().isEmpty()) {
+            if (isMandatory()) {
+                throw new ValidationException("This question is required");
+            }
             return;
         }
+
+        // the answer must be a whole number
         int value;
         try {
             value = Integer.parseInt(answer.trim());
         } catch (NumberFormatException e) {
-            throw new ValidationException("Rating must be a whole number from " + MIN + " to " + MAX);
+            throw new ValidationException("Rating must be a whole number from 1 to 5");
         }
-        if (value < MIN || value > MAX) {
-            throw new ValidationException("Rating must be between " + MIN + " and " + MAX);
+
+        // and it must be between 1 and 5
+        if (value < 1 || value > 5) {
+            throw new ValidationException("Rating must be between 1 and 5");
         }
     }
 }
