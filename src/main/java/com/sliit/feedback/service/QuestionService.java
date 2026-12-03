@@ -6,11 +6,12 @@ import com.sliit.feedback.exception.QuestionNotFoundException;
 import com.sliit.feedback.repository.QuestionRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Business rules for the question set (FR8): add, edit, deactivate.
- * Assigning questions to a session will be added in T28.
+ * The rules for managing questions: add, edit, deactivate (FR8).
+ * It uses the QuestionRepository interface to save and load.
  */
 @Service
 public class QuestionService {
@@ -21,13 +22,13 @@ public class QuestionService {
         this.repository = repository;
     }
 
-    /** Creates and saves a new question. */
+    /** Creates a new question and saves it. */
     public Question add(String type, String text, boolean mandatory, String optionsText) {
         Question question = QuestionFactory.create(type, text, mandatory, optionsText);
         return repository.save(question);
     }
 
-    /** Changes the text and mandatory flag of an existing question. */
+    /** Changes the text and the mandatory setting of a question. */
     public Question edit(long id, String newText, boolean mandatory) {
         Question question = getById(id);
         question.setText(newText);
@@ -35,22 +36,34 @@ public class QuestionService {
         return repository.save(question);
     }
 
-    /** Deactivates a question (it is kept, but not used in new sessions). */
+    /** Hides a question from new sessions. */
     public void deactivate(long id) {
         Question question = getById(id);
         question.deactivate();
         repository.save(question);
     }
 
+    /** Finds a question or throws QuestionNotFoundException. */
     public Question getById(long id) {
-        return repository.findById(id).orElseThrow(() -> new QuestionNotFoundException(id));
+        Question question = repository.findById(id);
+        if (question == null) {
+            throw new QuestionNotFoundException(id);
+        }
+        return question;
     }
 
     public List<Question> listAll() {
         return repository.findAll();
     }
 
+    /** Only the questions that are still active. */
     public List<Question> listActive() {
-        return repository.findAll().stream().filter(Question::isActive).toList();
+        List<Question> result = new ArrayList<>();
+        for (Question question : repository.findAll()) {
+            if (question.isActive()) {
+                result.add(question);
+            }
+        }
+        return result;
     }
 }
