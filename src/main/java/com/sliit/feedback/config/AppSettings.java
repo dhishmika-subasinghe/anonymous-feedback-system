@@ -1,13 +1,29 @@
 package com.sliit.feedback.config;
 
-import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
 /**
- * Settings read from application.properties (NFR: nothing is hard-coded).
- *
- * @param minResponses minimum number of responses before a report may be produced (FR15)
- * @param reportDir    folder where generated report files are stored
+ * Settings that are read from application.properties.
+ * Nothing is typed inside the code, we only read it from the file,
+ * so we can change a setting without changing the code.
  */
-@ConfigurationProperties(prefix = "feedback")
-public record AppSettings(int minResponses, String reportDir) {
+@Component
+public class AppSettings {
+
+    // reads feedback.min-responses from application.properties (5 if it is missing)
+    @Value("${feedback.min-responses:5}")
+    private int minResponses;
+
+    // reads feedback.report-dir from application.properties
+    @Value("${feedback.report-dir:./reports}")
+    private String reportDir;
+
+    public int getMinResponses() {
+        return minResponses;
+    }
+
+    public String getReportDir() {
+        return reportDir;
+    }
 }
