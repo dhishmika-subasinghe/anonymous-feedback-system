@@ -23,9 +23,9 @@ Layers (each class has one job):
 | `QuestionRepository` (interface) | Says what we can do: save, findById, findAll | Interface, Repository pattern |
 | `InMemoryQuestionRepository` | Keeps questions in a list | Implements the interface |
 | `QuestionService` | add, edit, deactivate | Uses the interface, not the memory class |
-| `FeedbackSession` | One feedback window. Status SCHEDULED -> OPEN -> CLOSED | Encapsulation: final fields, status changes only with open()/close() |
+| `FeedbackSession` | One feedback window. Status SCHEDULED -> OPEN -> CLOSED; details can be updated before opening | Encapsulation: checked updateDetails(), status changes only through open()/close() |
 | `SessionStatus` | The three statuses | Enum |
-| `SessionService` | Creates a session, checks questions are valid and active | Business rules |
+| `SessionService` | Creates or edits a scheduled session, checks questions are valid and active | Business rules |
 | `SessionScheduler` | Every minute opens/closes sessions, manual close, tells listeners | Observer pattern |
 | `SessionClosedListener` (interface) | "Call me when a session closes" | Interface, Observer |
 | `AdminQuestionController`, `AdminSessionController` | Receive the browser request, call the service, choose the page | MVC |
@@ -42,8 +42,9 @@ Abstract also forces each child to write `validateAnswer`.
 rule of the real type (rating checks 1 to 5, multiple choice checks the options).
 
 **Where is encapsulation?**
-Fields are `private`. `setText` checks the value before saving it. `FeedbackSession` fields are
-`final`. `getOptions()` and `getQuestionIds()` return a copy so nobody can change our list from outside.
+Fields are `private`. `setText` checks the value before saving it. `FeedbackSession.updateDetails()`
+checks all new values and only works before the session opens. `getOptions()` and `getQuestionIds()`
+return a copy so nobody can change our list from outside.
 
 **Why a repository interface?**
 The service only knows `QuestionRepository`. Today it is a list in memory. When the database
@@ -72,9 +73,17 @@ them and shows a clear message instead of an error page.
 `open()` only works from SCHEDULED and `close()` only from OPEN, otherwise it throws
 `SessionStateException`.
 
+**Why can only a scheduled session be edited?**
+Once a session is open, students may already be answering its questions. Keeping its details fixed
+after it opens prevents the form from changing during feedback collection.
+
+**How does editing avoid saving half of an invalid change?**
+`updateDetails()` first makes a temporary session. Its constructor checks every new value. The old
+session is changed only after those checks succeed.
+
 **Is anything not finished?**
 Data is in memory (lost when the program stops) until the database repositories are ready.
-Editing/rescheduling a session is not done yet.
+Scheduled sessions can be edited; open and closed sessions cannot.
 
 ## How to explain a request (example: Add question)
 1. Browser sends the form to `AdminQuestionController.create`.
