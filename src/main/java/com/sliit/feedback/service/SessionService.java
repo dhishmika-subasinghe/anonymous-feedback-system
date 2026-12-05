@@ -2,7 +2,9 @@ package com.sliit.feedback.service;
 
 import com.sliit.feedback.domain.question.Question;
 import com.sliit.feedback.domain.session.FeedbackSession;
+import com.sliit.feedback.domain.session.SessionStatus;
 import com.sliit.feedback.exception.SessionNotFoundException;
+import com.sliit.feedback.exception.SessionStateException;
 import com.sliit.feedback.exception.ValidationException;
 import com.sliit.feedback.repository.SessionRepository;
 import org.springframework.stereotype.Service;
@@ -49,6 +51,28 @@ public class SessionService {
         return repository.save(session);
     }
 
+    /** Updates the details and selected questions of a scheduled session. */
+    public synchronized FeedbackSession edit(long id, String moduleCode, String moduleName,
+                                             String lecturerName, String lecturerEmail,
+                                             String semester, LocalDateTime openAt,
+                                             LocalDateTime closeAt, int enrolment,
+                                             int minResponses, List<Long> questionIds) {
+        FeedbackSession session = getById(id);
+        if (session.getStatus() != SessionStatus.SCHEDULED) {
+            throw new SessionStateException("Only a scheduled session can be edited");
+        }
+
+        if (closeAt == null || !closeAt.isAfter(LocalDateTime.now())) {
+            throw new ValidationException("Close time must be in the future");
+        }
+
+        checkQuestions(questionIds);
+        session.updateDetails(moduleCode, moduleName, lecturerName, lecturerEmail,
+                semester, openAt, closeAt, enrolment, minResponses);
+        session.assignQuestions(questionIds);
+        return repository.save(session);
+    }
+
     /** Finds a session or throws SessionNotFoundException. */
     public FeedbackSession getById(long id) {
         FeedbackSession session = repository.findById(id);
@@ -68,6 +92,9 @@ public class SessionService {
             throw new ValidationException("Select at least one question");
         }
         for (Long id : questionIds) {
+            if (id == null) {
+                throw new ValidationException("Question selection is invalid");
+            }
             Question question = questionService.getById(id);   // throws if it does not exist
             if (!question.isActive()) {
                 throw new ValidationException("Question " + id + " is not active");
