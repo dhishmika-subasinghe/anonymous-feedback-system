@@ -21,7 +21,7 @@
       <thead>
         <tr>
           <th>#</th><th>Module</th><th>Lecturer</th><th>Semester</th><th>Opens</th><th>Closes</th>
-          <th>Enrolment</th><th>Min. responses</th><th>Questions</th><th>Status</th><th></th>
+          <th>Enrolment</th><th>Min. responses</th><th>Questions</th><th>Status</th><th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -42,9 +42,13 @@
             <span class="badge" th:text="${s.status}"
                   th:classappend="${s.status.name() == 'OPEN'} ? 'bg-success' : (${s.status.name() == 'SCHEDULED'} ? 'bg-primary' : 'bg-secondary')">SCHEDULED</span>
           </td>
-          <td>
+          <td class="text-nowrap">
+            <a class="btn btn-sm btn-outline-secondary"
+               th:href="@{/admin/sessions/{id}(id=${s.id})}">Details</a>
+            <a class="btn btn-sm btn-outline-primary" th:if="${s.status.name() == 'SCHEDULED'}"
+               th:href="@{/admin/sessions/{id}/edit(id=${s.id})}">Edit</a>
             <form method="post" th:if="${s.status.name() == 'OPEN'}"
-                  th:action="@{/admin/sessions/{id}/close(id=${s.id})}">
+                  class="d-inline" th:action="@{/admin/sessions/{id}/close(id=${s.id})}">
               <button class="btn btn-sm btn-outline-danger" type="submit">Close now</button>
             </form>
           </td>
