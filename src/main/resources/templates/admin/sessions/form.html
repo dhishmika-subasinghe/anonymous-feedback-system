@@ -8,11 +8,12 @@
 </head>
 <body>
 <main class="container py-4" style="max-width: 720px;">
-  <h1 class="h4 mb-3">Schedule feedback session</h1>
+  <h1 class="h4 mb-3" th:text="${editing} ? 'Edit scheduled session' : 'Schedule feedback session'">Schedule feedback session</h1>
 
   <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
 
-  <form method="post" th:action="@{/admin/sessions}">
+  <form method="post"
+        th:action="${editing} ? @{/admin/sessions/{id}(id=${sessionId})} : @{/admin/sessions}">
     <div class="row g-3">
       <div class="col-md-4">
         <label class="form-label" for="moduleCode">Module code</label>
@@ -65,7 +66,8 @@
       </div>
     </div>
 
-    <button class="btn btn-primary" type="submit">Schedule</button>
+    <button class="btn btn-primary" type="submit"
+            th:text="${editing} ? 'Save changes' : 'Schedule'">Schedule</button>
     <a class="btn btn-link" th:href="@{/admin/sessions}">Cancel</a>
   </form>
 </main>

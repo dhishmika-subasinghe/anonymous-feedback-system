@@ -4,6 +4,7 @@ import com.sliit.feedback.domain.session.FeedbackSession;
 import com.sliit.feedback.domain.session.SessionStatus;
 import com.sliit.feedback.exception.QuestionNotFoundException;
 import com.sliit.feedback.exception.SessionNotFoundException;
+import com.sliit.feedback.exception.SessionStateException;
 import com.sliit.feedback.exception.ValidationException;
 import com.sliit.feedback.repository.memory.InMemoryQuestionRepository;
 import com.sliit.feedback.repository.memory.InMemorySessionRepository;
@@ -90,5 +91,82 @@ class SessionServiceTest {
     @Test
     void unknownSessionIdThrowsNotFound() {
         assertThrows(SessionNotFoundException.class, () -> sessions.getById(42));
+    }
+
+    @Test
+    void editChangesDetailsAndSelectedQuestions() {
+        FeedbackSession session = createSession(Arrays.asList(question1));
+        LocalDateTime open = LocalDateTime.now().plusDays(2);
+        LocalDateTime close = open.plusHours(5);
+
+        FeedbackSession updated = sessions.edit(session.getId(), "EC2493", "New OOP name",
+                "Dr. Perera", "perera@sliit.lk", "Y2S2 2026", open, close,
+                70, 8, Arrays.asList(question2));
+
+        assertEquals(session.getId(), updated.getId());
+        assertEquals("EC2493", updated.getModuleCode());
+        assertEquals("New OOP name", updated.getModuleName());
+        assertEquals("Dr. Perera", updated.getLecturerName());
+        assertEquals("perera@sliit.lk", updated.getLecturerEmail());
+        assertEquals("Y2S2 2026", updated.getSemester());
+        assertEquals(open, updated.getOpenAt());
+        assertEquals(close, updated.getCloseAt());
+        assertEquals(70, updated.getEnrolment());
+        assertEquals(8, updated.getMinResponses());
+        assertEquals(Arrays.asList(question2), updated.getQuestionIds());
+        assertEquals(SessionStatus.SCHEDULED, updated.getStatus());
+    }
+
+    @Test
+    void invalidEditDoesNotChangeTheSavedSession() {
+        FeedbackSession session = createSession(Arrays.asList(question1));
+        String oldModuleName = session.getModuleName();
+        String oldEmail = session.getLecturerEmail();
+        List<Long> oldQuestions = session.getQuestionIds();
+        LocalDateTime open = LocalDateTime.now().plusDays(2);
+
+        assertThrows(ValidationException.class, () -> sessions.edit(session.getId(), "EC2493",
+                "Changed name", "Dr. Perera", "not-an-email", "Y2S2 2026",
+                open, open.plusHours(5), 70, 8, Arrays.asList(question2)));
+
+        assertEquals(oldModuleName, session.getModuleName());
+        assertEquals(oldEmail, session.getLecturerEmail());
+        assertEquals(oldQuestions, session.getQuestionIds());
+    }
+
+    @Test
+    void inactiveQuestionIsRejectedWhenEditing() {
+        FeedbackSession session = createSession(Arrays.asList(question1));
+        questions.deactivate(question2);
+        LocalDateTime open = LocalDateTime.now().plusDays(2);
+
+        assertThrows(ValidationException.class, () -> sessions.edit(session.getId(), "EC2493",
+                "Changed name", "Dr. Perera", "perera@sliit.lk", "Y2S2 2026",
+                open, open.plusHours(5), 70, 8, Arrays.asList(question2)));
+
+        assertEquals("EC2943", session.getModuleCode());
+        assertEquals(Arrays.asList(question1), session.getQuestionIds());
+    }
+
+    @Test
+    void openedSessionCannotBeEdited() {
+        FeedbackSession session = createSession(Arrays.asList(question1));
+        session.open();
+        LocalDateTime open = LocalDateTime.now().plusDays(2);
+
+        assertThrows(SessionStateException.class, () -> sessions.edit(session.getId(), "EC2493",
+                "Changed name", "Dr. Perera", "perera@sliit.lk", "Y2S2 2026",
+                open, open.plusHours(5), 70, 8, Arrays.asList(question2)));
+    }
+
+    @Test
+    void editWithPastCloseTimeIsRejected() {
+        FeedbackSession session = createSession(Arrays.asList(question1));
+        LocalDateTime open = LocalDateTime.now().minusDays(2);
+        LocalDateTime close = LocalDateTime.now().minusDays(1);
+
+        assertThrows(ValidationException.class, () -> sessions.edit(session.getId(), "EC2493",
+                "Changed name", "Dr. Perera", "perera@sliit.lk", "Y2S2 2026",
+                open, close, 70, 8, Arrays.asList(question2)));
     }
 }

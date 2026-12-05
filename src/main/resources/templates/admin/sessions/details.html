@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Session details - Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<main class="container py-4" style="max-width: 800px;">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Session details</h1>
+    <span class="badge" th:text="${feedbackSession.status}"
+          th:classappend="${feedbackSession.status.name() == 'OPEN'} ? 'bg-success' : (${feedbackSession.status.name() == 'SCHEDULED'} ? 'bg-primary' : 'bg-secondary')">SCHEDULED</span>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <dl class="row mb-0">
+        <dt class="col-sm-4">Module</dt>
+        <dd class="col-sm-8"><span th:text="${feedbackSession.moduleCode}">EC2943</span> — <span th:text="${feedbackSession.moduleName}">OOP</span></dd>
+        <dt class="col-sm-4">Lecturer in charge</dt>
+        <dd class="col-sm-8"><span th:text="${feedbackSession.lecturerName}">Lecturer</span> (<span th:text="${feedbackSession.lecturerEmail}">lecturer@example.edu</span>)</dd>
+        <dt class="col-sm-4">Semester</dt>
+        <dd class="col-sm-8" th:text="${feedbackSession.semester}">Y2S1 2026</dd>
+        <dt class="col-sm-4">Opens</dt>
+        <dd class="col-sm-8" th:text="${#temporals.format(feedbackSession.openAt, 'yyyy-MM-dd HH:mm')}">2026-12-06 09:00</dd>
+        <dt class="col-sm-4">Closes</dt>
+        <dd class="col-sm-8" th:text="${#temporals.format(feedbackSession.closeAt, 'yyyy-MM-dd HH:mm')}">2026-12-06 17:00</dd>
+        <dt class="col-sm-4">Enrolment</dt>
+        <dd class="col-sm-8" th:text="${feedbackSession.enrolment}">60</dd>
+        <dt class="col-sm-4">Minimum responses</dt>
+        <dd class="col-sm-8" th:text="${feedbackSession.minResponses}">5</dd>
+      </dl>
+    </div>
+  </div>
+
+  <h2 class="h5">Questions in this session</h2>
+  <ul class="list-group mb-4">
+    <li class="list-group-item" th:if="${#lists.isEmpty(questions)}">No questions are assigned.</li>
+    <li class="list-group-item" th:each="q : ${questions}">
+      <span th:text="${q.text}">Question text</span>
+      <span class="text-muted" th:text="${' (' + q.type + ')'}">(RATING)</span>
+    </li>
+  </ul>
+
+  <a class="btn btn-link" th:href="@{/admin/sessions}">Back to sessions</a>
+  <a class="btn btn-primary" th:if="${feedbackSession.status.name() == 'SCHEDULED'}"
+     th:href="@{/admin/sessions/{id}/edit(id=${feedbackSession.id})}">Edit scheduled session</a>
+</main>
+</body>
+</html>
