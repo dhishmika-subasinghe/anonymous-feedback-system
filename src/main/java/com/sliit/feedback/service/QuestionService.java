@@ -18,17 +18,39 @@ public class QuestionService {
 
     private final QuestionRepository repository;
 
+    /**
+     * Creates the service with the repository used to save and load questions.
+     *
+     * @param repository question storage
+     */
     public QuestionService(QuestionRepository repository) {
         this.repository = repository;
     }
 
-    /** Creates a new question and saves it. */
+    /**
+     * Creates the requested question type and saves it.
+     *
+     * @param type RATING, TEXT or MULTIPLE_CHOICE
+     * @param text text shown on the feedback form
+     * @param mandatory whether an answer is required
+     * @param optionsText choices for a multiple-choice question
+     * @return the saved question
+     * @throws com.sliit.feedback.exception.ValidationException when the question data is invalid
+     */
     public Question add(String type, String text, boolean mandatory, String optionsText) {
         Question question = QuestionFactory.create(type, text, mandatory, optionsText);
         return repository.save(question);
     }
 
-    /** Changes the text and the mandatory setting of a question. */
+    /**
+     * Changes a question's text and whether an answer is required.
+     *
+     * @param id id of the question to edit
+     * @param newText replacement question text
+     * @param mandatory whether an answer is required
+     * @return the saved question
+     * @throws QuestionNotFoundException when the id does not exist
+     */
     public Question edit(long id, String newText, boolean mandatory) {
         Question question = getById(id);
         question.setText(newText);
@@ -36,14 +58,25 @@ public class QuestionService {
         return repository.save(question);
     }
 
-    /** Hides a question from new sessions. */
+    /**
+     * Hides a question from new sessions without deleting it.
+     *
+     * @param id id of the question to deactivate
+     * @throws QuestionNotFoundException when the id does not exist
+     */
     public void deactivate(long id) {
         Question question = getById(id);
         question.deactivate();
         repository.save(question);
     }
 
-    /** Finds a question or throws QuestionNotFoundException. */
+    /**
+     * Finds a question by id.
+     *
+     * @param id id of the question
+     * @return the matching question
+     * @throws QuestionNotFoundException when the id does not exist
+     */
     public Question getById(long id) {
         Question question = repository.findById(id);
         if (question == null) {
@@ -52,11 +85,20 @@ public class QuestionService {
         return question;
     }
 
+    /**
+     * Gets every saved question, including inactive questions.
+     *
+     * @return all saved questions
+     */
     public List<Question> listAll() {
         return repository.findAll();
     }
 
-    /** Only the questions that are still active. */
+    /**
+     * Gets only questions that can still be selected for a new session.
+     *
+     * @return active questions
+     */
     public List<Question> listActive() {
         List<Question> result = new ArrayList<>();
         for (Question question : repository.findAll()) {

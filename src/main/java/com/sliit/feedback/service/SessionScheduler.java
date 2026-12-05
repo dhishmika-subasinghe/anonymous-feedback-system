@@ -27,16 +27,25 @@ public class SessionScheduler {
     private final SessionRepository repository;
     private final List<SessionClosedListener> listeners = new ArrayList<>();
 
+    /**
+     * Creates the scheduler with the repository containing the sessions to check.
+     *
+     * @param repository session storage
+     */
     public SessionScheduler(SessionRepository repository) {
         this.repository = repository;
     }
 
-    /** Other classes (for example the analysis service) register here to hear about closed sessions. */
+    /**
+     * Registers a listener to be told when a session closes.
+     *
+     * @param listener object that should receive close notifications
+     */
     public synchronized void addListener(SessionClosedListener listener) {
         listeners.add(listener);
     }
 
-    /** Spring calls this method automatically every 60 seconds. */
+    /** Checks session times; Spring calls this method every 60 seconds. */
     @Scheduled(fixedRate = 60000)
     public void run() {
         updateStatuses(LocalDateTime.now());
@@ -45,6 +54,8 @@ public class SessionScheduler {
     /**
      * Opens the sessions whose open time has come and closes the sessions whose
      * close time has come. The time is a parameter so we can test it with any time.
+     *
+     * @param now time used to decide which sessions should open or close
      */
     public synchronized void updateStatuses(LocalDateTime now) {
         for (FeedbackSession session : repository.findAll()) {
@@ -67,6 +78,11 @@ public class SessionScheduler {
      * Closes an open session right now.
      * Throws SessionNotFoundException if the id is wrong, and SessionStateException
      * if the session is not open.
+     *
+     * @param id id of the session to close
+     * @return the closed session
+     * @throws SessionNotFoundException when the id does not exist
+     * @throws com.sliit.feedback.exception.SessionStateException when the session is not open
      */
     public synchronized FeedbackSession closeManually(long id) {
         FeedbackSession session = repository.findById(id);
