@@ -9,22 +9,22 @@ import java.util.List;
 
 /**
  * One feedback window for one module, one lecturer and one semester.
- * The details (module, lecturer, dates ...) are set once in the constructor and
- * never change (they are final). Only the status and the question list can change,
- * and only through the methods below (encapsulation).
+ * The details are checked by the constructor. They can be changed as one group
+ * while the session is still scheduled. The status and question list also change
+ * only through the methods below (encapsulation).
  */
 public class FeedbackSession {
 
     private long id;                          // 0 means "not saved yet"
-    private final String moduleCode;
-    private final String moduleName;
-    private final String lecturerName;
-    private final String lecturerEmail;       // the report is emailed here after approval
-    private final String semester;
-    private final LocalDateTime openAt;
-    private final LocalDateTime closeAt;
-    private final int enrolment;              // number of students, used for the response rate
-    private final int minResponses;           // fewer responses than this = no report (anonymity)
+    private String moduleCode;
+    private String moduleName;
+    private String lecturerName;
+    private String lecturerEmail;       // the report is emailed here after approval
+    private String semester;
+    private LocalDateTime openAt;
+    private LocalDateTime closeAt;
+    private int enrolment;              // number of students, used for the response rate
+    private int minResponses;           // fewer responses than this = no report (anonymity)
     private SessionStatus status;
     private final List<Long> questionIds = new ArrayList<>();
 
@@ -65,6 +65,32 @@ public class FeedbackSession {
         this.minResponses = minResponses;
 
         this.status = SessionStatus.SCHEDULED;   // every new session starts as SCHEDULED
+    }
+
+    /**
+     * Replaces all session details while the session is still scheduled.
+     * The constructor checks the new values before any old value is replaced.
+     */
+    public void updateDetails(String moduleCode, String moduleName, String lecturerName,
+                              String lecturerEmail, String semester,
+                              LocalDateTime openAt, LocalDateTime closeAt,
+                              int enrolment, int minResponses) {
+        if (status != SessionStatus.SCHEDULED) {
+            throw new SessionStateException("Only a scheduled session can be edited");
+        }
+
+        FeedbackSession updated = new FeedbackSession(moduleCode, moduleName, lecturerName,
+                lecturerEmail, semester, openAt, closeAt, enrolment, minResponses);
+
+        this.moduleCode = updated.moduleCode;
+        this.moduleName = updated.moduleName;
+        this.lecturerName = updated.lecturerName;
+        this.lecturerEmail = updated.lecturerEmail;
+        this.semester = updated.semester;
+        this.openAt = updated.openAt;
+        this.closeAt = updated.closeAt;
+        this.enrolment = updated.enrolment;
+        this.minResponses = updated.minResponses;
     }
 
     // returns the text without spaces at the ends, or throws if it is empty

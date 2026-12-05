@@ -86,4 +86,51 @@ class FeedbackSessionTest {
         session.open();
         assertThrows(SessionStateException.class, () -> session.assignQuestions(Arrays.asList(3L)));
     }
+
+    @Test
+    void scheduledDetailsCanBeUpdatedAndKeepIdAndQuestions() {
+        FeedbackSession session = validSession();
+        session.setId(12);
+        session.assignQuestions(Arrays.asList(1L, 2L));
+
+        session.updateDetails("ec2493", "New OOP name", "Dr. Perera", "perera@sliit.lk",
+                "Y2S2 2026", OPEN.plusDays(1), CLOSE.plusDays(1), 70, 8);
+
+        assertEquals(12, session.getId());
+        assertEquals("EC2493", session.getModuleCode());
+        assertEquals("New OOP name", session.getModuleName());
+        assertEquals("Dr. Perera", session.getLecturerName());
+        assertEquals("perera@sliit.lk", session.getLecturerEmail());
+        assertEquals("Y2S2 2026", session.getSemester());
+        assertEquals(OPEN.plusDays(1), session.getOpenAt());
+        assertEquals(CLOSE.plusDays(1), session.getCloseAt());
+        assertEquals(70, session.getEnrolment());
+        assertEquals(8, session.getMinResponses());
+        assertEquals(Arrays.asList(1L, 2L), session.getQuestionIds());
+        assertEquals(SessionStatus.SCHEDULED, session.getStatus());
+    }
+
+    @Test
+    void detailsCannotBeUpdatedAfterSessionOpens() {
+        FeedbackSession session = validSession();
+        session.open();
+
+        assertThrows(SessionStateException.class, () -> session.updateDetails(
+                "EC2493", "New OOP name", "Dr. Perera", "perera@sliit.lk",
+                "Y2S2 2026", OPEN.plusDays(1), CLOSE.plusDays(1), 70, 8));
+    }
+
+    @Test
+    void invalidDetailsDoNotPartiallyChangeSession() {
+        FeedbackSession session = validSession();
+
+        assertThrows(ValidationException.class, () -> session.updateDetails(
+                "EC2493", "New OOP name", "Dr. Perera", "not-an-email",
+                "Y2S2 2026", OPEN.plusDays(1), CLOSE.plusDays(1), 70, 8));
+
+        assertEquals("EC2943", session.getModuleCode());
+        assertEquals("OOP", session.getModuleName());
+        assertEquals("silva@sliit.lk", session.getLecturerEmail());
+        assertEquals(60, session.getEnrolment());
+    }
 }
