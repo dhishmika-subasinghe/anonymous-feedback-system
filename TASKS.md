@@ -134,7 +134,7 @@ Owner tags come from Worksheet B (G55 … G78). Take the ones assigned to you; t
 - [ ] **T25** `ModuleService`, `LecturerService` (incl. LIC email) · *G58*
 - [ ] **T26** `AdminController` + pages: modules, lecturers, semesters · *G58*
 - [x] **T27** `QuestionService` (add, edit, deactivate, assign to session comes with T28) + pages · *G58*
-- [ ] **T28** `SessionService`, `SessionScheduler` (open/close windows, manual close, notify `SessionClosedListener`), enrolment + min-response settings + pages · *G58*
+- [x] **T28** `SessionService`, `SessionScheduler` (open/close windows, manual close, notify `SessionClosedListener`), enrolment + min-response settings + pages · *G58*
 
 ### Phase 5 – Student side (Dec 7 – 10)
 - [ ] **T29** `AccessCodeService`: generate batch, `verifyAndConsume` (single use) · *G68*
