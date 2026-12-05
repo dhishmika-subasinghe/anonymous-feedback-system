@@ -28,3 +28,5 @@ See `docs/` and `TASKS.md`.
 
 ## AI-use declaration
 (Claude (Anthropic) was used as a learning aid for T27: help designing and writing the Question model, QuestionService, admin pages and tests. I reviewed and ran the code myself.)
+
+OpenAI Codex was used as a learning aid for T28 session scheduling and editing, the session details page, related tests and viva notes, and Javadoc comments for G58 classes. Codex ran the Maven tests. I will review and learn these changes so I can explain them in my viva.

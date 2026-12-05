@@ -43,6 +43,14 @@ public class AdminSessionController {
     private final QuestionService questionService;
     private final AppSettings settings;
 
+    /**
+     * Creates the controller with the session, scheduler and question services.
+     *
+     * @param sessionService service that applies session rules
+     * @param scheduler service that opens or closes sessions
+     * @param questionService service that loads selected questions
+     * @param settings application settings used by the form
+     */
     public AdminSessionController(SessionService sessionService, SessionScheduler scheduler,
                                   QuestionService questionService, AppSettings settings) {
         this.sessionService = sessionService;
@@ -51,14 +59,26 @@ public class AdminSessionController {
         this.settings = settings;
     }
 
-    /** Shows all feedback sessions. */
+    /**
+     * Shows all feedback sessions.
+     *
+     * @param model values used by the page
+     * @return the session-list page
+     */
     @GetMapping
     public String list(Model model) {
         model.addAttribute("sessions", sessionService.listAll());
         return LIST_PAGE;
     }
 
-    /** Shows the details of one session and its selected questions. */
+    /**
+     * Shows the details of one session and its selected questions.
+     *
+     * @param id id of the session
+     * @param model values used by the page
+     * @param redirect error message used if the session is missing
+     * @return the details page or a redirect to the session list
+     */
     @GetMapping("/{id}")
     public String details(@PathVariable long id, Model model, RedirectAttributes redirect) {
         try {
@@ -72,7 +92,12 @@ public class AdminSessionController {
         }
     }
 
-    /** Shows an empty form for a new session. */
+    /**
+     * Shows an empty form for a new session.
+     *
+     * @param model values used by the page
+     * @return the session form page
+     */
     @GetMapping("/new")
     public String newForm(Model model) {
         Map<String, String> form = new HashMap<>();
@@ -82,7 +107,14 @@ public class AdminSessionController {
         return FORM_PAGE;
     }
 
-    /** Shows a form filled with a scheduled session's current values. */
+    /**
+     * Shows a form filled with a scheduled session's current values.
+     *
+     * @param id id of the session
+     * @param model values used by the page
+     * @param redirect error message used when the session cannot be edited
+     * @return the edit form or a redirect to the session list
+     */
     @GetMapping("/{id}/edit")
     public String editForm(@PathVariable long id, Model model, RedirectAttributes redirect) {
         try {
@@ -101,7 +133,23 @@ public class AdminSessionController {
         }
     }
 
-    /** Creates a new scheduled session from the submitted form. */
+    /**
+     * Creates a scheduled session from the submitted form.
+     *
+     * @param moduleCode module code
+     * @param moduleName module name
+     * @param lecturerName lecturer in charge
+     * @param lecturerEmail lecturer email
+     * @param semester semester label
+     * @param openAt opening time from the form
+     * @param closeAt closing time from the form
+     * @param enrolment enrolment count from the form
+     * @param minResponses minimum response count from the form
+     * @param questionIds selected question ids
+     * @param model values used when showing the form again
+     * @param redirect success message used after saving
+     * @return the form page or a redirect to the session list
+     */
     @PostMapping
     public String create(@RequestParam String moduleCode,
                          @RequestParam String moduleName,
@@ -136,7 +184,24 @@ public class AdminSessionController {
         }
     }
 
-    /** Saves changes to a scheduled session. */
+    /**
+     * Saves changes to a scheduled session.
+     *
+     * @param id id of the session to update
+     * @param moduleCode replacement module code
+     * @param moduleName replacement module name
+     * @param lecturerName replacement lecturer name
+     * @param lecturerEmail replacement lecturer email
+     * @param semester replacement semester label
+     * @param openAt replacement opening time from the form
+     * @param closeAt replacement closing time from the form
+     * @param enrolment replacement enrolment count
+     * @param minResponses replacement minimum response count
+     * @param questionIds replacement question selection
+     * @param model values used when showing the form again
+     * @param redirect message used after saving or when the session cannot be edited
+     * @return the form page or a redirect to the session details/list page
+     */
     @PostMapping("/{id}")
     public String update(@PathVariable long id,
                          @RequestParam String moduleCode,
@@ -176,7 +241,13 @@ public class AdminSessionController {
         }
     }
 
-    /** Closes an open session when the admin clicks the button. */
+    /**
+     * Closes an open session when the admin clicks the button.
+     *
+     * @param id id of the session to close
+     * @param redirect success or error message for the session list
+     * @return a redirect to the session list
+     */
     @PostMapping("/{id}/close")
     public String close(@PathVariable long id, RedirectAttributes redirect) {
         try {
