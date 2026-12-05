@@ -12,6 +12,20 @@ import java.util.List;
  */
 public class QuestionFactory {
 
+    /** Creates a stateless factory; use {@link #create(String, String, boolean, String)} to make questions. */
+    public QuestionFactory() {
+    }
+
+    /**
+     * Creates the matching question object from its type name.
+     *
+     * @param type RATING, TEXT or MULTIPLE_CHOICE
+     * @param text the question shown on the form
+     * @param mandatory whether an answer is required
+     * @param optionsText comma- or line-separated choices for a multiple-choice question
+     * @return a question object of the requested type
+     * @throws ValidationException when the type or its data is invalid
+     */
     public static Question create(String type, String text, boolean mandatory, String optionsText) {
         if (type == null) {
             throw new ValidationException("Question type is required");
