@@ -13,6 +13,9 @@ Layers (each class has one job):
 - **service** = the rules (what is allowed)
 - **web (controller + html)** = what the admin sees in the browser
 
+## What Javadoc comments do
+Javadoc is a comment written with `/** ... */` above a class or method. It explains what that part does and, when needed, what values it takes. Java does not run these comments; they help people and IDEs understand the code.
+
 ## Class by class
 
 | Class | What it does | OOP idea |

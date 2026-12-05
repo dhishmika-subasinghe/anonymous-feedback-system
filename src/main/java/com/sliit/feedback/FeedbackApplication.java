@@ -6,7 +6,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 
 /**
  * Start of the program. Spring Boot starts the web server from here.
- * @EnableScheduling lets the SessionScheduler run every minute.
+ * {@code @EnableScheduling} lets the SessionScheduler run every minute.
  */
 @SpringBootApplication
 @EnableScheduling

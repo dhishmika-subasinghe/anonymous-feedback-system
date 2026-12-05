@@ -9,6 +9,10 @@ import com.sliit.feedback.domain.session.FeedbackSession;
  */
 public interface SessionClosedListener {
 
-    /** Called once, right after a session changes to CLOSED. */
+    /**
+     * Called after a session changes to CLOSED.
+     *
+     * @param session session that has just closed
+     */
     void onSessionClosed(FeedbackSession session);
 }

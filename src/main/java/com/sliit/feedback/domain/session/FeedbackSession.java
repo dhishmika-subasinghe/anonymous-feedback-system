@@ -28,6 +28,20 @@ public class FeedbackSession {
     private SessionStatus status;
     private final List<Long> questionIds = new ArrayList<>();
 
+    /**
+     * Creates a scheduled session after checking its details.
+     *
+     * @param moduleCode code of the module receiving feedback
+     * @param moduleName name of the module
+     * @param lecturerName lecturer in charge
+     * @param lecturerEmail email for the approved report
+     * @param semester semester label
+     * @param openAt time when the session may open
+     * @param closeAt time when the session must close
+     * @param enrolment number of students enrolled in the module
+     * @param minResponses minimum responses needed for a report
+     * @throws ValidationException when a detail is missing or outside its allowed range
+     */
     public FeedbackSession(String moduleCode, String moduleName, String lecturerName,
                            String lecturerEmail, String semester,
                            LocalDateTime openAt, LocalDateTime closeAt,
@@ -70,6 +84,18 @@ public class FeedbackSession {
     /**
      * Replaces all session details while the session is still scheduled.
      * The constructor checks the new values before any old value is replaced.
+     *
+     * @param moduleCode new module code
+     * @param moduleName new module name
+     * @param lecturerName new lecturer in charge
+     * @param lecturerEmail new lecturer email
+     * @param semester new semester label
+     * @param openAt new opening time
+     * @param closeAt new closing time
+     * @param enrolment new enrolment count
+     * @param minResponses new minimum response count
+     * @throws SessionStateException when the session is not scheduled
+     * @throws ValidationException when any new detail is invalid
      */
     public void updateDetails(String moduleCode, String moduleName, String lecturerName,
                               String lecturerEmail, String semester,
@@ -108,7 +134,13 @@ public class FeedbackSession {
         return at > 0 && lastDot > at + 1 && lastDot < email.length() - 1 && !email.contains(" ");
     }
 
-    /** Sets the questions of this session. Only allowed before the session opens. */
+    /**
+     * Replaces the selected questions before the session opens.
+     *
+     * @param ids question ids to use, with duplicates ignored
+     * @throws SessionStateException when the session is not scheduled
+     * @throws ValidationException when no questions are supplied
+     */
     public void assignQuestions(List<Long> ids) {
         if (status != SessionStatus.SCHEDULED) {
             throw new SessionStateException("Questions can only be changed before the session opens");
@@ -124,7 +156,11 @@ public class FeedbackSession {
         }
     }
 
-    /** SCHEDULED -> OPEN */
+    /**
+     * Changes the status from SCHEDULED to OPEN.
+     *
+     * @throws SessionStateException when the session is not scheduled
+     */
     public void open() {
         if (status != SessionStatus.SCHEDULED) {
             throw new SessionStateException("Only a scheduled session can be opened (status is " + status + ")");
@@ -132,7 +168,11 @@ public class FeedbackSession {
         status = SessionStatus.OPEN;
     }
 
-    /** OPEN -> CLOSED */
+    /**
+     * Changes the status from OPEN to CLOSED.
+     *
+     * @throws SessionStateException when the session is not open
+     */
     public void close() {
         if (status != SessionStatus.OPEN) {
             throw new SessionStateException("Only an open session can be closed (status is " + status + ")");
@@ -140,59 +180,128 @@ public class FeedbackSession {
         status = SessionStatus.CLOSED;
     }
 
+    /**
+     * Gets the id assigned when this session is saved.
+     *
+     * @return the saved session id
+     */
     public long getId() {
         return id;
     }
 
+    /**
+     * Sets the id assigned by the repository.
+     *
+     * @param id saved session id
+     */
     public void setId(long id) {
         this.id = id;
     }
 
+    /**
+     * Gets the code of the module receiving feedback.
+     *
+     * @return the module code
+     */
     public String getModuleCode() {
         return moduleCode;
     }
 
+    /**
+     * Gets the name of the module receiving feedback.
+     *
+     * @return the module name
+     */
     public String getModuleName() {
         return moduleName;
     }
 
+    /**
+     * Gets the lecturer in charge of the module.
+     *
+     * @return the lecturer name
+     */
     public String getLecturerName() {
         return lecturerName;
     }
 
+    /**
+     * Gets the lecturer-in-charge email for the approved report.
+     *
+     * @return the lecturer email
+     */
     public String getLecturerEmail() {
         return lecturerEmail;
     }
 
+    /**
+     * Gets the semester label for this session.
+     *
+     * @return the semester label
+     */
     public String getSemester() {
         return semester;
     }
 
+    /**
+     * Gets the time when the session is scheduled to open.
+     *
+     * @return the opening time
+     */
     public LocalDateTime getOpenAt() {
         return openAt;
     }
 
+    /**
+     * Gets the time when the session is scheduled to close.
+     *
+     * @return the closing time
+     */
     public LocalDateTime getCloseAt() {
         return closeAt;
     }
 
+    /**
+     * Gets the number of students enrolled in the module.
+     *
+     * @return the enrolment count
+     */
     public int getEnrolment() {
         return enrolment;
     }
 
+    /**
+     * Gets the minimum responses needed before a report can be made.
+     *
+     * @return the minimum response count
+     */
     public int getMinResponses() {
         return minResponses;
     }
 
+    /**
+     * Gets the current status of this session.
+     *
+     * @return the session status
+     */
     public SessionStatus getStatus() {
         return status;
     }
 
-    /** Returns a copy so other classes cannot change our list. */
+    /**
+     * Gets the ids of questions selected for this session.
+     *
+     * @return a copy of the selected question ids
+     */
     public List<Long> getQuestionIds() {
         return new ArrayList<>(questionIds);
     }
 
+    /**
+     * Counts the different questions assigned to this session.
+     *
+     * @return the number of selected questions
+     */
     public int getQuestionCount() {
         return questionIds.size();
     }

@@ -22,14 +22,33 @@ public class SessionService {
     private final SessionRepository repository;
     private final QuestionService questionService;
 
+    /**
+     * Creates the service with session storage and question lookup services.
+     *
+     * @param repository session storage
+     * @param questionService service used to check selected questions
+     */
     public SessionService(SessionRepository repository, QuestionService questionService) {
         this.repository = repository;
         this.questionService = questionService;
     }
 
     /**
-     * Creates a new session (status SCHEDULED) and gives it the chosen questions.
-     * Throws ValidationException if something is wrong.
+     * Creates a scheduled session and assigns its chosen active questions.
+     *
+     * @param moduleCode code of the module
+     * @param moduleName name of the module
+     * @param lecturerName lecturer in charge
+     * @param lecturerEmail email for the approved report
+     * @param semester semester label
+     * @param openAt opening time
+     * @param closeAt closing time
+     * @param enrolment number of students enrolled
+     * @param minResponses minimum responses needed for a report
+     * @param questionIds ids of questions to include
+     * @return the saved scheduled session
+     * @throws ValidationException when session details or question selections are invalid
+     * @throws com.sliit.feedback.exception.QuestionNotFoundException when a question id does not exist
      */
     public synchronized FeedbackSession create(String moduleCode, String moduleName,
                                                String lecturerName, String lecturerEmail,
@@ -51,7 +70,26 @@ public class SessionService {
         return repository.save(session);
     }
 
-    /** Updates the details and selected questions of a scheduled session. */
+    /**
+     * Updates a scheduled session and its selected active questions.
+     *
+     * @param id id of the session to edit
+     * @param moduleCode new module code
+     * @param moduleName new module name
+     * @param lecturerName new lecturer in charge
+     * @param lecturerEmail new lecturer email
+     * @param semester new semester label
+     * @param openAt new opening time
+     * @param closeAt new closing time
+     * @param enrolment new enrolment count
+     * @param minResponses new minimum response count
+     * @param questionIds ids of the questions to include
+     * @return the saved session
+     * @throws SessionNotFoundException when the session id does not exist
+     * @throws SessionStateException when the session is not scheduled
+     * @throws ValidationException when the details or question selections are invalid
+     * @throws com.sliit.feedback.exception.QuestionNotFoundException when a question id does not exist
+     */
     public synchronized FeedbackSession edit(long id, String moduleCode, String moduleName,
                                              String lecturerName, String lecturerEmail,
                                              String semester, LocalDateTime openAt,
@@ -73,7 +111,13 @@ public class SessionService {
         return repository.save(session);
     }
 
-    /** Finds a session or throws SessionNotFoundException. */
+    /**
+     * Finds a session by id.
+     *
+     * @param id id of the session
+     * @return the matching session
+     * @throws SessionNotFoundException when the id does not exist
+     */
     public FeedbackSession getById(long id) {
         FeedbackSession session = repository.findById(id);
         if (session == null) {
@@ -82,6 +126,11 @@ public class SessionService {
         return session;
     }
 
+    /**
+     * Gets all saved sessions.
+     *
+     * @return all saved sessions
+     */
     public List<FeedbackSession> listAll() {
         return repository.findAll();
     }

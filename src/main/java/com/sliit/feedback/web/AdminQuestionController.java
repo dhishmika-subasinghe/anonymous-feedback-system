@@ -27,18 +27,33 @@ public class AdminQuestionController {
 
     private final QuestionService service;
 
+    /**
+     * Creates the controller with the service that manages questions.
+     *
+     * @param service service that applies question rules
+     */
     public AdminQuestionController(QuestionService service) {
         this.service = service;
     }
 
-    // Show the list of all questions
+    /**
+     * Shows all saved questions.
+     *
+     * @param model values used by the page
+     * @return the question-list page
+     */
     @GetMapping
     public String list(Model model) {
         model.addAttribute("questions", service.listAll());
         return LIST_PAGE;
     }
 
-    // Show an empty form to add a question
+    /**
+     * Shows a blank form for a new question.
+     *
+     * @param model values used by the page
+     * @return the question form page
+     */
     @GetMapping("/new")
     public String newForm(Model model) {
         model.addAttribute("editing", false);
@@ -46,7 +61,17 @@ public class AdminQuestionController {
         return FORM_PAGE;
     }
 
-    // The "Add" form was submitted
+    /**
+     * Saves a question submitted by the admin, or shows the form with an error.
+     *
+     * @param type question type
+     * @param text question text
+     * @param mandatory whether an answer is required
+     * @param options choices for a multiple-choice question
+     * @param model values used when showing the form again
+     * @param redirect messages used after a redirect
+     * @return the form page or a redirect to the question list
+     */
     @PostMapping
     public String create(@RequestParam String type,
                          @RequestParam String text,
@@ -70,7 +95,14 @@ public class AdminQuestionController {
         }
     }
 
-    // Show the form to edit one question
+    /**
+     * Shows the current values of one question in the edit form.
+     *
+     * @param id id of the question
+     * @param model values used by the page
+     * @param redirect messages used after a redirect
+     * @return the edit form or a redirect when the id is missing
+     */
     @GetMapping("/{id}/edit")
     public String editForm(@PathVariable long id, Model model, RedirectAttributes redirect) {
         try {
@@ -87,7 +119,16 @@ public class AdminQuestionController {
         }
     }
 
-    // The "Edit" form was submitted
+    /**
+     * Saves edited question text and its required/optional setting.
+     *
+     * @param id id of the question
+     * @param text replacement question text
+     * @param mandatory whether an answer is required
+     * @param model values used when showing the form again
+     * @param redirect messages used after a redirect
+     * @return the form page or a redirect to the question list
+     */
     @PostMapping("/{id}")
     public String update(@PathVariable long id,
                          @RequestParam String text,
@@ -112,7 +153,13 @@ public class AdminQuestionController {
         }
     }
 
-    // The "Deactivate" button was clicked
+    /**
+     * Hides a question from new sessions.
+     *
+     * @param id id of the question
+     * @param redirect success or error message for the list page
+     * @return a redirect to the question list
+     */
     @PostMapping("/{id}/deactivate")
     public String deactivate(@PathVariable long id, RedirectAttributes redirect) {
         try {
