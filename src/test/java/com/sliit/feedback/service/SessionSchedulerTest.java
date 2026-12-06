@@ -104,6 +104,17 @@ class SessionSchedulerTest {
     }
 
     @Test
+    void manualCloseOfClosedSessionFailsWithoutNotifyingAgain() {
+        scheduler.updateStatuses(OPEN);
+        scheduler.updateStatuses(CLOSE);
+
+        assertThrows(SessionStateException.class, () -> scheduler.closeManually(sessionId));
+
+        assertEquals(SessionStatus.CLOSED, currentStatus());
+        assertEquals(1, counter.count);
+    }
+
+    @Test
     void manualCloseOfUnknownSessionFails() {
         assertThrows(SessionNotFoundException.class, () -> scheduler.closeManually(99));
     }

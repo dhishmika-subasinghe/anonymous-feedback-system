@@ -67,4 +67,14 @@ class QuestionServiceTest {
     void unknownIdThrowsNotFound() {
         assertThrows(QuestionNotFoundException.class, () -> service.getById(99));
     }
+
+    @Test
+    void editWithUnknownIdThrowsNotFound() {
+        assertThrows(QuestionNotFoundException.class, () -> service.edit(99, "New text", true));
+    }
+
+    @Test
+    void deactivateWithUnknownIdThrowsNotFound() {
+        assertThrows(QuestionNotFoundException.class, () -> service.deactivate(99));
+    }
 }

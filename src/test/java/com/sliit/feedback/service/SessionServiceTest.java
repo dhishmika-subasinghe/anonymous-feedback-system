@@ -81,6 +81,12 @@ class SessionServiceTest {
     }
 
     @Test
+    void nullQuestionIdIsRejected() {
+        assertThrows(ValidationException.class, () -> createSession(Arrays.asList(question1, null)));
+        assertEquals(0, sessions.listAll().size());
+    }
+
+    @Test
     void sessionThatIsAlreadyOverIsRejected() {
         LocalDateTime open = LocalDateTime.now().minusDays(2);
         LocalDateTime close = LocalDateTime.now().minusDays(1);
@@ -91,6 +97,42 @@ class SessionServiceTest {
     @Test
     void unknownSessionIdThrowsNotFound() {
         assertThrows(SessionNotFoundException.class, () -> sessions.getById(42));
+    }
+
+    @Test
+    void editWithUnknownSessionIdThrowsNotFound() {
+        LocalDateTime open = LocalDateTime.now().plusDays(2);
+        assertThrows(SessionNotFoundException.class, () -> sessions.edit(42, "EC2943", "OOP",
+                "Dr. Silva", "silva@sliit.lk", "Y2S1 2026", open, open.plusHours(8),
+                60, 5, Arrays.asList(question1)));
+    }
+
+    @Test
+    void editWithNullCloseTimeIsRejectedWithoutChangingTheSession() {
+        FeedbackSession session = createSession(Arrays.asList(question1));
+        LocalDateTime open = LocalDateTime.now().plusDays(2);
+
+        assertThrows(ValidationException.class, () -> sessions.edit(session.getId(), "EC2493",
+                "Changed name", "Dr. Perera", "perera@sliit.lk", "Y2S2 2026",
+                open, null, 70, 8, Arrays.asList(question2)));
+
+        assertEquals("EC2943", session.getModuleCode());
+        assertEquals("OOP", session.getModuleName());
+        assertEquals(Arrays.asList(question1), session.getQuestionIds());
+    }
+
+    @Test
+    void editWithUnknownQuestionLeavesSessionUnchanged() {
+        FeedbackSession session = createSession(Arrays.asList(question1));
+        LocalDateTime open = LocalDateTime.now().plusDays(2);
+
+        assertThrows(QuestionNotFoundException.class, () -> sessions.edit(session.getId(), "EC2493",
+                "Changed name", "Dr. Perera", "perera@sliit.lk", "Y2S2 2026",
+                open, open.plusHours(5), 70, 8, Arrays.asList(999L)));
+
+        assertEquals("EC2943", session.getModuleCode());
+        assertEquals("OOP", session.getModuleName());
+        assertEquals(Arrays.asList(question1), session.getQuestionIds());
     }
 
     @Test
