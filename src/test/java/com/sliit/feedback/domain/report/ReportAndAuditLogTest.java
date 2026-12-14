@@ -34,11 +34,10 @@ class ReportAndAuditLogTest {
     @Test
     void auditEntryRecordsStaffActionWithSafeSummary() {
         AuditLogEntry entry = new AuditLogEntry(0, 4,
-                LocalDateTime.of(2026, 12, 14, 11, 0), " REPORT_APPROVED ", "Approved aggregate report");
+                LocalDateTime.of(2026, 12, 14, 11, 0), "REPORT_APPROVED");
 
         assertEquals(4, entry.getActorUserId());
         assertEquals("REPORT_APPROVED", entry.getAction());
-        assertEquals("Approved aggregate report", entry.getDetails());
     }
 
     @Test
@@ -46,8 +45,8 @@ class ReportAndAuditLogTest {
         assertThrows(ValidationException.class,
                 () -> new Report(0, 0, LocalDateTime.of(2026, 12, 14, 10, 0)));
         assertThrows(ValidationException.class,
-                () -> new AuditLogEntry(0, 0, LocalDateTime.of(2026, 12, 14, 11, 0), "APPROVE", ""));
+                () -> new AuditLogEntry(0, 0, LocalDateTime.of(2026, 12, 14, 11, 0), "APPROVE"));
         assertThrows(ValidationException.class,
-                () -> new AuditLogEntry(0, 4, LocalDateTime.of(2026, 12, 14, 11, 0), " ", ""));
+                () -> new AuditLogEntry(0, 4, LocalDateTime.of(2026, 12, 14, 11, 0), "report approved"));
     }
 }

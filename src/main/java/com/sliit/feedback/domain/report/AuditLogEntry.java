@@ -4,14 +4,13 @@ import com.sliit.feedback.exception.ValidationException;
 
 import java.time.LocalDateTime;
 
-/** A record of a staff action; details must never contain student or access-code data. */
+/** A record of a staff action using a fixed action code, without free-text student data. */
 public class AuditLogEntry {
 
     private long id;
     private final long actorUserId;
     private final LocalDateTime occurredAt;
     private final String action;
-    private final String details;
 
     /**
      * Creates an immutable audit event for a staff account.
@@ -20,10 +19,9 @@ public class AuditLogEntry {
      * @param actorUserId staff account that performed the action
      * @param occurredAt time the action occurred
      * @param action short action name
-     * @param details safe summary without student or access-code data
      */
     public AuditLogEntry(long id, long actorUserId, LocalDateTime occurredAt,
-                         String action, String details) {
+                         String action) {
         setId(id);
         if (actorUserId < 1) {
             throw new ValidationException("Audit actor id must be positive");
@@ -31,16 +29,12 @@ public class AuditLogEntry {
         if (occurredAt == null) {
             throw new ValidationException("Audit time is required");
         }
-        if (action == null || action.trim().isEmpty() || action.trim().length() > 100) {
-            throw new ValidationException("Audit action must contain 1 to 100 characters");
-        }
-        if (details != null && details.length() > 300) {
-            throw new ValidationException("Audit details must be no more than 300 characters");
+        if (action == null || !action.matches("[A-Z][A-Z0-9_]{0,99}")) {
+            throw new ValidationException("Audit action must be an uppercase action code");
         }
         this.actorUserId = actorUserId;
         this.occurredAt = occurredAt;
         this.action = action.trim();
-        this.details = details == null ? "" : details.trim();
     }
 
     /** @return saved audit entry id, or 0 before saving */
@@ -69,10 +63,5 @@ public class AuditLogEntry {
     /** @return short action name */
     public String getAction() {
         return action;
-    }
-
-    /** @return safe action summary, without student or access-code information */
-    public String getDetails() {
-        return details;
     }
 }
