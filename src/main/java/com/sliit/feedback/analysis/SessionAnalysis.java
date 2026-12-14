@@ -7,7 +7,7 @@ import java.util.List;
 public record SessionAnalysis(long sessionId, String moduleCode, String moduleName,
                               String lecturerName, String semester, LocalDateTime closedAt,
                               AnalysisSummary summary, List<QuestionAnalysisResult> questions,
-                              FeedbackInsights insights) {
+                              FeedbackInsights insights, ReportReadiness reportReadiness) {
     public SessionAnalysis {
         questions = questions == null ? List.of() : List.copyOf(questions);
     }

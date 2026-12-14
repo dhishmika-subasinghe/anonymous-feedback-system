@@ -15,6 +15,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -28,7 +29,7 @@ class AnalysisServiceTest {
         AnalysisService service = new AnalysisService(scheduler, responseRepository, questionRepository,
                 List.of(new RatingAnalysis(new StatisticsCalculator()), new MultipleChoiceAnalysis(),
                         new TextAnalysis(new CommentAnalyzer("helpful,clear", "poor,confusing"))),
-                new AnalysisSummaryCalculator(), new InsightAnalyzer());
+                new AnalysisSummaryCalculator(), new InsightAnalyzer(), new MinResponseChecker(1));
         verify(scheduler).addListener(service);
 
         RatingQuestion question = new RatingQuestion("Rate the module", true);
@@ -52,5 +53,6 @@ class AnalysisServiceTest {
         assertEquals(1, result.questions().size());
         assertEquals(1L, result.questions().get(0).answerCount());
         assertEquals(List.of("MODULE (average 5.00/5)"), result.insights().strengths());
+        assertFalse(result.reportReadiness().eligible());
     }
 }

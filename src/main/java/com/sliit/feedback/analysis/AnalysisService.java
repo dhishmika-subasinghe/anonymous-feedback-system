@@ -29,16 +29,19 @@ public class AnalysisService implements SessionClosedListener {
     private final List<QuestionAnalysisStrategy> strategies;
     private final AnalysisSummaryCalculator summaryCalculator;
     private final InsightAnalyzer insightAnalyzer;
+    private final MinResponseChecker minResponseChecker;
     private final Map<Long, SessionAnalysis> completed = new ConcurrentHashMap<>();
 
     public AnalysisService(SessionScheduler scheduler, ResponseRepository responses,
                            QuestionRepository questions, List<QuestionAnalysisStrategy> strategies,
-                           AnalysisSummaryCalculator summaryCalculator, InsightAnalyzer insightAnalyzer) {
+                           AnalysisSummaryCalculator summaryCalculator, InsightAnalyzer insightAnalyzer,
+                           MinResponseChecker minResponseChecker) {
         this.responses = responses;
         this.questions = questions;
         this.strategies = List.copyOf(strategies);
         this.summaryCalculator = summaryCalculator;
         this.insightAnalyzer = insightAnalyzer;
+        this.minResponseChecker = minResponseChecker;
         scheduler.addListener(this);
     }
 
@@ -70,11 +73,16 @@ public class AnalysisService implements SessionClosedListener {
 
         AnalysisSummary summary = summaryCalculator.calculate(results, responseCount, session.getEnrolment());
         FeedbackInsights insights = insightAnalyzer.analyze(results, summary);
+        ReportReadiness readiness = minResponseChecker.check(session, responseCount);
         SessionAnalysis analysis = new SessionAnalysis(session.getId(), session.getModuleCode(),
                 session.getModuleName(), session.getLecturerName(), session.getSemester(),
-                LocalDateTime.now(), summary, results, insights);
+                LocalDateTime.now(), summary, results, insights, readiness);
         completed.put(session.getId(), analysis);
         log.info("Completed anonymous analysis for session {} with {} responses", session.getId(), responseCount);
+        if (!readiness.eligible()) {
+            log.warn("Administrator attention: session {} has {} responses; {} required. No report should be created.",
+                    session.getId(), responseCount, readiness.requiredResponses());
+        }
     }
 
     /** Returns the analysis created in this running application instance, or null if absent. */
