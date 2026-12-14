@@ -1,0 +1,81 @@
+package com.sliit.feedback.analysis;
+
+import com.sliit.feedback.domain.question.Question;
+import com.sliit.feedback.domain.response.Answer;
+import com.sliit.feedback.domain.response.Response;
+import com.sliit.feedback.domain.session.FeedbackSession;
+import com.sliit.feedback.observer.SessionClosedListener;
+import com.sliit.feedback.repository.QuestionRepository;
+import com.sliit.feedback.repository.ResponseRepository;
+import com.sliit.feedback.service.SessionScheduler;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+/** Builds anonymous analysis as soon as the scheduler closes a session. */
+@Service
+public class AnalysisService implements SessionClosedListener {
+    private static final Logger log = LoggerFactory.getLogger(AnalysisService.class);
+
+    private final ResponseRepository responses;
+    private final QuestionRepository questions;
+    private final List<QuestionAnalysisStrategy> strategies;
+    private final AnalysisSummaryCalculator summaryCalculator;
+    private final Map<Long, SessionAnalysis> completed = new ConcurrentHashMap<>();
+
+    public AnalysisService(SessionScheduler scheduler, ResponseRepository responses,
+                           QuestionRepository questions, List<QuestionAnalysisStrategy> strategies,
+                           AnalysisSummaryCalculator summaryCalculator) {
+        this.responses = responses;
+        this.questions = questions;
+        this.strategies = List.copyOf(strategies);
+        this.summaryCalculator = summaryCalculator;
+        scheduler.addListener(this);
+    }
+
+    /** Analyzes only the selected questions and never exposes response identifiers. */
+    @Override
+    public void onSessionClosed(FeedbackSession session) {
+        long responseCount = responses.countBySessionId(session.getId());
+        List<Response> anonymousResponses = responses.findBySessionShuffled(session.getId());
+        Map<Long, List<String>> answersByQuestion = new LinkedHashMap<>();
+        for (Long questionId : session.getQuestionIds()) answersByQuestion.put(questionId, new ArrayList<>());
+        for (Response response : anonymousResponses) {
+            for (Answer answer : response.getAnswers()) {
+                List<String> values = answersByQuestion.get(answer.getQuestionId());
+                if (values != null && !answer.getText().isBlank()) values.add(answer.getText());
+            }
+        }
+
+        List<QuestionAnalysisResult> results = new ArrayList<>();
+        for (Map.Entry<Long, List<String>> entry : answersByQuestion.entrySet()) {
+            Question question = questions.findById(entry.getKey());
+            if (question == null) {
+                log.warn("Question {} for closed session {} is missing; skipping it", entry.getKey(), session.getId());
+                continue;
+            }
+            QuestionAnalysisStrategy strategy = strategies.stream().filter(item -> item.supports(question))
+                    .findFirst().orElseThrow(() -> new IllegalStateException("No analysis strategy for question type " + question.getType()));
+            results.add(strategy.analyze(new QuestionAnalysisInput(question, entry.getValue())));
+        }
+
+        AnalysisSummary summary = summaryCalculator.calculate(results, responseCount, session.getEnrolment());
+        SessionAnalysis analysis = new SessionAnalysis(session.getId(), session.getModuleCode(),
+                session.getModuleName(), session.getLecturerName(), session.getSemester(),
+                LocalDateTime.now(), summary, results);
+        completed.put(session.getId(), analysis);
+        log.info("Completed anonymous analysis for session {} with {} responses", session.getId(), responseCount);
+    }
+
+    /** Returns the analysis created in this running application instance, or null if absent. */
+    public SessionAnalysis findCompleted(long sessionId) {
+        return completed.get(sessionId);
+    }
+}
