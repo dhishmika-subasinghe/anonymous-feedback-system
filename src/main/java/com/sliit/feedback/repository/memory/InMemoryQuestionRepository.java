@@ -3,12 +3,14 @@ package com.sliit.feedback.repository.memory;
 import com.sliit.feedback.domain.question.Question;
 import com.sliit.feedback.repository.QuestionRepository;
 import org.springframework.stereotype.Repository;
+import org.springframework.context.annotation.Profile;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /** Keeps the questions in a list in memory. The data is lost when the program stops. */
 @Repository
+@Profile("memory")
 public class InMemoryQuestionRepository implements QuestionRepository {
 
     private List<Question> questions = new ArrayList<>();

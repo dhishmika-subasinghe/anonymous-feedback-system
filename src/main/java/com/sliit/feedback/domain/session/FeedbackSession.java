@@ -105,6 +105,29 @@ public class FeedbackSession {
                 openAt, closeAt, enrolment, minResponses);
     }
 
+    /** Rebuilds a saved session from stored fields without bypassing the normal validation rules. */
+    public static FeedbackSession restore(long id, String moduleCode, String moduleName,
+                                          String lecturerName, String lecturerEmail, String semester,
+                                          LocalDateTime openAt, LocalDateTime closeAt, int enrolment,
+                                          int minResponses, SessionStatus status, List<Long> questionIds) {
+        if (status == null) {
+            throw new ValidationException("Session status is required");
+        }
+        FeedbackSession session = new FeedbackSession(moduleCode, moduleName, lecturerName, lecturerEmail,
+                semester, openAt, closeAt, enrolment, minResponses);
+        session.setId(id);
+        if (questionIds != null && !questionIds.isEmpty()) {
+            session.assignQuestions(questionIds);
+        }
+        if (status == SessionStatus.OPEN || status == SessionStatus.CLOSED) {
+            session.open();
+        }
+        if (status == SessionStatus.CLOSED) {
+            session.close();
+        }
+        return session;
+    }
+
     /**
      * Replaces all session details while the session is still scheduled.
      * The constructor checks the new values before any old value is replaced.

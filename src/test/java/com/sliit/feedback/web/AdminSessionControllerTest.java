@@ -4,12 +4,14 @@ import com.sliit.feedback.domain.question.Question;
 import com.sliit.feedback.domain.session.FeedbackSession;
 import com.sliit.feedback.service.QuestionService;
 import com.sliit.feedback.service.SessionService;
+import com.sliit.feedback.repository.SessionRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -27,6 +29,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@Transactional
 class AdminSessionControllerTest {
 
     private static final DateTimeFormatter FORM_DATE_TIME_FORMAT =
@@ -40,6 +43,9 @@ class AdminSessionControllerTest {
 
     @Autowired
     private QuestionService questionService;
+
+    @Autowired
+    private SessionRepository sessionRepository;
 
     private FeedbackSession session;
     private long questionId;
@@ -105,6 +111,7 @@ class AdminSessionControllerTest {
     @Test
     void openSessionIsNotEditableFromWeb() throws Exception {
         session.open();
+        sessionRepository.save(session);
         LocalDateTime open = LocalDateTime.now().plusDays(3).withSecond(0).withNano(0);
 
         mockMvc.perform(post("/admin/sessions/{id}", session.getId())
