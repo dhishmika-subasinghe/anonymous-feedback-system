@@ -54,7 +54,7 @@ public class SampleDataGenerator implements ApplicationRunner {
         Question comment = questions.add("TEXT", "What helped your learning?", false, null, "COMMENTS");
 
         LocalDateTime now = LocalDateTime.now();
-        FeedbackSession session = sessions.create("EC2943", "Demo Object Oriented Programming",
+        FeedbackSession session = sessions.create("EC2493", "Demo Object Oriented Programming",
                 "Demo Lecturer", "demo.lic@example.test", "Demo Semester 2026",
                 now.minusMinutes(2), now.plusHours(1), 40, 20,
                 List.of(lecturerRating.getId(), moduleRating.getId(), comment.getId()));

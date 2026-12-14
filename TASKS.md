@@ -1,6 +1,6 @@
 # Anonymous Student Feedback System – Structure & Task List
 
-EC2943 Object Oriented Programming · Company E · Deadline: **Fri 18 Dec 2026, 5:00 PM**
+EC2493 Object Oriented Programming · Company E · Deadline: **Fri 18 Dec 2026, 5:00 PM**
 Plan written: Mon 30 Nov 2026. Tick a box (`[x]`) in the same commit that finishes the task.
 
 ---
