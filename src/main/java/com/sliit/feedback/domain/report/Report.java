@@ -14,6 +14,7 @@ public class Report {
     private DeliveryStatus deliveryStatus = DeliveryStatus.PENDING;
     private String filePath;
     private String rejectionComment;
+    private int deliveryAttempts;
 
     /**
      * Creates a draft report record.
@@ -105,5 +106,17 @@ public class Report {
             throw new ValidationException("Rejection comment must be at most 1000 characters");
         }
         this.rejectionComment = rejectionComment == null || rejectionComment.isBlank() ? null : rejectionComment.trim();
+    }
+
+    /** @return number of delivery attempts made so far */
+    public int getDeliveryAttempts() { return deliveryAttempts; }
+
+    /** Counts one attempt before a delivery result is saved. */
+    public void recordDeliveryAttempt() { deliveryAttempts++; }
+
+    /** Restores the attempt count from storage. */
+    public void setDeliveryAttempts(int attempts) {
+        if (attempts < 0) throw new ValidationException("Delivery attempts cannot be negative");
+        this.deliveryAttempts = attempts;
     }
 }

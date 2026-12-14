@@ -16,10 +16,12 @@ import java.time.LocalDateTime;
 public class ApprovalService {
     private final ReportRepository reports;
     private final AuditLogRepository auditLog;
+    private final ReportDeliveryService delivery;
 
-    public ApprovalService(ReportRepository reports, AuditLogRepository auditLog) {
+    public ApprovalService(ReportRepository reports, AuditLogRepository auditLog, ReportDeliveryService delivery) {
         this.reports = reports;
         this.auditLog = auditLog;
+        this.delivery = delivery;
     }
 
     /** Places a draft or corrected rejected report in the Dean's queue. */
@@ -41,7 +43,7 @@ public class ApprovalService {
         report.setStatus(ReportStatus.APPROVED);
         Report saved = reports.save(report);
         auditLog.save(new AuditLogEntry(0, deanUserId, LocalDateTime.now(), "REPORT_APPROVED"));
-        return saved;
+        return delivery.deliverApproved(saved.getId());
     }
 
     /** Rejects a report with a reason that the Administrator can use to revise it. */

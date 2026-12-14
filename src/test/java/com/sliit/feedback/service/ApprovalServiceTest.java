@@ -20,13 +20,15 @@ import static org.mockito.Mockito.when;
 class ApprovalServiceTest {
     private final ReportRepository reports = mock(ReportRepository.class);
     private final AuditLogRepository audit = mock(AuditLogRepository.class);
-    private final ApprovalService service = new ApprovalService(reports, audit);
+    private final ReportDeliveryService delivery = mock(ReportDeliveryService.class);
+    private final ApprovalService service = new ApprovalService(reports, audit, delivery);
 
     @Test
     void acceptsDraftThenApprovesAndAuditsDeanDecision() {
         Report report = report(ReportStatus.DRAFT);
         when(reports.findById(5L)).thenReturn(report);
         when(reports.save(any())).thenAnswer(call -> call.getArgument(0));
+        when(delivery.deliverApproved(5L)).thenAnswer(call -> report);
         assertEquals(ReportStatus.PENDING_APPROVAL, service.submitForApproval(5).getStatus());
         assertEquals(ReportStatus.APPROVED, service.approve(5, 12).getStatus());
         verify(audit).save(any(AuditLogEntry.class));

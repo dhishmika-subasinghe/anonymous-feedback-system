@@ -7,10 +7,17 @@
 </head>
 <body class="bg-light"><main class="container py-4">
   <h1 class="h3">Feedback reports</h1>
-  <table class="table table-striped"><thead><tr><th>Report</th><th>Session</th><th>Status</th><th>Created</th><th>Dean comment</th></tr></thead>
+  <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
+  <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+  <table class="table table-striped"><thead><tr><th>Report</th><th>Session</th><th>Approval</th><th>Email</th><th>Attempts</th><th>Created</th><th>Dean comment</th><th></th></tr></thead>
     <tbody><tr th:each="report : ${reports}">
       <td th:text="${report.id}"></td><td th:text="${report.sessionId}"></td><td th:text="${report.status}"></td>
+      <td th:text="${report.deliveryStatus}"></td><td th:text="${report.deliveryAttempts}"></td>
       <td th:text="${report.createdAt}"></td><td th:text="${report.rejectionComment ?: '-'}"></td>
+      <td><form method="post" th:if="${report.status.name() == 'APPROVED' and report.deliveryStatus.name() != 'SENT'}"
+                th:action="@{/admin/reports/{id}/retry(id=${report.id})}">
+        <button class="btn btn-sm btn-outline-primary" type="submit">Try email again</button>
+      </form></td>
     </tr></tbody>
   </table>
   <p th:if="${#lists.isEmpty(reports)}">No reports have been generated.</p>
