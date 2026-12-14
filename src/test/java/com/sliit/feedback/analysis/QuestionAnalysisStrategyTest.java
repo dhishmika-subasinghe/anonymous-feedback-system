@@ -53,7 +53,7 @@ class QuestionAnalysisStrategyTest {
     void textStrategyPassesOnlyNonEmptyCommentsToCommentAnalysis() {
         TextQuestion question = new TextQuestion("Comment", false);
         question.setId(9);
-        QuestionAnalysisResult result = new TextAnalysis().analyze(
+        QuestionAnalysisResult result = new TextAnalysis(new CommentAnalyzer("helpful,clear", "poor,confusing")).analyze(
                 new QuestionAnalysisInput(question, List.of("Clear lectures", "", "  Helpful notes  ")));
         assertEquals(2, result.answerCount());
         assertEquals(List.of("Clear lectures", "Helpful notes"), result.textAnswers());

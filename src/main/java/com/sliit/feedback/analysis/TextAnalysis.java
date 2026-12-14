@@ -11,6 +11,10 @@ import java.util.Optional;
 /** Strategy that collects non-empty comments for the separate comment analysis stage. */
 @Service
 public class TextAnalysis implements QuestionAnalysisStrategy {
+    private final CommentAnalyzer commentAnalyzer;
+
+    public TextAnalysis(CommentAnalyzer commentAnalyzer) { this.commentAnalyzer = commentAnalyzer; }
+
     @Override
     public boolean supports(Question question) { return question instanceof TextQuestion; }
 
@@ -21,7 +25,8 @@ public class TextAnalysis implements QuestionAnalysisStrategy {
         }
         List<String> comments = input.answers().stream().filter(value -> value != null && !value.isBlank())
                 .map(String::trim).toList();
+        CommentAnalysis analysis = commentAnalyzer.analyze(comments);
         return new QuestionAnalysisResult(question.getId(), question.getText(), question.getSection(), question.getType(),
-                comments.size(), Optional.empty(), java.util.Map.of(), comments);
+                analysis.commentCount(), Optional.empty(), java.util.Map.of(), analysis.anonymizedComments(), Optional.of(analysis));
     }
 }

@@ -26,7 +26,8 @@ class AnalysisServiceTest {
         ResponseRepository responseRepository = mock(ResponseRepository.class);
         QuestionRepository questionRepository = mock(QuestionRepository.class);
         AnalysisService service = new AnalysisService(scheduler, responseRepository, questionRepository,
-                List.of(new RatingAnalysis(new StatisticsCalculator()), new MultipleChoiceAnalysis(), new TextAnalysis()),
+                List.of(new RatingAnalysis(new StatisticsCalculator()), new MultipleChoiceAnalysis(),
+                        new TextAnalysis(new CommentAnalyzer("helpful,clear", "poor,confusing"))),
                 new AnalysisSummaryCalculator());
         verify(scheduler).addListener(service);
 
