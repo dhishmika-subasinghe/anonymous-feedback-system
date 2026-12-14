@@ -9,6 +9,9 @@ public interface AccessCodeRepository {
     /** Stores a batch of newly generated access-code hashes. */
     void saveAll(List<AccessCode> accessCodes);
 
+    /** Finds a code record by its hash, or returns null when it is unknown. */
+    AccessCode findByHash(String codeHash);
+
     /** Atomically marks a matching, unused code as used. */
     boolean consume(String codeHash, long sessionId);
 

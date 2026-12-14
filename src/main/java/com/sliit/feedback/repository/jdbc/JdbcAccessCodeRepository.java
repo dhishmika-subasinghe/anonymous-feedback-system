@@ -31,6 +31,14 @@ public class JdbcAccessCodeRepository implements AccessCodeRepository {
     }
 
     @Override
+    public AccessCode findByHash(String codeHash) {
+        List<AccessCode> rows = jdbc.query("SELECT code_hash,session_id,is_used,created_date FROM access_codes WHERE code_hash=?",
+                (rs, row) -> new AccessCode(rs.getString("code_hash"), rs.getLong("session_id"),
+                        rs.getDate("created_date").toLocalDate(), rs.getBoolean("is_used")), codeHash);
+        return rows.isEmpty() ? null : rows.get(0);
+    }
+
+    @Override
     public boolean consume(String codeHash, long sessionId) {
         return jdbc.update("UPDATE access_codes SET is_used=TRUE WHERE code_hash=? AND session_id=? AND is_used=FALSE",
                 codeHash, sessionId) == 1;
