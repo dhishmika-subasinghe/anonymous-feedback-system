@@ -6,6 +6,7 @@ import com.sliit.feedback.exception.ValidationException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * One feedback window for one module, one lecturer and one semester.
@@ -48,7 +49,7 @@ public class FeedbackSession {
                            int enrolment, int minResponses) {
 
         // check every value first, a wrong value throws ValidationException
-        this.moduleCode = checkText(moduleCode, "Module code").toUpperCase();
+        this.moduleCode = checkText(moduleCode, "Module code").toUpperCase(Locale.ROOT);
         this.moduleName = checkText(moduleName, "Module name");
         this.lecturerName = checkText(lecturerName, "Lecturer name");
         this.lecturerEmail = checkText(lecturerEmail, "Lecturer email");
@@ -79,6 +80,67 @@ public class FeedbackSession {
         this.minResponses = minResponses;
 
         this.status = SessionStatus.SCHEDULED;   // every new session starts as SCHEDULED
+    }
+
+    /**
+     * Creates a session from the module, lecturer, and semester domain objects.
+     * The original text-based constructor remains available for the current admin form.
+     *
+     * @param module module receiving feedback
+     * @param lecturer lecturer in charge
+     * @param semester academic semester
+     * @param openAt time when the session may open
+     * @param closeAt time when the session must close
+     * @param enrolment number of students enrolled in the module
+     * @param minResponses minimum responses needed for a report
+     */
+    public FeedbackSession(Module module, Lecturer lecturer, Semester semester,
+                           LocalDateTime openAt, LocalDateTime closeAt,
+                           int enrolment, int minResponses) {
+        this(module == null ? null : module.getCode(),
+                module == null ? null : module.getName(),
+                lecturer == null ? null : lecturer.getName(),
+                lecturer == null ? null : lecturer.getEmail(),
+                semester == null ? null : semester.getLabel(),
+                openAt, closeAt, enrolment, minResponses);
+    }
+
+    /** Rebuilds a saved session from stored fields without bypassing the normal validation rules.
+     *
+     * @param id saved session id
+     * @param moduleCode code of the module receiving feedback
+     * @param moduleName name of the module
+     * @param lecturerName name of the lecturer in charge
+     * @param lecturerEmail email for the approved report
+     * @param semester semester label
+     * @param openAt scheduled opening time
+     * @param closeAt scheduled closing time
+     * @param enrolment number of students enrolled
+     * @param minResponses minimum responses needed for a report
+     * @param status saved session status
+     * @param questionIds selected question ids
+     * @return the restored session
+     */
+    public static FeedbackSession restore(long id, String moduleCode, String moduleName,
+                                          String lecturerName, String lecturerEmail, String semester,
+                                          LocalDateTime openAt, LocalDateTime closeAt, int enrolment,
+                                          int minResponses, SessionStatus status, List<Long> questionIds) {
+        if (status == null) {
+            throw new ValidationException("Session status is required");
+        }
+        FeedbackSession session = new FeedbackSession(moduleCode, moduleName, lecturerName, lecturerEmail,
+                semester, openAt, closeAt, enrolment, minResponses);
+        session.setId(id);
+        if (questionIds != null && !questionIds.isEmpty()) {
+            session.assignQuestions(questionIds);
+        }
+        if (status == SessionStatus.OPEN || status == SessionStatus.CLOSED) {
+            session.open();
+        }
+        if (status == SessionStatus.CLOSED) {
+            session.close();
+        }
+        return session;
     }
 
     /**

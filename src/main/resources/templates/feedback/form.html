@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anonymous feedback</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<main class="container py-4" style="max-width: 760px;">
+  <header class="mb-4">
+    <h1 class="h3">Anonymous module feedback</h1>
+    <p class="text-secondary mb-0"><strong th:text="${feedbackSession.moduleCode}">EC0000</strong> — <span th:text="${feedbackSession.moduleName}">Module</span></p>
+    <p class="text-secondary"><span th:text="${feedbackSession.semester}">Semester</span></p>
+  </header>
+  <div class="alert alert-danger" role="alert" th:if="${error}" th:text="${error}"></div>
+  <form method="post" th:action="@{/feedback/{id}(id=${feedbackSession.id})}">
+    <input type="hidden" name="code" th:value="${code}">
+    <section class="card mb-3" th:each="question,stat : ${questions}">
+      <div class="card-body">
+        <h2 class="h6"><span th:text="${stat.count}">1</span>. <span th:text="${question.text}">Question text</span>
+          <span class="text-danger" th:if="${question.mandatory}" aria-label="required">*</span>
+        </h2>
+        <fieldset th:if="${question.type == 'RATING'}">
+          <legend class="visually-hidden" th:text="${question.text}">Rating</legend>
+          <div class="d-flex flex-wrap gap-3">
+            <div class="form-check" th:each="rating : ${#numbers.sequence(1,5)}">
+              <input class="form-check-input" type="radio" th:id="|q${question.id}-${rating}|"
+                     th:name="|answers[${question.id}]|" th:value="${rating}"
+                     th:required="${question.mandatory}"
+                     th:checked="${answers[question.id] == #strings.toString(rating)}">
+              <label class="form-check-label" th:for="|q${question.id}-${rating}|" th:text="${rating}">1</label>
+            </div>
+          </div>
+          <small class="text-secondary">1 = lowest, 5 = highest</small>
+        </fieldset>
+        <fieldset th:if="${question.type == 'MULTIPLE_CHOICE'}">
+          <legend class="visually-hidden" th:text="${question.text}">Choose one</legend>
+          <div class="form-check" th:each="option,optionStat : ${question.options}">
+            <input class="form-check-input" type="radio" th:id="|q${question.id}-o${optionStat.index}|"
+                   th:name="|answers[${question.id}]|" th:value="${option}"
+                   th:required="${question.mandatory}"
+                   th:checked="${answers[question.id] == option}">
+            <label class="form-check-label" th:for="|q${question.id}-o${optionStat.index}|" th:text="${option}">Option</label>
+          </div>
+        </fieldset>
+        <div th:if="${question.type == 'TEXT'}">
+          <label class="form-label" th:for="|q${question.id}|">Your answer</label>
+          <textarea class="form-control" rows="4" maxlength="1000" th:id="|q${question.id}|"
+                    th:name="|answers[${question.id}]|" th:required="${question.mandatory}"
+                    th:text="${answers[question.id]}"></textarea>
+          <small class="text-secondary">Up to 1000 characters. Do not include your name or student number.</small>
+        </div>
+      </div>
+    </section>
+    <button class="btn btn-primary btn-lg w-100" type="submit">Submit feedback</button>
+  </form>
+</main>
+</body>
+</html>

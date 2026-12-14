@@ -4,6 +4,7 @@ import com.sliit.feedback.exception.ValidationException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Factory pattern: other classes just say the type name ("RATING", "TEXT" ...)
@@ -27,21 +28,38 @@ public class QuestionFactory {
      * @throws ValidationException when the type or its data is invalid
      */
     public static Question create(String type, String text, boolean mandatory, String optionsText) {
+        return create(type, text, mandatory, optionsText, "GENERAL");
+    }
+
+    /** Creates the requested question and assigns its report section.
+     * @param type RATING, TEXT or MULTIPLE_CHOICE
+     * @param text the question shown on the form
+     * @param mandatory whether an answer is required
+     * @param optionsText choices for a multiple-choice question
+     * @param section report section used to group this question
+     * @return a question object of the requested type
+     * @throws ValidationException when the type or its data is invalid
+     */
+    public static Question create(String type, String text, boolean mandatory,
+                                  String optionsText, String section) {
         if (type == null) {
             throw new ValidationException("Question type is required");
         }
 
-        String t = type.trim().toUpperCase();
+        String t = type.trim().toUpperCase(Locale.ROOT);
+        Question question;
 
         if (t.equals("RATING")) {
-            return new RatingQuestion(text, mandatory);
+            question = new RatingQuestion(text, mandatory);
         } else if (t.equals("TEXT")) {
-            return new TextQuestion(text, mandatory);
+            question = new TextQuestion(text, mandatory);
         } else if (t.equals("MULTIPLE_CHOICE")) {
-            return new MultipleChoiceQuestion(text, mandatory, splitOptions(optionsText));
+            question = new MultipleChoiceQuestion(text, mandatory, splitOptions(optionsText));
         } else {
             throw new ValidationException("Unknown question type: " + type);
         }
+        question.setSection(section);
+        return question;
     }
 
     /** Turns "Light, Heavy" (or one option per line) into a list of options. */

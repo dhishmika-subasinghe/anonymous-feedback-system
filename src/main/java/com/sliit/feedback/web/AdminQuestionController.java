@@ -58,6 +58,7 @@ public class AdminQuestionController {
     public String newForm(Model model) {
         model.addAttribute("editing", false);
         model.addAttribute("mandatory", true);
+        model.addAttribute("section", "GENERAL");
         return FORM_PAGE;
     }
 
@@ -68,6 +69,7 @@ public class AdminQuestionController {
      * @param text question text
      * @param mandatory whether an answer is required
      * @param options choices for a multiple-choice question
+     * @param section label used to group the question in report scores
      * @param model values used when showing the form again
      * @param redirect messages used after a redirect
      * @return the form page or a redirect to the question list
@@ -77,10 +79,11 @@ public class AdminQuestionController {
                          @RequestParam String text,
                          @RequestParam(defaultValue = "false") boolean mandatory,
                          @RequestParam(required = false) String options,
+                         @RequestParam(defaultValue = "GENERAL") String section,
                          Model model,
                          RedirectAttributes redirect) {
         try {
-            service.add(type, text, mandatory, options);
+            service.add(type, text, mandatory, options, section);
             redirect.addFlashAttribute("message", "Question added");
             return "redirect:/admin/questions";
         } catch (ValidationException e) {
@@ -91,6 +94,7 @@ public class AdminQuestionController {
             model.addAttribute("text", text);
             model.addAttribute("mandatory", mandatory);
             model.addAttribute("options", options);
+            model.addAttribute("section", section);
             return FORM_PAGE;
         }
     }
@@ -112,6 +116,7 @@ public class AdminQuestionController {
             model.addAttribute("type", question.getType());
             model.addAttribute("text", question.getText());
             model.addAttribute("mandatory", question.isMandatory());
+            model.addAttribute("section", question.getSection());
             return FORM_PAGE;
         } catch (QuestionNotFoundException e) {
             redirect.addFlashAttribute("error", e.getMessage());
@@ -125,6 +130,7 @@ public class AdminQuestionController {
      * @param id id of the question
      * @param text replacement question text
      * @param mandatory whether an answer is required
+     * @param section replacement report section label
      * @param model values used when showing the form again
      * @param redirect messages used after a redirect
      * @return the form page or a redirect to the question list
@@ -133,10 +139,11 @@ public class AdminQuestionController {
     public String update(@PathVariable long id,
                          @RequestParam String text,
                          @RequestParam(defaultValue = "false") boolean mandatory,
+                         @RequestParam(defaultValue = "GENERAL") String section,
                          Model model,
                          RedirectAttributes redirect) {
         try {
-            service.edit(id, text, mandatory);
+            service.edit(id, text, mandatory, section);
             redirect.addFlashAttribute("message", "Question updated");
             return "redirect:/admin/questions";
         } catch (ValidationException e) {
@@ -146,6 +153,7 @@ public class AdminQuestionController {
             model.addAttribute("type", service.getById(id).getType());
             model.addAttribute("text", text);
             model.addAttribute("mandatory", mandatory);
+            model.addAttribute("section", section);
             return FORM_PAGE;
         } catch (QuestionNotFoundException e) {
             redirect.addFlashAttribute("error", e.getMessage());

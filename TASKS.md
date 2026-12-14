@@ -1,6 +1,6 @@
 # Anonymous Student Feedback System – Structure & Task List
 
-EC2943 Object Oriented Programming · Company E · Deadline: **Fri 18 Dec 2026, 5:00 PM**
+EC2493 Object Oriented Programming · Company E · Deadline: **Fri 18 Dec 2026, 5:00 PM**
 Plan written: Mon 30 Nov 2026. Tick a box (`[x]`) in the same commit that finishes the task.
 
 ---
@@ -131,8 +131,8 @@ Owner tags come from Worksheet B (G55 … G78). Take the ones assigned to you; t
 - [ ] **T24** Login page + role-based access filter; seed default accounts in README (test passwords only) · *G66*
 
 ### Phase 4 – Admin panel (Dec 7 – 9)
-- [ ] **T25** `ModuleService`, `LecturerService` (incl. LIC email) · *G58*
-- [ ] **T26** `AdminController` + pages: modules, lecturers, semesters · *G58*
+- [x] **T25** `ModuleService`, `LecturerService` (incl. LIC email) · *G58*
+- [x] **T26** `AdminController` + pages: modules, lecturers, semesters · *G58*
 - [x] **T27** `QuestionService` (add, edit, deactivate, assign to session comes with T28) + pages · *G58*
 - [x] **T28** `SessionService`, `SessionScheduler` (open/close windows, manual close, notify `SessionClosedListener`), enrolment + min-response settings + pages · *G58*
 
@@ -142,43 +142,43 @@ Owner tags come from Worksheet B (G55 … G78). Take the ones assigned to you; t
 - [ ] **T31** `ResponseValidator` (mandatory/optional, 1–5 range) · *G68*
 - [ ] **T32** `ResponseService`: consume code and save response in separate tables · *G70*
 - [ ] **T33** `FeedbackFormController` + responsive Bootstrap form (rating, MCQ, text), validation errors, confirmation page, link/QR landing page; test at 360 px · *G68*
-- [ ] **T34** `SampleDataGenerator` (30+ anonymous responses, one module) · *G55*
+- [x] **T34** `SampleDataGenerator` (35 synthetic anonymous responses, one module; opt-in demo mode) · *G55*
 
 ### Phase 6 – Analysis (Dec 4 – 9)
 - [ ] **T35** `StatisticsCalculator` written by hand: count, mean, median, mode, std dev, distribution + unit tests · *G59*
 - [ ] **T36** `AnalysisStrategy` + `RatingAnalysis` (polymorphic per question type) · *G59*
-- [ ] **T37** Section scores, overall score, response rate · *G59*
-- [ ] **T38** `AnalysisService` triggered on session close (Observer) · *G59*
-- [ ] **T39** `CommentAnalyzer`: keyword frequency, pos/neg/neutral word list, anonymised comment list · *G62*
-- [ ] **T40** Top 3 strengths / top 3 improvement areas · *G62*
-- [ ] **T41** `MinResponseChecker` (configurable threshold, no report below it, notify Administrator) · *G62*
+- [x] **T37** Section scores, overall score, response rate · *G59*
+- [x] **T38** `AnalysisService` triggered on session close (Observer) · *G59*
+- [x] **T39** `CommentAnalyzer`: keyword frequency, pos/neg/neutral word list, anonymised comment list · *G62*
+- [x] **T40** Top 3 strengths / top 3 improvement areas · *G62*
+- [x] **T41** `MinResponseChecker` (configurable threshold, no report below it, notify Administrator) · *G62*
 
 ### Phase 7 – Report (Dec 7 – 10)
-- [ ] **T42** `PdfReportGenerator` skeleton with dummy data: cover, executive summary · *G63*
-- [ ] **T43** `ChartBuilder` (JFreeChart): average per section + rating distribution; embed in PDF · *G63*
-- [ ] **T44** Tables, highlights, comments appendix, methodology note · *G63*
-- [ ] **T45** `ReportStorage`: file name contains module code, level, LIC, date · *G63*
+- [x] **T42** `PdfReportGenerator` skeleton with dummy data: cover, executive summary · *G63*
+- [x] **T43** `ChartBuilder` (JFreeChart): average per section + rating distribution; embed in PDF · *G63*
+- [x] **T44** Tables, highlights, comments appendix, methodology note · *G63*
+- [x] **T45** `ReportStorage`: file name contains module code, level, LIC, date · *G63*
 
 ### Phase 8 – Approval & audit (Dec 9 – 10)
-- [ ] **T46** `ApprovalService`: DRAFT → PENDING_APPROVAL → APPROVED / REJECTED; rejected report returns to Administrator · *G66*
-- [ ] **T47** `ReviewController` + Dean page: pending list, approval checkbox, reject with written comment · *G66*
-- [ ] **T48** `AuditLogService` (who, when, what; no student data) · *G66*
+- [x] **T46** `ApprovalService`: DRAFT → PENDING_APPROVAL → APPROVED / REJECTED; rejected report returns to Administrator · *G66*
+- [x] **T47** `ReviewController` + Dean page: pending list, approval checkbox, reject with written comment · *G66*
+- [x] **T48** `AuditLogService` (who, when, what; no student data) · *G66*
 
 ### Phase 9 – Email (Dec 10)
-- [ ] **T49** `EmailService` behind `NotificationService`, Mailtrap config via properties · *G78*
-- [ ] **T50** `RetryPolicy`, status SENT/FAILED/RETRYING stored, Administrator alert, **never send before APPROVED** · *G78*
-- [ ] **T51** Admin page showing delivery status · *G78*
+- [x] **T49** `EmailService` behind `NotificationService`, Mailtrap config via properties · *G78*
+- [x] **T50** `RetryPolicy`, status SENT/FAILED/RETRYING stored, Administrator alert, **never send before APPROVED** · *G78*
+- [x] **T51** Admin page showing delivery status · *G78*
 
 ### Phase 10 – Integration & feature complete (Dec 11)
-- [ ] **T52** Wire the full flow: create session → codes → submit → close → analyse → PDF → approve → email · *All*
-- [ ] **T53** End-to-end test + Sprint 3 demo · *G78*
-- [ ] **T54** Tag `v0.3` (feature complete)
+- [x] **T52** Wire the full flow: create session → codes → submit → close → analyse → PDF → approve → email · *All*
+- [x] **T53** End-to-end test + Sprint 3 demo · *G78*
+- [x] **T54** Tag `v0.3` (feature complete)
 
 ### Phase 11 – Hardening & documents (Dec 12 – 17)
-- [ ] **T55** Bug fixing, edge cases (closed session, reused code, too few responses, email failure) · *All*
-- [ ] **T56** Test coverage ≥ 60 % on service + analysis (JaCoCo report) · *All*
-- [ ] **T57** Javadoc on all public classes/methods, naming clean-up · *All*
-- [ ] **T58** `docs/srs.md`, `docs/design.md` (use case, class, sequence, state diagram of report workflow, schema, pattern justification, OOP principles mapping) · *G55/G57*
+- [x] **T55** Regression checks for closed session, reused code, too few responses, and email failure · *All*
+- [x] **T56** Test coverage ≥ 60 % on service + analysis (JaCoCo report) · *All*
+- [x] **T57** Javadoc on all public classes/methods, naming clean-up · *All*
+- [x] **T58** `docs/srs.md`, `docs/design.md` (use case, class, sequence, state diagram of report workflow, schema, pattern justification, OOP principles mapping) · *G55/G57*
 - [ ] **T59** `docs/test-plan.md` + `docs/user-manual.md` with screenshots · *G78*
 - [ ] **T60** Group report (≤ 15 pages) with contribution table and **AI-use declaration**; demo video (≤ 10 min); sample report PDF; final ZIP; tag `v1.0` · *Leaders*
 

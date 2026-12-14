@@ -3,13 +3,18 @@ package com.sliit.feedback.repository.memory;
 import com.sliit.feedback.domain.question.Question;
 import com.sliit.feedback.repository.QuestionRepository;
 import org.springframework.stereotype.Repository;
+import org.springframework.context.annotation.Profile;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /** Keeps the questions in a list in memory. The data is lost when the program stops. */
 @Repository
+@Profile("memory")
 public class InMemoryQuestionRepository implements QuestionRepository {
+
+    /** Creates an empty in-memory question store. */
+    public InMemoryQuestionRepository() { }
 
     private List<Question> questions = new ArrayList<>();
     private long nextId = 1;
@@ -33,7 +38,7 @@ public class InMemoryQuestionRepository implements QuestionRepository {
     }
 
     @Override
-    public synchronized Question findById(long id) {
+    public synchronized Question findById(Long id) {
         for (Question question : questions) {
             if (question.getId() == id) {
                 return question;
@@ -45,5 +50,10 @@ public class InMemoryQuestionRepository implements QuestionRepository {
     @Override
     public synchronized List<Question> findAll() {
         return new ArrayList<>(questions);   // a copy
+    }
+
+    @Override
+    public synchronized boolean deleteById(Long id) {
+        return questions.removeIf(question -> question.getId() == id);
     }
 }

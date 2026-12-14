@@ -11,6 +11,9 @@ import com.sliit.feedback.exception.ValidationException;
 import com.sliit.feedback.service.QuestionService;
 import com.sliit.feedback.service.SessionScheduler;
 import com.sliit.feedback.service.SessionService;
+import com.sliit.feedback.service.ModuleService;
+import com.sliit.feedback.service.LecturerService;
+import com.sliit.feedback.service.SemesterService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -42,6 +45,9 @@ public class AdminSessionController {
     private final SessionScheduler scheduler;
     private final QuestionService questionService;
     private final AppSettings settings;
+    private final ModuleService moduleService;
+    private final LecturerService lecturerService;
+    private final SemesterService semesterService;
 
     /**
      * Creates the controller with the session, scheduler and question services.
@@ -50,13 +56,21 @@ public class AdminSessionController {
      * @param scheduler service that opens or closes sessions
      * @param questionService service that loads selected questions
      * @param settings application settings used by the form
+     * @param moduleService service that loads saved modules
+     * @param lecturerService service that loads saved lecturers
+     * @param semesterService service that loads saved semesters
      */
     public AdminSessionController(SessionService sessionService, SessionScheduler scheduler,
-                                  QuestionService questionService, AppSettings settings) {
+                                  QuestionService questionService, AppSettings settings,
+                                  ModuleService moduleService, LecturerService lecturerService,
+                                  SemesterService semesterService) {
         this.sessionService = sessionService;
         this.scheduler = scheduler;
         this.questionService = questionService;
         this.settings = settings;
+        this.moduleService = moduleService;
+        this.lecturerService = lecturerService;
+        this.semesterService = semesterService;
     }
 
     /**
@@ -164,12 +178,13 @@ public class AdminSessionController {
                          Model model,
                          RedirectAttributes redirect) {
         try {
+            SessionMasterData master = resolveMasterData(moduleCode, moduleName, lecturerName, lecturerEmail, semester);
             LocalDateTime open = parseDateTime(openAt, "Open time");
             LocalDateTime close = parseDateTime(closeAt, "Close time");
             int enrolmentNumber = parseNumber(enrolment, "Enrolment");
             int minNumber = parseNumber(minResponses, "Minimum responses");
 
-            sessionService.create(moduleCode, moduleName, lecturerName, lecturerEmail, semester,
+            sessionService.create(master.moduleCode(), master.moduleName(), master.lecturerName(), master.lecturerEmail(), master.semester(),
                     open, close, enrolmentNumber, minNumber, questionIds);
 
             redirect.addFlashAttribute("message", "Session scheduled");
@@ -217,13 +232,18 @@ public class AdminSessionController {
                          Model model,
                          RedirectAttributes redirect) {
         try {
+            FeedbackSession current = sessionService.getById(id);
+            if (current.getStatus() != SessionStatus.SCHEDULED) {
+                throw new SessionStateException("Only a scheduled session can be edited");
+            }
+            SessionMasterData master = resolveMasterData(moduleCode, moduleName, lecturerName, lecturerEmail, semester);
             LocalDateTime open = parseDateTime(openAt, "Open time");
             LocalDateTime close = parseDateTime(closeAt, "Close time");
             int enrolmentNumber = parseNumber(enrolment, "Enrolment");
             int minNumber = parseNumber(minResponses, "Minimum responses");
 
-            sessionService.edit(id, moduleCode, moduleName, lecturerName, lecturerEmail,
-                    semester, open, close, enrolmentNumber, minNumber, questionIds);
+            sessionService.edit(id, master.moduleCode(), master.moduleName(), master.lecturerName(), master.lecturerEmail(),
+                    master.semester(), open, close, enrolmentNumber, minNumber, questionIds);
 
             redirect.addFlashAttribute("message", "Session updated");
             return "redirect:/admin/sessions/" + id;
@@ -305,8 +325,42 @@ public class AdminSessionController {
         model.addAttribute("form", form);
         model.addAttribute("selectedIds", selectedIds);
         model.addAttribute("questions", questionService.listActive());
+        model.addAttribute("modules", moduleService.listAll());
+        model.addAttribute("lecturers", lecturerService.listAll());
+        model.addAttribute("semesters", semesterService.listAll());
         model.addAttribute("error", error);
     }
+
+    private SessionMasterData resolveMasterData(String moduleCode, String moduleName,
+                                                String lecturerName, String lecturerEmail, String semester) {
+        String resolvedModuleCode = moduleCode;
+        String resolvedModuleName = moduleName;
+        String resolvedLecturerName = lecturerName;
+        String resolvedLecturerEmail = lecturerEmail;
+        String resolvedSemester = semester;
+        if (!moduleService.listAll().isEmpty()) {
+            var module = moduleService.listAll().stream().filter(item -> item.getCode().equals(moduleCode)).findFirst()
+                    .orElseThrow(() -> new ValidationException("Choose a module from the saved list"));
+            resolvedModuleCode = module.getCode();
+            resolvedModuleName = module.getName();
+        }
+        if (!lecturerService.listAll().isEmpty()) {
+            var lecturer = lecturerService.listAll().stream().filter(item -> item.getEmail().equalsIgnoreCase(lecturerEmail)).findFirst()
+                    .orElseThrow(() -> new ValidationException("Choose a lecturer from the saved list"));
+            resolvedLecturerName = lecturer.getName();
+            resolvedLecturerEmail = lecturer.getEmail();
+        }
+        if (!semesterService.listAll().isEmpty()) {
+            resolvedSemester = semesterService.listAll().stream().map(com.sliit.feedback.domain.session.Semester::getLabel)
+                    .filter(item -> item.equals(semester)).findFirst()
+                    .orElseThrow(() -> new ValidationException("Choose a semester from the saved list"));
+        }
+        return new SessionMasterData(resolvedModuleCode, resolvedModuleName, resolvedLecturerName,
+                resolvedLecturerEmail, resolvedSemester);
+    }
+
+    private record SessionMasterData(String moduleCode, String moduleName, String lecturerName,
+                                     String lecturerEmail, String semester) { }
 
     private LocalDateTime parseDateTime(String value, String fieldName) {
         try {

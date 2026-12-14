@@ -38,7 +38,20 @@ public class QuestionService {
      * @throws com.sliit.feedback.exception.ValidationException when the question data is invalid
      */
     public Question add(String type, String text, boolean mandatory, String optionsText) {
-        Question question = QuestionFactory.create(type, text, mandatory, optionsText);
+        return add(type, text, mandatory, optionsText, "GENERAL");
+    }
+
+    /** Creates and saves a question in the selected report section.
+     * @param type RATING, TEXT or MULTIPLE_CHOICE
+     * @param text text shown on the feedback form
+     * @param mandatory whether an answer is required
+     * @param optionsText choices for a multiple-choice question
+     * @param section label used to group this question in report scores
+     * @return the saved question
+     * @throws com.sliit.feedback.exception.ValidationException when the question data is invalid
+     */
+    public Question add(String type, String text, boolean mandatory, String optionsText, String section) {
+        Question question = QuestionFactory.create(type, text, mandatory, optionsText, section);
         return repository.save(question);
     }
 
@@ -53,8 +66,23 @@ public class QuestionService {
      */
     public Question edit(long id, String newText, boolean mandatory) {
         Question question = getById(id);
+        return edit(id, newText, mandatory, question.getSection());
+    }
+
+    /** Changes a question's text, mandatory setting, and report section.
+     * @param id id of the question to edit
+     * @param newText replacement question text
+     * @param mandatory whether an answer is required
+     * @param section replacement report section label
+     * @return the saved question
+     * @throws QuestionNotFoundException when the id does not exist
+     * @throws com.sliit.feedback.exception.ValidationException when the new text or section is invalid
+     */
+    public Question edit(long id, String newText, boolean mandatory, String section) {
+        Question question = getById(id);
         question.setText(newText);
         question.setMandatory(mandatory);
+        question.setSection(section);
         return repository.save(question);
     }
 

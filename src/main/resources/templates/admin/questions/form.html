@@ -29,6 +29,17 @@
       <input class="form-control" id="text" name="text" maxlength="300" th:value="${text}">
     </div>
 
+    <div class="mb-3">
+      <label class="form-label" for="section">Report section</label>
+      <select class="form-select" id="section" name="section">
+        <option value="GENERAL" th:selected="${section == 'GENERAL'}">General</option>
+        <option value="LECTURER" th:selected="${section == 'LECTURER'}">Lecturer</option>
+        <option value="MODULE" th:selected="${section == 'MODULE'}">Module</option>
+        <option value="ATTENDANCE" th:selected="${section == 'ATTENDANCE'}">Attendance</option>
+        <option value="WORKLOAD" th:selected="${section == 'WORKLOAD'}">Workload</option>
+      </select>
+    </div>
+
     <div class="mb-3" id="optionsBox" th:unless="${editing}">
       <label class="form-label" for="options">Options (separate with commas or new lines)</label>
       <textarea class="form-control" id="options" name="options" rows="3" th:text="${options}"></textarea>

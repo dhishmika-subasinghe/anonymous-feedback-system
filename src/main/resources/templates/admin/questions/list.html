@@ -19,16 +19,17 @@
   <div class="table-responsive">
     <table class="table table-striped align-middle">
       <thead>
-        <tr><th>#</th><th>Question</th><th>Type</th><th>Details</th><th>Required</th><th>Status</th><th></th></tr>
+        <tr><th>#</th><th>Question</th><th>Type</th><th>Section</th><th>Details</th><th>Required</th><th>Status</th><th></th></tr>
       </thead>
       <tbody>
         <tr th:if="${#lists.isEmpty(questions)}">
-          <td colspan="7" class="text-muted text-center">No questions yet. Click "Add question".</td>
+          <td colspan="8" class="text-muted text-center">No questions yet. Click "Add question".</td>
         </tr>
         <tr th:each="q : ${questions}">
           <td th:text="${q.id}">1</td>
           <td th:text="${q.text}">Question text</td>
           <td th:text="${q.type}">RATING</td>
+          <td th:text="${q.section}">GENERAL</td>
           <td th:text="${q.details}">Rating 1 to 5</td>
           <td th:text="${q.mandatory} ? 'Yes' : 'No'">Yes</td>
           <td>

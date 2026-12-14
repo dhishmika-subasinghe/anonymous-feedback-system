@@ -15,6 +15,7 @@ public abstract class Question {
 
     private long id;            // 0 means "not saved yet"
     private String text;        // the question itself
+    private String section;      // group used to calculate report section scores
     private boolean mandatory;  // true = the student must answer
     private boolean active;     // false = hidden from new sessions
 
@@ -26,7 +27,19 @@ public abstract class Question {
      * @throws ValidationException when the text is empty or too long
      */
     public Question(String text, boolean mandatory) {
+        this(text, mandatory, "GENERAL");
+    }
+
+    /** Creates an active question with a report section.
+     *
+     * @param text the question shown on the feedback form
+     * @param mandatory whether an answer is required
+     * @param section label used to group the question in report scores
+     * @throws ValidationException when the text or section is invalid
+     */
+    public Question(String text, boolean mandatory, String section) {
         setText(text);          // uses the setter so the text is checked
+        setSection(section);
         this.mandatory = mandatory;
         this.active = true;
     }
@@ -95,6 +108,22 @@ public abstract class Question {
             throw new ValidationException("Question text must be at most 300 characters");
         }
         this.text = text.trim();
+    }
+
+    /** Gets the section used to group this question in report scores.
+     * @return the report section label
+     */
+    public String getSection() { return section; }
+
+    /** Sets a short non-empty section label such as LECTURER or MODULE.
+     * @param section the new report section label
+     * @throws ValidationException when the label is empty or too long
+     */
+    public void setSection(String section) {
+        if (section == null || section.trim().isEmpty() || section.trim().length() > 50) {
+            throw new ValidationException("Question section must contain 1 to 50 characters");
+        }
+        this.section = section.trim().toUpperCase(java.util.Locale.ROOT);
     }
 
     /**

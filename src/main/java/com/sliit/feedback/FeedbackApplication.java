@@ -12,6 +12,12 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableScheduling
 public class FeedbackApplication {
 
+    /** Creates the Spring Boot application entry point. */
+    public FeedbackApplication() { }
+
+    /** Starts the application.
+     * @param args command-line arguments
+     */
     public static void main(String[] args) {
         SpringApplication.run(FeedbackApplication.class, args);
     }

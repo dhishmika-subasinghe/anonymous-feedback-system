@@ -7,6 +7,7 @@ import com.sliit.feedback.domain.session.FeedbackSession;
  * (for example the analysis service) implements this interface and registers
  * itself with the SessionScheduler.
  */
+@FunctionalInterface
 public interface SessionClosedListener {
 
     /**
