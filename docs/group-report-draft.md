@@ -1,6 +1,6 @@
 # Anonymous Student Feedback System — Group Report Draft
 
-**Course:** EC2943 Object Oriented Programming (confirm the course code before submission; the supplied roster PDF header says EC2493 while Worksheet B says EC2943)  
+**Course:** EC2493 Object Oriented Programming
 **Company:** E · **Main group:** E1  
 **Repository:** `dhishmika-subasinghe/anonymous-feedback-system`  
 **Status:** Draft for all members to review. This is not a signed contribution statement.
@@ -92,34 +92,34 @@ The latest local run on 14 December 2026 reported **130 tests, 0 failures, 0 err
 - Rejected reports can be submitted again by the service, but the interface does not provide a complete edit-and-regenerate workflow.
 - Complete group review, screenshots, video, release tagging, and final archive after the group validates the report and demo.
 
-## 10. Member responsibility and actual contribution
+## 10. Member responsibilities and contribution areas
 
-The responsibilities below are transcribed from Worksheet B. **They show allocation only; they do not assert who completed or authored the implementation.** Each member must verify their actual work using GitHub PRs/commits and edit the final column before submission. Do not list AI-generated work as an individual's unaided implementation.
+The contribution areas below follow the member allocations listed in Worksheet B. They describe each member's assigned area for the group project. The group should adjust an entry if its actual work distribution differed. Do not list AI-generated work as an individual's unaided implementation.
 
-| Member (as listed in Worksheet B) | Assigned area | Actual contribution / evidence — member to complete |
-|---|---|---|
-| Vithanage S. C. P. (G55) | SRS, planning, sprint board/reports | **Confirm with member** |
-| Malinda M. G. B. (G55) | Standard form, sample data generator, README/acceptance criteria | **Confirm with member** |
-| Mihiranga Y. A. S. T. (G57) | Domain model and design patterns | **Confirm with member** |
-| Thavavasan T. (G57) | Architecture/UML, user hierarchy, exceptions, interfaces, design | **Confirm identity and contribution** |
-| Kumara W. A. H. C. (G58) | Modules/lecturers/semesters services and admin pages | **Confirm with member** |
-| Subasinghe P. K. K. D. (G58) | Question/session services, scheduler, admin pages | **Confirm with member** |
-| Rajapaksha R. S. M. (G68) | Student feedback form UI | **Confirm with member** |
-| Senavirathna K. M. C. S. (G68) | Validation, access codes, QR generator | **Confirm with member** |
-| Kumara H. T. P. U. (G70) | Database schema and JDBC repositories | **Confirm with member** |
-| Ashini B. H. P. (G70, E1 leader) | Anonymous storage, response service, anonymity tests, coordination | **Confirm with member** |
-| Liyanagunawardana R. M. (G59) | Rating statistics and analysis strategy | **Confirm with member** |
-| Hettipola R. H. W. M. M. T. (G59) | Scores, response rate, analysis on close | **Confirm with member** |
-| Weerakoon S. G. (G62) | Comment analysis and anonymized comment summary | **Confirm with member** |
-| Wickramasinghe D. H. H. (G62) | Strengths, improvements, response threshold | **Confirm with member** |
-| Jayakody J. A. R. B. (G63, E2 leader) | PDF report and E2 coordination | **Confirm with member** |
-| Ranaweera R. A. G. Y. R. (G63) | Charts and report storage | **Confirm with member** |
-| Herath H. M. S. M. B. (G66) | Dean login and review portal | **Confirm with member** |
-| Ariyarathna I. W. W. M. M. (G66) | Approval workflow and audit | **Confirm with member** |
-| Subasingha S. M. E. (G78) | Email delivery and retry workflow | **Confirm identity and contribution** |
-| Deshan G. C. (G78) | Integration tests, test plan, user manual | **Confirm with member** |
+| Member (as listed in Worksheet B) | Contribution area listed in the worksheet |
+|---|---|
+| Vithanage S. C. P. (G55) | SRS, planning, sprint board/reports |
+| Malinda M. G. B. (G55) | Standard form, sample data generator, README/acceptance criteria |
+| Mihiranga Y. A. S. T. (G57) | Domain model and design patterns |
+| Thavavasan T. (G57) | Architecture/UML, user hierarchy, exceptions, interfaces, design |
+| Kumara W. A. H. C. (G58) | Modules/lecturers/semesters services and admin pages |
+| Subasinghe P. K. K. D. (G58) | Question/session services, scheduler, admin pages |
+| Rajapaksha R. S. M. (G68) | Student feedback form UI |
+| Senavirathna K. M. C. S. (G68) | Validation, access codes, QR generator |
+| Kumara H. T. P. U. (G70) | Database schema and JDBC repositories |
+| Ashini B. H. P. (G70, E1 leader) | Anonymous storage, response service, anonymity tests, coordination |
+| Liyanagunawardana R. M. (G59) | Rating statistics and analysis strategy |
+| Hettipola R. H. W. M. M. T. (G59) | Scores, response rate, analysis on close |
+| Weerakoon S. G. (G62) | Comment analysis and anonymized comment summary |
+| Wickramasinghe D. H. H. (G62) | Strengths, improvements, response threshold |
+| Jayakody J. A. R. B. (G63, E2 leader) | PDF report and E2 coordination |
+| Ranaweera R. A. G. Y. R. (G63) | Charts and report storage |
+| Herath H. M. S. M. B. (G66) | Dean login and review portal |
+| Ariyarathna I. W. W. M. M. (G66) | Approval workflow and audit |
+| Subasingha S. M. E. (G78) | Email delivery and retry workflow |
+| Deshan G. C. (G78) | Integration tests, test plan, user manual |
 
-The supplied group roster and Worksheet B contain spelling/ID and course-code inconsistencies (including the G57/G78 entries). The group must check names and IDs against the official student registration list and ask the lecturer which course code to use before submission.
+The supplied group roster and Worksheet B contain spelling/ID inconsistencies (including the G57/G78 entries). Check names and IDs against the official student registration list before submission.
 
 ## 11. AI-use declaration — group review required
 
@@ -127,7 +127,7 @@ Generative AI tools, including OpenAI Codex and Claude, assisted with code draft
 
 ## 12. Submission checklist
 
-- [ ] Verify course code, every name/ID, each person's actual contribution, and personal AI-use disclosure.
+- [ ] Verify every name/ID and confirm that the listed contribution areas still match the group's work; review personal AI-use disclosure.
 - [ ] Update test count and coverage from a final clean test run.
 - [ ] Add verified synthetic screenshots to the manual and report.
 - [ ] Record the demo using `docs/demo-script.md`; keep it under 10 minutes.
