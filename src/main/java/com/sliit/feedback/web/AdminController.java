@@ -20,21 +20,37 @@ public class AdminController {
     private final LecturerService lecturers;
     private final SemesterService semesters;
 
-    /** Creates the controller with the three academic-data services. */
+    /**
+     * Creates the controller with the three academic-data services.
+     * @param modules module record service
+     * @param lecturers lecturer contact service
+     * @param semesters semester label service
+     */
     public AdminController(ModuleService modules, LecturerService lecturers, SemesterService semesters) {
         this.modules = modules;
         this.lecturers = lecturers;
         this.semesters = semesters;
     }
 
-    /** Shows all module records and their add/edit forms. */
+    /**
+     * Shows all module records and their add/edit forms.
+     * @param model view data
+     * @return module list template
+     */
     @GetMapping("/modules")
     public String modules(Model model) {
         model.addAttribute("modules", modules.listAll());
         return "admin/modules/list";
     }
 
-    /** Adds or updates a module. */
+    /**
+     * Adds or updates a module.
+     * @param id existing id for edits, or null for a new module
+     * @param code module code
+     * @param name module display name
+     * @param redirect redirect attributes for the result message
+     * @return module list route
+     */
     @PostMapping("/modules")
     public String saveModule(@RequestParam(required = false) Long id, @RequestParam String code,
                              @RequestParam String name, RedirectAttributes redirect) {
@@ -47,7 +63,12 @@ public class AdminController {
         return "redirect:/admin/modules";
     }
 
-    /** Deletes an unused module. */
+    /**
+     * Deletes an unused module.
+     * @param id module id to remove
+     * @param redirect redirect attributes for the result message
+     * @return module list route
+     */
     @PostMapping("/modules/delete")
     public String deleteModule(@RequestParam long id, RedirectAttributes redirect) {
         try { modules.delete(id); redirect.addFlashAttribute("message", "Module deleted"); }
@@ -55,14 +76,25 @@ public class AdminController {
         return "redirect:/admin/modules";
     }
 
-    /** Shows all lecturer contact records. */
+    /**
+     * Shows all lecturer contact records.
+     * @param model view data
+     * @return lecturer list template
+     */
     @GetMapping("/lecturers")
     public String lecturers(Model model) {
         model.addAttribute("lecturers", lecturers.listAll());
         return "admin/lecturers/list";
     }
 
-    /** Adds or updates a lecturer and the email used for an approved report. */
+    /**
+     * Adds or updates a lecturer and the email used for an approved report.
+     * @param id existing id for edits, or null for a new lecturer
+     * @param name lecturer display name
+     * @param email LIC email address
+     * @param redirect redirect attributes for the result message
+     * @return lecturer list route
+     */
     @PostMapping("/lecturers")
     public String saveLecturer(@RequestParam(required = false) Long id, @RequestParam String name,
                                @RequestParam String email, RedirectAttributes redirect) {
@@ -75,7 +107,12 @@ public class AdminController {
         return "redirect:/admin/lecturers";
     }
 
-    /** Deletes a lecturer who is not linked to a feedback session. */
+    /**
+     * Deletes a lecturer who is not linked to a feedback session.
+     * @param id lecturer id to remove
+     * @param redirect redirect attributes for the result message
+     * @return lecturer list route
+     */
     @PostMapping("/lecturers/delete")
     public String deleteLecturer(@RequestParam long id, RedirectAttributes redirect) {
         try { lecturers.delete(id); redirect.addFlashAttribute("message", "Lecturer deleted"); }
@@ -83,14 +120,24 @@ public class AdminController {
         return "redirect:/admin/lecturers";
     }
 
-    /** Shows all academic semester labels. */
+    /**
+     * Shows all academic semester labels.
+     * @param model view data
+     * @return semester list template
+     */
     @GetMapping("/semesters")
     public String semesters(Model model) {
         model.addAttribute("semesters", semesters.listAll());
         return "admin/semesters/list";
     }
 
-    /** Adds or updates a semester label. */
+    /**
+     * Adds or updates a semester label.
+     * @param id existing id for edits, or null for a new semester
+     * @param label semester label
+     * @param redirect redirect attributes for the result message
+     * @return semester list route
+     */
     @PostMapping("/semesters")
     public String saveSemester(@RequestParam(required = false) Long id, @RequestParam String label,
                                RedirectAttributes redirect) {
@@ -103,7 +150,12 @@ public class AdminController {
         return "redirect:/admin/semesters";
     }
 
-    /** Deletes a semester that is not linked to a feedback session. */
+    /**
+     * Deletes a semester that is not linked to a feedback session.
+     * @param id semester id to remove
+     * @param redirect redirect attributes for the result message
+     * @return semester list route
+     */
     @PostMapping("/semesters/delete")
     public String deleteSemester(@RequestParam long id, RedirectAttributes redirect) {
         try { semesters.delete(id); redirect.addFlashAttribute("message", "Semester deleted"); }

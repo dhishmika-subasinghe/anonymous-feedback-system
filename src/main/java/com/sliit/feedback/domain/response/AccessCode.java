@@ -11,7 +11,13 @@ public final class AccessCode {
     private final LocalDate createdDate;
     private final boolean used;
 
-    /** Creates a code record without retaining the original code. */
+    /**
+     * Creates a code record without retaining the original code.
+     * @param codeHash SHA-256 hash of the raw access code
+     * @param sessionId feedback session this code permits
+     * @param createdDate calendar date the code was created
+     * @param used whether the code has been consumed
+     */
     public AccessCode(String codeHash, long sessionId, LocalDate createdDate, boolean used) {
         if (codeHash == null || !codeHash.matches("[a-fA-F0-9]{64}")) {
             throw new ValidationException("Access code hash must be a SHA-256 hex string");
@@ -25,15 +31,23 @@ public final class AccessCode {
         this.used = used;
     }
 
-    /** @return the one-way code hash stored by the application */
+    /** Gets the one-way code hash stored by the application.
+     * @return stored hash
+     */
     public String getCodeHash() { return codeHash; }
 
-    /** @return the feedback session this code permits */
+    /** Gets the feedback session this code permits.
+     * @return session identifier
+     */
     public long getSessionId() { return sessionId; }
 
-    /** @return the calendar date this code was created */
+    /** Gets the calendar date this code was created.
+     * @return creation date
+     */
     public LocalDate getCreatedDate() { return createdDate; }
 
-    /** @return whether the code has already been consumed */
+    /** Checks whether the code has already been consumed.
+     * @return true when the code was used
+     */
     public boolean isUsed() { return used; }
 }

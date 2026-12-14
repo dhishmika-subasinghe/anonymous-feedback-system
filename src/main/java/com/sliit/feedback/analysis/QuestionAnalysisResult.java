@@ -6,7 +6,19 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/** Aggregated result for one question; contains no response identifier. */
+/**
+ * Aggregated result for one question; contains no response identifier.
+ *
+ * @param questionId question identifier
+ * @param questionText displayed question text
+ * @param section report section label
+ * @param questionType selected question type
+ * @param answerCount number of non-empty answers
+ * @param ratingStatistics rating measures, when this is a rating question
+ * @param answerDistribution count of each selected answer
+ * @param textAnswers free-text answers after common identifier masking
+ * @param commentAnalysis optional keyword and sentiment summary
+ */
 public record QuestionAnalysisResult(long questionId, String questionText, String section, String questionType,
                                      long answerCount, Optional<RatingStatistics> ratingStatistics,
                                      Map<String, Long> answerDistribution, List<String> textAnswers,

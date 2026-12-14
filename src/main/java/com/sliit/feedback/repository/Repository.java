@@ -2,7 +2,12 @@ package com.sliit.feedback.repository;
 
 import java.util.List;
 
-/** Common operations for storing and retrieving domain objects. */
+/**
+ * Common operations for storing and retrieving domain objects.
+ *
+ * @param <T> type of object stored
+ * @param <ID> identifier type used to find the object
+ */
 public interface Repository<T, ID> {
 
     /** Saves a new object or updates an object with an existing identifier. */

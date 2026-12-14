@@ -10,7 +10,7 @@ After the full test run on 14 Dec 2026:
 
 - Service package line coverage: **80.9%** (304 / 376 lines).
 - Analysis package line coverage: **96.5%** (247 / 256 lines).
-- Total suite: **129 tests, 0 failures, 0 errors**.
+- Total suite: **130 tests, 0 failures, 0 errors**.
 
 These figures are a snapshot and must be regenerated after any later edits.
 

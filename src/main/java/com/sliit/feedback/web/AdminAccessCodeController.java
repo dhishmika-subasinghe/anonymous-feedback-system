@@ -39,7 +39,15 @@ public class AdminAccessCodeController {
     private final int maxBatchSize;
     private final int defaultBatchSize;
 
-    /** Creates the controller with the code service and configured public application URL. */
+    /**
+     * Creates the controller with code services and the configured public application URL.
+     * @param accessCodes one-use code service
+     * @param sessions session lookup service
+     * @param qrCodeGenerator QR image generator
+     * @param baseUrl public application base URL placed into links
+     * @param maxBatchSize maximum permitted batch size
+     * @param defaultBatchSize initial form value
+     */
     public AdminAccessCodeController(AccessCodeService accessCodes, SessionService sessions,
                                      QrCodeGenerator qrCodeGenerator,
                                      @Value("${feedback.base-url:http://localhost:8081}") String baseUrl,
@@ -53,7 +61,12 @@ public class AdminAccessCodeController {
         this.defaultBatchSize = defaultBatchSize;
     }
 
-    /** Shows the code count and a form for generating a new batch. */
+    /**
+     * Shows the code count and a form for generating a new batch.
+     * @param sessionId session for which codes can be created
+     * @param model view data
+     * @return template name
+     */
     @GetMapping
     public String page(@PathVariable long sessionId, Model model) {
         FeedbackSession session = sessions.getById(sessionId);
@@ -64,7 +77,13 @@ public class AdminAccessCodeController {
         return "admin/sessions/codes";
     }
 
-    /** Generates a downloadable ZIP with a CSV and QR PNG for each new code. */
+    /**
+     * Generates a downloadable ZIP with a CSV and QR PNG for each new code.
+     * @param sessionId session receiving the codes
+     * @param count number of new codes
+     * @param redirect redirect attributes used to display validation errors
+     * @return ZIP response or redirect after a validation error
+     */
     @PostMapping
     public Object download(@PathVariable long sessionId, @RequestParam int count,
                            RedirectAttributes redirect) {

@@ -142,7 +142,7 @@ Owner tags come from Worksheet B (G55 … G78). Take the ones assigned to you; t
 - [ ] **T31** `ResponseValidator` (mandatory/optional, 1–5 range) · *G68*
 - [ ] **T32** `ResponseService`: consume code and save response in separate tables · *G70*
 - [ ] **T33** `FeedbackFormController` + responsive Bootstrap form (rating, MCQ, text), validation errors, confirmation page, link/QR landing page; test at 360 px · *G68*
-- [ ] **T34** `SampleDataGenerator` (30+ anonymous responses, one module) · *G55*
+- [x] **T34** `SampleDataGenerator` (35 synthetic anonymous responses, one module; opt-in demo mode) · *G55*
 
 ### Phase 6 – Analysis (Dec 4 – 9)
 - [ ] **T35** `StatisticsCalculator` written by hand: count, mean, median, mode, std dev, distribution + unit tests · *G59*
@@ -175,7 +175,7 @@ Owner tags come from Worksheet B (G55 … G78). Take the ones assigned to you; t
 - [ ] **T54** Tag `v0.3` (feature complete)
 
 ### Phase 11 – Hardening & documents (Dec 12 – 17)
-- [ ] **T55** Bug fixing, edge cases (closed session, reused code, too few responses, email failure) · *All*
+- [x] **T55** Regression checks for closed session, reused code, too few responses, and email failure · *All*
 - [x] **T56** Test coverage ≥ 60 % on service + analysis (JaCoCo report) · *All*
 - [ ] **T57** Javadoc on all public classes/methods, naming clean-up · *All*
 - [x] **T58** `docs/srs.md`, `docs/design.md` (use case, class, sequence, state diagram of report workflow, schema, pattern justification, OOP principles mapping) · *G55/G57*

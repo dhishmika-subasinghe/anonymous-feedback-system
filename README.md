@@ -35,6 +35,16 @@ private environment, then restart the app. To create a Dean account, also set
 once and stores a salted PBKDF2 hash. Keep these values out of Git and use test-only
 accounts for coursework demonstrations.
 
+## Synthetic demo data
+
+The default startup does not seed demo submissions. To create one demo session with 35 synthetic anonymous responses, start the application with `--feedback.demo.seed=true`:
+
+```
+mvn spring-boot:run -Dspring-boot.run.arguments=--feedback.demo.seed=true
+```
+
+This opt-in mode closes the demo session immediately so the analysis creates an example PDF in the configured report folder and queues it for Dean review. It uses only fictional names and the reserved `example.test` email domain. The generated PDF and local database are runtime artifacts; do not commit them. Demo mode creates new records each time it is enabled, so use a fresh local database when you want a clean demonstration.
+
 ## Documents
 See `docs/` and `TASKS.md`.
 

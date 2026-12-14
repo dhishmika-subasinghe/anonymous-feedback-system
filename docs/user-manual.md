@@ -9,6 +9,16 @@
 
 Use only synthetic names, modules, emails, and student counts in a demonstration. Never put passwords or SMTP credentials into Git.
 
+### Optional synthetic report demo
+
+To generate an example report without typing 35 answers by hand, start a clean local copy with the opt-in demo flag:
+
+```
+mvn spring-boot:run -Dspring-boot.run.arguments=--feedback.demo.seed=true
+```
+
+The app creates a synthetic feedback session, stores 35 answers with no student or access-code IDs, closes the session, and creates a report in the configured report folder. The report enters the Dean review queue. The flag is off by default; do not use it against a database containing real coursework data.
+
 ## Administrator workflow
 
 1. Add modules, lecturers, and semester labels.
@@ -37,4 +47,4 @@ For a coursework demo, use a sandbox such as Mailtrap. Set `FEEDBACK_SMTP_HOST`,
 
 ## Screenshots
 
-Capture fresh screenshots from the local running app after setting up synthetic data. Do not use real student records or credentials in screenshots. This repository does not include screenshots from a live course environment.
+Capture fresh screenshots from the local running app after setting up synthetic data. Suggested views are: question types, a scheduled session, the student feedback form, a confirmation page, the Administrator report list, the Dean review page, and delivery status. Do not show real student records, email/password fields, SMTP settings, QR/access-code values, or local file paths. This repository does not include screenshots from a live course environment yet; the group must capture and insert its own synthetic local screenshots before marking T59 complete.
