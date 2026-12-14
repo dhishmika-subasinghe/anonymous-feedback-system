@@ -13,6 +13,9 @@ import java.util.List;
 @Profile("memory")
 public class InMemorySessionRepository implements SessionRepository {
 
+    /** Creates an empty in-memory session store. */
+    public InMemorySessionRepository() { }
+
     private List<FeedbackSession> sessions = new ArrayList<>();
     private long nextId = 1;
 

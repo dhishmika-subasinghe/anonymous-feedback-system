@@ -177,7 +177,7 @@ Owner tags come from Worksheet B (G55 … G78). Take the ones assigned to you; t
 ### Phase 11 – Hardening & documents (Dec 12 – 17)
 - [x] **T55** Regression checks for closed session, reused code, too few responses, and email failure · *All*
 - [x] **T56** Test coverage ≥ 60 % on service + analysis (JaCoCo report) · *All*
-- [ ] **T57** Javadoc on all public classes/methods, naming clean-up · *All*
+- [x] **T57** Javadoc on all public classes/methods, naming clean-up · *All*
 - [x] **T58** `docs/srs.md`, `docs/design.md` (use case, class, sequence, state diagram of report workflow, schema, pattern justification, OOP principles mapping) · *G55/G57*
 - [ ] **T59** `docs/test-plan.md` + `docs/user-manual.md` with screenshots · *G78*
 - [ ] **T60** Group report (≤ 15 pages) with contribution table and **AI-use declaration**; demo video (≤ 10 min); sample report PDF; final ZIP; tag `v1.0` · *Leaders*

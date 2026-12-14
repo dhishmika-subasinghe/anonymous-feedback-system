@@ -17,14 +17,24 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class LoginController {
     private final AuthService authService;
 
-    /** Creates the login controller with staff authentication rules. */
+    /** Creates the login controller with staff authentication rules.
+     * @param authService service that verifies staff credentials
+     */
     public LoginController(AuthService authService) { this.authService = authService; }
 
-    /** Shows the staff sign-in page. */
+    /** Shows the staff sign-in page.
+     * @return the sign-in page name
+     */
     @GetMapping("/login")
     public String loginPage() { return "login"; }
 
-    /** Authenticates a staff member and starts a new web session. */
+    /** Authenticates a staff member and starts a new web session.
+     * @param email email address entered on the sign-in form
+     * @param password password entered on the sign-in form
+     * @param request current web request used to establish a session
+     * @param redirectAttributes messages shown if sign-in fails
+     * @return a redirect to the role-specific home page or sign-in page
+     */
     @PostMapping("/login")
     public String login(@RequestParam String email, @RequestParam String password,
                         HttpServletRequest request, RedirectAttributes redirectAttributes) {
@@ -43,7 +53,10 @@ public class LoginController {
         }
     }
 
-    /** Ends the signed-in staff session. */
+    /** Ends the signed-in staff session.
+     * @param session current staff session to invalidate
+     * @return a redirect to the sign-in page
+     */
     @PostMapping("/logout")
     public String logout(HttpSession session) {
         session.invalidate();

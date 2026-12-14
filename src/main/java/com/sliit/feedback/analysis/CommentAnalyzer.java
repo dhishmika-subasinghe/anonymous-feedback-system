@@ -23,14 +23,20 @@ public class CommentAnalyzer {
     private final Set<String> positive;
     private final Set<String> negative;
 
-    /** Creates the analyzer with comma-separated sentiment word lists from configuration. */
+    /** Creates the analyzer with comma-separated sentiment word lists from configuration.
+     * @param positiveWords comma-separated positive terms
+     * @param negativeWords comma-separated negative terms
+     */
     public CommentAnalyzer(@Value("${feedback.analysis.positive-words}") String positiveWords,
                            @Value("${feedback.analysis.negative-words}") String negativeWords) {
         this.positive = words(positiveWords);
         this.negative = words(negativeWords);
     }
 
-    /** Makes anonymized comments and counts sentiment-bearing words and frequent terms. */
+    /** Makes anonymized comments and counts sentiment-bearing words and frequent terms.
+     * @param comments free-text comments to analyze
+     * @return anonymized comments and their summary
+     */
     public CommentAnalysis analyze(List<String> comments) {
         List<String> safeComments = new ArrayList<>();
         Map<String, Long> frequencies = new LinkedHashMap<>();

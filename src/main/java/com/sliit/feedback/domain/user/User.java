@@ -30,10 +30,14 @@ public abstract class User {
         setPasswordHash(passwordHash);
     }
 
-    /** @return the role supplied by the concrete account class */
+    /** Gets the role supplied by the concrete account class.
+     * @return this account's staff role
+     */
     public abstract UserRole getRole();
 
-    /** @return the saved account id, or 0 before saving */
+    /** Gets the saved account id.
+     * @return the account id, or 0 before saving
+     */
     public long getId() {
         return id;
     }
@@ -50,7 +54,9 @@ public abstract class User {
         this.id = id;
     }
 
-    /** @return the staff member's display name */
+    /** Gets the staff member's display name.
+     * @return the account name
+     */
     public String getName() {
         return name;
     }
@@ -67,7 +73,9 @@ public abstract class User {
         this.name = name.trim();
     }
 
-    /** @return the staff member's email address */
+    /** Gets the staff member's email address.
+     * @return the account email
+     */
     public String getEmail() {
         return email;
     }
@@ -84,7 +92,9 @@ public abstract class User {
         this.email = email.trim();
     }
 
-    /** @return the stored password hash, never a plain password */
+    /** Gets the stored password hash, never a plain password.
+     * @return encoded password hash
+     */
     public String getPasswordHash() {
         return passwordHash;
     }

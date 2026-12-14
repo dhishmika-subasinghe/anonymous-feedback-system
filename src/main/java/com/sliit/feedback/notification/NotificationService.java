@@ -8,6 +8,8 @@ package com.sliit.feedback.notification;
 @FunctionalInterface
 public interface NotificationService<T> {
 
-    /** Sends the supplied notification. */
+    /** Sends the supplied notification.
+     * @param notification payload to deliver
+     */
     void send(T notification);
 }

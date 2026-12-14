@@ -12,6 +12,9 @@ import java.util.Optional;
 /** Strategy that counts selections for a multiple-choice question. */
 @Service
 public class MultipleChoiceAnalysis implements QuestionAnalysisStrategy {
+    /** Creates the stateless multiple-choice strategy. */
+    public MultipleChoiceAnalysis() { }
+
     @Override
     public boolean supports(Question question) { return question instanceof MultipleChoiceQuestion; }
 

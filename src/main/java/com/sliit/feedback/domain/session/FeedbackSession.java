@@ -105,7 +105,22 @@ public class FeedbackSession {
                 openAt, closeAt, enrolment, minResponses);
     }
 
-    /** Rebuilds a saved session from stored fields without bypassing the normal validation rules. */
+    /** Rebuilds a saved session from stored fields without bypassing the normal validation rules.
+     *
+     * @param id saved session id
+     * @param moduleCode code of the module receiving feedback
+     * @param moduleName name of the module
+     * @param lecturerName name of the lecturer in charge
+     * @param lecturerEmail email for the approved report
+     * @param semester semester label
+     * @param openAt scheduled opening time
+     * @param closeAt scheduled closing time
+     * @param enrolment number of students enrolled
+     * @param minResponses minimum responses needed for a report
+     * @param status saved session status
+     * @param questionIds selected question ids
+     * @return the restored session
+     */
     public static FeedbackSession restore(long id, String moduleCode, String moduleName,
                                           String lecturerName, String lecturerEmail, String semester,
                                           LocalDateTime openAt, LocalDateTime closeAt, int enrolment,

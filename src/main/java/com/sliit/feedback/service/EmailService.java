@@ -17,7 +17,10 @@ public class EmailService implements NotificationService {
     private final JavaMailSender mailSender;
     private final String from;
 
-    /** Creates the SMTP sender with the configured JavaMail sender and from address. */
+    /** Creates the SMTP sender with the configured JavaMail sender and from address.
+     * @param mailSender configured mail transport
+     * @param from sender email address
+     */
     public EmailService(JavaMailSender mailSender, @Value("${feedback.mail.from:${spring.mail.username:}}") String from) {
         this.mailSender = mailSender;
         this.from = from;

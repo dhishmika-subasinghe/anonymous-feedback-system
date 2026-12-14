@@ -55,17 +55,23 @@ public final class Response {
         this.answers = List.copyOf(safeAnswers);
     }
 
-    /** @return the feedback session id */
+    /** Returns the feedback session id.
+     * @return session id
+     */
     public long getSessionId() {
         return sessionId;
     }
 
-    /** @return the submission calendar date without an exact time */
+    /** Returns the submission calendar date without an exact time.
+     * @return submission date
+     */
     public LocalDate getSubmittedDate() {
         return submittedDate;
     }
 
-    /** @return an unmodifiable list of answers */
+    /** Returns an unmodifiable list of answers.
+     * @return answers in this response
+     */
     public List<Answer> getAnswers() {
         return answers;
     }

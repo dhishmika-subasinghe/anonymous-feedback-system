@@ -23,10 +23,15 @@ public class PdfReportGenerator {
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
     private final ChartBuilder charts;
 
-    /** Creates the PDF generator with a chart renderer. */
+    /** Creates the PDF generator with a chart renderer.
+     * @param charts chart renderer used in the report
+     */
     public PdfReportGenerator(ChartBuilder charts) { this.charts = charts; }
 
-    /** Generates the report bytes. Student identifiers and access codes are never accepted here. */
+    /** Generates the report bytes. Student identifiers and access codes are never accepted here.
+     * @param analysis aggregate session analysis
+     * @return generated PDF bytes
+     */
     public byte[] generate(SessionAnalysis analysis) {
         if (analysis == null) throw new IllegalArgumentException("Session analysis is required");
         if (!analysis.reportReadiness().eligible()) {

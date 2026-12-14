@@ -12,7 +12,17 @@ import java.util.OptionalDouble;
 @Service
 public class AnalysisSummaryCalculator {
 
-    /** Calculates response rate and answer-weighted average scores for each section. */
+    /** Creates a calculator that combines analysis values without external state. */
+    public AnalysisSummaryCalculator() {
+    }
+
+    /** Calculates response rate and answer-weighted average scores for each section.
+     * @param questionResults results for the selected feedback questions
+     * @param responseCount number of submitted responses
+     * @param enrolment number of students in the session
+     * @return summary containing the response rate and available rating scores
+     * @throws ValidationException when counts are outside their allowed range
+     */
     public AnalysisSummary calculate(List<QuestionAnalysisResult> questionResults,
                                      long responseCount, int enrolment) {
         if (responseCount < 0 || enrolment < 1) {

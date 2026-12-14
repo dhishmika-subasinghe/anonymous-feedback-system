@@ -69,6 +69,7 @@ public class AdminQuestionController {
      * @param text question text
      * @param mandatory whether an answer is required
      * @param options choices for a multiple-choice question
+     * @param section label used to group the question in report scores
      * @param model values used when showing the form again
      * @param redirect messages used after a redirect
      * @return the form page or a redirect to the question list
@@ -129,6 +130,7 @@ public class AdminQuestionController {
      * @param id id of the question
      * @param text replacement question text
      * @param mandatory whether an answer is required
+     * @param section replacement report section label
      * @param model values used when showing the form again
      * @param redirect messages used after a redirect
      * @return the form page or a redirect to the question list

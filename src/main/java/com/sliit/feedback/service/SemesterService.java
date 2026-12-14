@@ -13,30 +13,50 @@ import java.util.List;
 public class SemesterService {
     private final SemesterRepository semesters;
 
-    /** Creates the service with semester storage. */
+    /** Creates the service with semester storage.
+     * @param semesters repository used to store and find semesters
+     */
     public SemesterService(SemesterRepository semesters) { this.semesters = semesters; }
 
-    /** Adds a semester label. */
+    /** Adds a semester label.
+     * @param label semester name shown in the admin form
+     * @return the saved semester
+     * @throws ValidationException when the label is invalid or already used
+     */
     public Semester create(String label) { return save(new Semester(0, label)); }
 
-    /** Updates an existing semester label. */
+    /** Updates an existing semester label.
+     * @param id id of the semester to update
+     * @param label replacement semester label
+     * @return the saved semester
+     * @throws ValidationException when the semester is missing or the new label is invalid
+     */
     public Semester update(long id, String label) {
         Semester semester = require(id);
         semester.setLabel(label);
         return save(semester);
     }
 
-    /** Finds a semester, or raises a validation message for a missing id. */
+    /** Finds a semester, or raises a validation message for a missing id.
+     * @param id id of the semester to find
+     * @return the matching semester
+     * @throws ValidationException when the semester does not exist
+     */
     public Semester require(long id) {
         Semester semester = semesters.findById(id);
         if (semester == null) throw new ValidationException("Semester was not found");
         return semester;
     }
 
-    /** Lists semesters. */
+    /** Lists semesters.
+     * @return all saved semesters
+     */
     public List<Semester> listAll() { return semesters.findAll(); }
 
-    /** Deletes a semester that is not referenced by a session. */
+    /** Deletes a semester that is not referenced by a session.
+     * @param id id of the semester to delete
+     * @throws ValidationException when it is missing or used by a session
+     */
     public void delete(long id) {
         try {
             if (!semesters.deleteById(id)) throw new ValidationException("Semester was not found");

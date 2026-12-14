@@ -37,12 +37,17 @@ public class AuditLogEntry {
         this.action = action.trim();
     }
 
-    /** @return saved audit entry id, or 0 before saving */
+    /** Gets the saved audit entry id.
+     * @return the audit entry id, or 0 before saving
+     */
     public long getId() {
         return id;
     }
 
-    /** Sets a non-negative saved audit entry id. */
+    /** Sets a non-negative saved audit entry id.
+     * @param id saved audit entry id
+     * @throws ValidationException when the id is negative
+     */
     public void setId(long id) {
         if (id < 0) {
             throw new ValidationException("Audit id cannot be negative");
@@ -50,17 +55,23 @@ public class AuditLogEntry {
         this.id = id;
     }
 
-    /** @return staff user id that performed the action */
+    /** Gets the staff user id that performed the action.
+     * @return the staff account id
+     */
     public long getActorUserId() {
         return actorUserId;
     }
 
-    /** @return time the action occurred */
+    /** Gets when the action occurred.
+     * @return the action time
+     */
     public LocalDateTime getOccurredAt() {
         return occurredAt;
     }
 
-    /** @return short action name */
+    /** Gets the short action code.
+     * @return the action name
+     */
     public String getAction() {
         return action;
     }

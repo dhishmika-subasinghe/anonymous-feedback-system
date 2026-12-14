@@ -56,6 +56,9 @@ public class AdminSessionController {
      * @param scheduler service that opens or closes sessions
      * @param questionService service that loads selected questions
      * @param settings application settings used by the form
+     * @param moduleService service that loads saved modules
+     * @param lecturerService service that loads saved lecturers
+     * @param semesterService service that loads saved semesters
      */
     public AdminSessionController(SessionService sessionService, SessionScheduler scheduler,
                                   QuestionService questionService, AppSettings settings,

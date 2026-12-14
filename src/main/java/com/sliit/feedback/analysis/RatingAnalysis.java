@@ -15,7 +15,9 @@ import java.util.stream.Collectors;
 public class RatingAnalysis implements QuestionAnalysisStrategy {
     private final StatisticsCalculator calculator;
 
-    /** Creates the rating strategy with the shared statistics calculator. */
+    /** Creates the rating strategy with the shared statistics calculator.
+     * @param calculator calculator used for rating summaries
+     */
     public RatingAnalysis(StatisticsCalculator calculator) { this.calculator = calculator; }
 
     @Override

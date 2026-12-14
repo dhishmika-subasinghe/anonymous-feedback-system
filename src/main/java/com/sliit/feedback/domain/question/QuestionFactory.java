@@ -31,7 +31,15 @@ public class QuestionFactory {
         return create(type, text, mandatory, optionsText, "GENERAL");
     }
 
-    /** Creates the requested question and assigns its report section. */
+    /** Creates the requested question and assigns its report section.
+     * @param type RATING, TEXT or MULTIPLE_CHOICE
+     * @param text the question shown on the form
+     * @param mandatory whether an answer is required
+     * @param optionsText choices for a multiple-choice question
+     * @param section report section used to group this question
+     * @return a question object of the requested type
+     * @throws ValidationException when the type or its data is invalid
+     */
     public static Question create(String type, String text, boolean mandatory,
                                   String optionsText, String section) {
         if (type == null) {

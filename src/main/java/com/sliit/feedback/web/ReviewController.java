@@ -31,20 +31,30 @@ public class ReviewController {
     private final ReportRepository reports;
     private final ApprovalService approvals;
 
-    /** Creates the Dean review controller with its storage and approval workflow. */
+    /** Creates the Dean review controller with its storage and approval workflow.
+     * @param reports repository used to load and read reports
+     * @param approvals service that applies Dean decisions
+     */
     public ReviewController(ReportRepository reports, ApprovalService approvals) {
         this.reports = reports;
         this.approvals = approvals;
     }
 
-    /** Shows reports that are waiting for Dean review. */
+    /** Shows reports that are waiting for Dean review.
+     * @param model values displayed by the review page
+     * @return the Dean report-list page
+     */
     @GetMapping
     public String pending(Model model) {
         model.addAttribute("reports", reports.findByStatus(ReportStatus.PENDING_APPROVAL));
         return "dean/reports/list";
     }
 
-    /** Downloads a pending aggregate PDF for review. */
+    /** Downloads a pending aggregate PDF for review.
+     * @param id id of the report to download
+     * @return the PDF response, or a not-found response when the file is unavailable
+     * @throws IOException when the saved report file cannot be read
+     */
     @GetMapping("/{id}/pdf")
     public ResponseEntity<ByteArrayResource> pdf(@PathVariable long id) throws IOException {
         Report report = requirePending(id);
@@ -57,7 +67,12 @@ public class ReviewController {
                 .body(new ByteArrayResource(Files.readAllBytes(path)));
     }
 
-    /** Records the Dean's approval and starts delivery. */
+    /** Records the Dean's approval and starts delivery.
+     * @param id id of the report to approve
+     * @param session current Dean sign-in session
+     * @param redirect messages shown after returning to the review queue
+     * @return a redirect to the Dean report list
+     */
     @PostMapping("/{id}/approve")
     public String approve(@PathVariable long id, HttpSession session, RedirectAttributes redirect) {
         try {
@@ -67,7 +82,13 @@ public class ReviewController {
         return "redirect:/dean/reports";
     }
 
-    /** Records a rejection reason for the Administrator. */
+    /** Records a rejection reason for the Administrator.
+     * @param id id of the report to return
+     * @param comment explanation for the rejection
+     * @param session current Dean sign-in session
+     * @param redirect messages shown after returning to the review queue
+     * @return a redirect to the Dean report list
+     */
     @PostMapping("/{id}/reject")
     public String reject(@PathVariable long id, @RequestParam String comment,
                          HttpSession session, RedirectAttributes redirect) {

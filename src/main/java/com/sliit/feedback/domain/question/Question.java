@@ -30,7 +30,13 @@ public abstract class Question {
         this(text, mandatory, "GENERAL");
     }
 
-    /** Creates an active question with a report section. */
+    /** Creates an active question with a report section.
+     *
+     * @param text the question shown on the feedback form
+     * @param mandatory whether an answer is required
+     * @param section label used to group the question in report scores
+     * @throws ValidationException when the text or section is invalid
+     */
     public Question(String text, boolean mandatory, String section) {
         setText(text);          // uses the setter so the text is checked
         setSection(section);
@@ -104,10 +110,15 @@ public abstract class Question {
         this.text = text.trim();
     }
 
-    /** @return the section used to group this question in report scores */
+    /** Gets the section used to group this question in report scores.
+     * @return the report section label
+     */
     public String getSection() { return section; }
 
-    /** Sets a short non-empty section label such as LECTURER or MODULE. */
+    /** Sets a short non-empty section label such as LECTURER or MODULE.
+     * @param section the new report section label
+     * @throws ValidationException when the label is empty or too long
+     */
     public void setSection(String section) {
         if (section == null || section.trim().isEmpty() || section.trim().length() > 50) {
             throw new ValidationException("Question section must contain 1 to 50 characters");

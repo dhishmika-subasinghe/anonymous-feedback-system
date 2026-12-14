@@ -14,14 +14,24 @@ import java.io.IOException;
 /** Creates PNG charts that can be embedded in the feedback PDF. */
 @Component
 public class ChartBuilder {
-    /** Builds a bar chart of average ratings by section. */
+    /** Creates a builder for the two report charts. */
+    public ChartBuilder() {
+    }
+
+    /** Builds a bar chart of average ratings by section.
+     * @param analysis analysis results for a closed session
+     * @return PNG bytes for the section-score chart
+     */
     public byte[] sectionScores(SessionAnalysis analysis) {
         DefaultCategoryDataset dataset = new DefaultCategoryDataset();
         analysis.summary().sectionScores().forEach((section, score) -> dataset.addValue(score, "Average / 5", section));
         return png(ChartFactory.createBarChart("Average score by section", "Section", "Average (1-5)", dataset));
     }
 
-    /** Builds a chart with total counts for rating values 1 through 5. */
+    /** Builds a chart with total counts for rating values 1 through 5.
+     * @param analysis analysis results for a closed session
+     * @return PNG bytes for the rating-distribution chart
+     */
     public byte[] ratingDistribution(SessionAnalysis analysis) {
         DefaultCategoryDataset dataset = new DefaultCategoryDataset();
         for (int rating = 1; rating <= 5; rating++) {

@@ -23,7 +23,16 @@ public record QuestionAnalysisResult(long questionId, String questionText, Strin
                                      long answerCount, Optional<RatingStatistics> ratingStatistics,
                                      Map<String, Long> answerDistribution, List<String> textAnswers,
                                      Optional<CommentAnalysis> commentAnalysis) {
-    /** Keeps existing rating and choice strategies concise. */
+    /** Keeps existing rating and choice strategies concise.
+     * @param questionId question identifier
+     * @param questionText displayed question text
+     * @param section report section label
+     * @param questionType selected question type
+     * @param answerCount number of non-empty answers
+     * @param ratingStatistics rating measures, when this is a rating question
+     * @param answerDistribution count of each selected answer
+     * @param textAnswers free-text answers after common identifier masking
+     */
     public QuestionAnalysisResult(long questionId, String questionText, String section, String questionType,
                                   long answerCount, Optional<RatingStatistics> ratingStatistics,
                                   Map<String, Long> answerDistribution, List<String> textAnswers) {
@@ -31,7 +40,17 @@ public record QuestionAnalysisResult(long questionId, String questionText, Strin
                 answerDistribution, textAnswers, Optional.empty());
     }
 
-    /** Copies maps and comments to prevent callers changing the result. */
+    /** Copies maps and comments to prevent callers changing the result.
+     * @param questionId question identifier
+     * @param questionText displayed question text
+     * @param section report section label
+     * @param questionType selected question type
+     * @param answerCount number of non-empty answers
+     * @param ratingStatistics rating measures, when available
+     * @param answerDistribution count of each selected answer
+     * @param textAnswers free-text answers after common identifier masking
+     * @param commentAnalysis optional keyword and sentiment summary
+     */
     public QuestionAnalysisResult {
         ratingStatistics = ratingStatistics == null ? Optional.empty() : ratingStatistics;
         commentAnalysis = commentAnalysis == null ? Optional.empty() : commentAnalysis;

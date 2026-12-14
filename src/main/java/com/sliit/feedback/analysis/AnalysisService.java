@@ -34,7 +34,16 @@ public class AnalysisService implements SessionClosedListener {
     private final ReportPreparationService reportPreparation;
     private final Map<Long, SessionAnalysis> completed = new ConcurrentHashMap<>();
 
-    /** Registers the analysis listener and connects repositories and analysis strategies. */
+    /** Registers the analysis listener and connects repositories and analysis strategies.
+     * @param scheduler session scheduler that notifies this listener when a session closes
+     * @param responses repository containing anonymous answers
+     * @param questions repository containing the selected questions
+     * @param strategies analysis handlers for the question types
+     * @param summaryCalculator calculator for response counts and scores
+     * @param insightAnalyzer analyzer that summarizes strengths and improvements
+     * @param minResponseChecker checker for the minimum-response rule
+     * @param reportPreparation service that prepares eligible reports
+     */
     public AnalysisService(SessionScheduler scheduler, ResponseRepository responses,
                            QuestionRepository questions, List<QuestionAnalysisStrategy> strategies,
                            AnalysisSummaryCalculator summaryCalculator, InsightAnalyzer insightAnalyzer,
@@ -90,14 +99,17 @@ public class AnalysisService implements SessionClosedListener {
         }
     }
 
-    /** Returns the analysis created in this running application instance, or null if absent. */
-    /** @return analysis from this running instance, or null if the session was not analyzed */
+    /** Returns the analysis created in this running application instance, or null if absent.
+     * @param sessionId id of the session to find
+     * @return its analysis, or null if this instance has not analyzed it
+     */
     public SessionAnalysis findCompleted(long sessionId) {
         return completed.get(sessionId);
     }
 
-    /** Lists sessions that closed below the response minimum for the Administrator dashboard. */
-    /** @return sessions whose report was withheld for having too few responses */
+    /** Lists sessions that closed below the response minimum for the Administrator dashboard.
+     * @return sessions whose reports were withheld for too few responses
+     */
     public List<SessionAnalysis> findWithheldReports() {
         return completed.values().stream().filter(item -> !item.reportReadiness().eligible())
                 .sorted(java.util.Comparator.comparing(SessionAnalysis::closedAt).reversed()).toList();

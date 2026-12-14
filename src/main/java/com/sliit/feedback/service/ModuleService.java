@@ -13,15 +13,28 @@ import java.util.List;
 public class ModuleService {
     private final ModuleRepository modules;
 
-    /** Creates the service with module storage. */
+    /** Creates the service with module storage.
+     * @param modules repository used to store and find modules
+     */
     public ModuleService(ModuleRepository modules) { this.modules = modules; }
 
-    /** Adds a module after validating its code and name. */
+    /** Adds a module after validating its code and name.
+     * @param code module code
+     * @param name module name
+     * @return the saved module
+     * @throws ValidationException when the details are invalid or the code is already used
+     */
     public Module create(String code, String name) {
         return save(new Module(0, code, name));
     }
 
-    /** Updates an existing module. */
+    /** Updates an existing module.
+     * @param id id of the module to update
+     * @param code replacement module code
+     * @param name replacement module name
+     * @return the saved module
+     * @throws ValidationException when the module is missing or the new details are invalid
+     */
     public Module update(long id, String code, String name) {
         Module module = require(id);
         module.setCode(code);
@@ -29,17 +42,26 @@ public class ModuleService {
         return save(module);
     }
 
-    /** Finds a module, or raises a validation message for a missing id. */
+    /** Finds a module, or raises a validation message for a missing id.
+     * @param id id of the module to find
+     * @return the matching module
+     * @throws ValidationException when the module does not exist
+     */
     public Module require(long id) {
         Module module = modules.findById(id);
         if (module == null) throw new ValidationException("Module was not found");
         return module;
     }
 
-    /** Lists modules in repository order. */
+    /** Lists modules in repository order.
+     * @return all saved modules
+     */
     public List<Module> listAll() { return modules.findAll(); }
 
-    /** Deletes a module that is not referenced by a feedback session. */
+    /** Deletes a module that is not referenced by a feedback session.
+     * @param id id of the module to delete
+     * @throws ValidationException when it is missing or used by a session
+     */
     public void delete(long id) {
         try {
             if (!modules.deleteById(id)) throw new ValidationException("Module was not found");

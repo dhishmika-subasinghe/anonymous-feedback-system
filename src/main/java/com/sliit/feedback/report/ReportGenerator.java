@@ -9,6 +9,9 @@ package com.sliit.feedback.report;
 @FunctionalInterface
 public interface ReportGenerator<I, O> {
 
-    /** Generates the report artifact. */
+    /** Generates the report artifact.
+     * @param input report data
+     * @return generated artifact
+     */
     O generate(I input);
 }

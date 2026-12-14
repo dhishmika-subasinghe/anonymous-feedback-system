@@ -18,6 +18,9 @@ public class JdbcAuditLogRepository implements AuditLogRepository {
     private final JdbcTemplate jdbc;
 
     /** Uses Spring's configured database connection pool. */
+    /** Creates the repository with its JDBC helper.
+     * @param jdbc helper for database queries
+     */
     public JdbcAuditLogRepository(JdbcTemplate jdbc) { this.jdbc = jdbc; }
 
     @Override

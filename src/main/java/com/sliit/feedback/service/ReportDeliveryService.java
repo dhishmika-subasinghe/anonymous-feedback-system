@@ -24,7 +24,12 @@ public class ReportDeliveryService {
     private final ObjectProvider<NotificationService> notifications;
     private final RetryPolicy retryPolicy;
 
-    /** Creates the delivery service with report storage, session lookup, and optional mail. */
+    /** Creates the delivery service with report storage, session lookup, and optional mail.
+     * @param reports repository used to load and save report delivery state
+     * @param sessions service used to find the lecturer email for a report
+     * @param notifications optional email service, absent when SMTP is not configured
+     * @param retryPolicy decides whether a failed delivery should be retried
+     */
     public ReportDeliveryService(ReportRepository reports, SessionService sessions,
                                  ObjectProvider<NotificationService> notifications, RetryPolicy retryPolicy) {
         this.reports = reports;
@@ -33,7 +38,11 @@ public class ReportDeliveryService {
         this.retryPolicy = retryPolicy;
     }
 
-    /** Sends a report only when its approval state is APPROVED. */
+    /** Sends a report only when its approval state is APPROVED.
+     * @param reportId id of the report to deliver
+     * @return the report with its latest delivery state
+     * @throws ValidationException when the report is missing or not approved
+     */
     @Transactional
     public Report deliverApproved(long reportId) {
         Report report = reports.findById(reportId);
@@ -64,7 +73,6 @@ public class ReportDeliveryService {
         return reports.save(report);
     }
 
-    /** Retries approved reports marked RETRYING, at the configured delay. */
     /** Retries approved reports whose previous delivery needs another attempt. */
     @Scheduled(fixedDelayString = "${feedback.mail.retry.delay-ms}")
     public void retryPendingDeliveries() {

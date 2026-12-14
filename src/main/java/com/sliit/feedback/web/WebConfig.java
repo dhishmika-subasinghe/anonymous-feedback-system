@@ -9,7 +9,9 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 public class WebConfig implements WebMvcConfigurer {
     private final AuthInterceptor authInterceptor;
 
-    /** Creates web configuration with the staff access check. */
+    /** Creates web configuration with the staff access check.
+     * @param authInterceptor checks staff access to protected pages
+     */
     public WebConfig(AuthInterceptor authInterceptor) { this.authInterceptor = authInterceptor; }
 
     @Override

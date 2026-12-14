@@ -33,7 +33,13 @@ public class SampleDataGenerator implements ApplicationRunner {
     private final ResponseRepository responses;
     private final ReportRepository reports;
 
-    /** Connects the demo generator to the same services used by the application. */
+    /** Connects the demo generator to the same services used by the application.
+     * @param questions service that creates sample questions
+     * @param sessions service that creates the sample session
+     * @param scheduler service that closes the sample session
+     * @param responses repository that stores synthetic answers
+     * @param reports repository used to read the generated report state
+     */
     public SampleDataGenerator(QuestionService questions, SessionService sessions,
                                SessionScheduler scheduler, ResponseRepository responses,
                                ReportRepository reports) {

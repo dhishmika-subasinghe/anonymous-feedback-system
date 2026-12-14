@@ -9,6 +9,9 @@ package com.sliit.feedback.analysis;
 @FunctionalInterface
 public interface AnalysisStrategy<I, O> {
 
-    /** Calculates an analysis result from the supplied input. */
+    /** Calculates an analysis result from the supplied input.
+     * @param input data to analyze
+     * @return calculated result
+     */
     O analyze(I input);
 }

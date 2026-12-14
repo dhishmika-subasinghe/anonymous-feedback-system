@@ -20,10 +20,18 @@ import java.util.Set;
 public class ResponseValidator {
     private final QuestionService questions;
 
-    /** Creates the validator with question lookup. */
+    /** Creates the validator with question lookup.
+     * @param questions service that loads questions selected for a session
+     */
     public ResponseValidator(QuestionService questions) { this.questions = questions; }
 
-    /** Validates session timing, selected question ids, mandatory fields, and answer types. */
+    /** Validates session timing, selected question ids, mandatory fields, and answer types.
+     * @param session feedback session receiving the response
+     * @param submittedAnswers submitted answer text keyed by question id
+     * @return validated answers in the session's question order
+     * @throws ValidationException when an answer is missing or does not match the form
+     * @throws SessionClosedException when the session is not accepting answers
+     */
     public List<Answer> validate(FeedbackSession session, Map<Long, String> submittedAnswers) {
         if (session == null) throw new ValidationException("Feedback session is required");
         LocalDateTime now = LocalDateTime.now();

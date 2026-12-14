@@ -16,13 +16,21 @@ public class AuthService {
     private final UserRepository users;
     private final PasswordHashingService passwordHasher;
 
-    /** Creates the authentication service with staff storage and password hashing. */
+    /** Creates the authentication service with staff storage and password hashing.
+     * @param users repository used to find and save staff accounts
+     * @param passwordHasher service that hashes and checks passwords
+     */
     public AuthService(UserRepository users, PasswordHashingService passwordHasher) {
         this.users = users;
         this.passwordHasher = passwordHasher;
     }
 
-    /** Validates a staff password and returns the matching role-bearing user. */
+    /** Validates a staff password and returns the matching role-bearing user.
+     * @param email staff account email
+     * @param password plain password supplied at sign-in
+     * @return the authenticated staff account
+     * @throws InvalidCredentialsException when the email or password is incorrect
+     */
     public User authenticate(String email, String password) {
         if (email == null || password == null) throw new InvalidCredentialsException();
         User user = users.findByEmail(email.trim());
@@ -32,7 +40,14 @@ public class AuthService {
         return user;
     }
 
-    /** Creates a staff account from a plain password, hashing it before storage. */
+    /** Creates a staff account from a plain password, hashing it before storage.
+     * @param role staff role for the new account
+     * @param name staff member's display name
+     * @param email staff member's email address
+     * @param password plain password to hash before storage
+     * @return the saved staff account
+     * @throws ValidationException when required account data is invalid or the email is already used
+     */
     public User createAccount(UserRole role, String name, String email, String password) {
         if (role == null) throw new ValidationException("Staff role is required");
         if (email == null || users.findByEmail(email.trim()) != null) {

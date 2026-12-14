@@ -16,12 +16,20 @@ public class ReportStorage {
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("yyyyMMdd");
     private final Path reportDirectory;
 
-    /** Creates report storage using the configured output directory. */
+    /** Creates report storage using the configured output directory.
+     * @param reportDirectory configured folder for generated reports
+     */
     public ReportStorage(@Value("${feedback.report-dir}") String reportDirectory) {
         this.reportDirectory = Path.of(reportDirectory).toAbsolutePath().normalize();
     }
 
-    /** Writes a report for an eligible session and returns the saved path. */
+    /** Writes a report for an eligible session and returns the saved path.
+     * @param analysis aggregate results for the session
+     * @param pdf generated PDF bytes
+     * @return path of the saved PDF
+     * @throws IllegalArgumentException when either input is missing or the filename is unsafe
+     * @throws IllegalStateException when the session is ineligible or the file cannot be saved
+     */
     public Path save(SessionAnalysis analysis, byte[] pdf) {
         if (analysis == null || pdf == null || pdf.length == 0) throw new IllegalArgumentException("Analysis and PDF are required");
         if (!analysis.reportReadiness().eligible()) throw new IllegalStateException("An ineligible session cannot have a stored report");

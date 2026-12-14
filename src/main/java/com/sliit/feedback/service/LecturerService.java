@@ -13,13 +13,26 @@ import java.util.List;
 public class LecturerService {
     private final LecturerRepository lecturers;
 
-    /** Creates the service with lecturer storage. */
+    /** Creates the service with lecturer storage.
+     * @param lecturers repository used to store and find lecturers
+     */
     public LecturerService(LecturerRepository lecturers) { this.lecturers = lecturers; }
 
-    /** Adds a lecturer and contact email. */
+    /** Adds a lecturer and contact email.
+     * @param name lecturer's name
+     * @param email lecturer's contact email
+     * @return the saved lecturer
+     * @throws ValidationException when the details are invalid or the email is already used
+     */
     public Lecturer create(String name, String email) { return save(new Lecturer(0, name, email)); }
 
-    /** Updates a lecturer's name and contact email. */
+    /** Updates a lecturer's name and contact email.
+     * @param id id of the lecturer to update
+     * @param name replacement lecturer name
+     * @param email replacement contact email
+     * @return the saved lecturer
+     * @throws ValidationException when the lecturer is missing or the new details are invalid
+     */
     public Lecturer update(long id, String name, String email) {
         Lecturer lecturer = require(id);
         lecturer.setName(name);
@@ -27,17 +40,26 @@ public class LecturerService {
         return save(lecturer);
     }
 
-    /** Finds a lecturer, or raises a validation message for a missing id. */
+    /** Finds a lecturer, or raises a validation message for a missing id.
+     * @param id id of the lecturer to find
+     * @return the matching lecturer
+     * @throws ValidationException when the lecturer does not exist
+     */
     public Lecturer require(long id) {
         Lecturer lecturer = lecturers.findById(id);
         if (lecturer == null) throw new ValidationException("Lecturer was not found");
         return lecturer;
     }
 
-    /** Lists lecturers. */
+    /** Lists lecturers.
+     * @return all saved lecturers
+     */
     public List<Lecturer> listAll() { return lecturers.findAll(); }
 
-    /** Deletes a lecturer that is not referenced by a feedback session. */
+    /** Deletes a lecturer that is not referenced by a feedback session.
+     * @param id id of the lecturer to delete
+     * @throws ValidationException when it is missing or used by a session
+     */
     public void delete(long id) {
         try {
             if (!lecturers.deleteById(id)) throw new ValidationException("Lecturer was not found");

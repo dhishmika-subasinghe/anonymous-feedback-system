@@ -20,6 +20,9 @@ public class JdbcModuleRepository implements ModuleRepository {
             rs.getLong("module_id"), rs.getString("module_code"), rs.getString("module_name"));
 
     /** Uses Spring's configured database connection pool. */
+    /** Creates the repository with its JDBC helper.
+     * @param jdbc helper for database queries
+     */
     public JdbcModuleRepository(JdbcTemplate jdbc) { this.jdbc = jdbc; }
 
     @Override

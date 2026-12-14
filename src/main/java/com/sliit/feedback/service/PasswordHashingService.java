@@ -19,13 +19,20 @@ public class PasswordHashingService {
     private final SecureRandom secureRandom = new SecureRandom();
     private final int iterations;
 
-    /** Reads the hashing work factor from application properties. */
+    /** Reads the hashing work factor from application properties.
+     * @param iterations number of PBKDF2 rounds to apply
+     * @throws IllegalArgumentException when the work factor is too low
+     */
     public PasswordHashingService(@Value("${feedback.auth.pbkdf2-iterations:210000}") int iterations) {
         if (iterations < 10000) throw new IllegalArgumentException("PBKDF2 iterations must be at least 10000");
         this.iterations = iterations;
     }
 
-    /** Creates a salted password hash suitable for storing in the users table. */
+    /** Creates a salted password hash suitable for storing in the users table.
+     * @param password plain password to hash
+     * @return encoded algorithm, work factor, salt, and derived hash
+     * @throws IllegalArgumentException when the password is shorter than 12 characters
+     */
     public String hash(String password) {
         if (password == null || password.length() < 12) {
             throw new IllegalArgumentException("Password must contain at least 12 characters");
@@ -37,7 +44,11 @@ public class PasswordHashingService {
                 + "$" + Base64.getEncoder().encodeToString(derived);
     }
 
-    /** Checks a password against its encoded hash without storing the plain password. */
+    /** Checks a password against its encoded hash without storing the plain password.
+     * @param password plain password to check
+     * @param encodedHash stored algorithm, work factor, salt, and derived hash
+     * @return true when the password matches the encoded hash
+     */
     public boolean matches(String password, String encodedHash) {
         if (password == null || encodedHash == null) return false;
         String[] pieces = encodedHash.split("\\$", -1);

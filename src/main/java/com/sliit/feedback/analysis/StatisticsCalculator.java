@@ -14,7 +14,13 @@ import java.util.Map;
 @Service
 public class StatisticsCalculator {
 
-    /** Calculates count, mean, median, all modes, population deviation, and 1-to-5 distribution. */
+    /** Creates the stateless statistics calculator. */
+    public StatisticsCalculator() { }
+
+    /** Calculates count, mean, median, all modes, population deviation, and 1-to-5 distribution.
+     * @param ratings submitted rating values
+     * @return calculated statistics
+     */
     public RatingStatistics calculate(Collection<Integer> ratings) {
         if (ratings == null || ratings.isEmpty()) {
             throw new ValidationException("At least one rating is required");

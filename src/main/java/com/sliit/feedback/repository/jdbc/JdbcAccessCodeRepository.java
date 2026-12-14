@@ -15,6 +15,9 @@ public class JdbcAccessCodeRepository implements AccessCodeRepository {
     private final JdbcTemplate jdbc;
 
     /** Uses Spring's configured database connection pool. */
+    /** Creates the repository with its JDBC helper.
+     * @param jdbc helper for database queries
+     */
     public JdbcAccessCodeRepository(JdbcTemplate jdbc) { this.jdbc = jdbc; }
 
     @Override

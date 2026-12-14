@@ -20,6 +20,9 @@ public class JdbcQuestionRepository implements QuestionRepository {
     private final JdbcTemplate jdbc;
 
     /** Uses Spring's configured database connection pool. */
+    /** Creates the repository with its JDBC helper.
+     * @param jdbc helper for database queries
+     */
     public JdbcQuestionRepository(JdbcTemplate jdbc) { this.jdbc = jdbc; }
 
     @Override

@@ -3,7 +3,9 @@ package com.sliit.feedback.exception;
 /** Thrown when a session has too few responses to create a report. */
 public class InsufficientResponsesException extends RuntimeException {
 
+    /** Minimum response count needed before report creation. */
     private final int requiredResponses;
+    /** Response count received when report creation was attempted. */
     private final int actualResponses;
 
     /**
@@ -22,12 +24,16 @@ public class InsufficientResponsesException extends RuntimeException {
         this.actualResponses = actualResponses;
     }
 
-    /** @return minimum response count required to create the report */
+    /** Returns the minimum response count required to create the report.
+     * @return minimum response count
+     */
     public int getRequiredResponses() {
         return requiredResponses;
     }
 
-    /** @return response count currently available */
+    /** Returns the response count currently available.
+     * @return actual response count
+     */
     public int getActualResponses() {
         return actualResponses;
     }

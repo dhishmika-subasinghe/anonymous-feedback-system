@@ -25,12 +25,16 @@ public final class Answer {
         this.text = text.trim();
     }
 
-    /** @return the question id for this answer */
+    /** Returns the question id for this answer.
+     * @return question id
+     */
     public long getQuestionId() {
         return questionId;
     }
 
-    /** @return the answer text */
+    /** Returns the answer text.
+     * @return answer text
+     */
     public String getText() {
         return text;
     }

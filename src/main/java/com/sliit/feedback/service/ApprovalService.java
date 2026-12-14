@@ -14,14 +14,22 @@ public class ApprovalService {
     private final AuditLogService auditLog;
     private final ReportDeliveryService delivery;
 
-    /** Creates the approval workflow with storage, audit, and delivery services. */
+    /** Creates the approval workflow with storage, audit, and delivery services.
+     * @param reports repository used to save reports and load their states
+     * @param auditLog service that records Dean decisions
+     * @param delivery service that sends approved reports
+     */
     public ApprovalService(ReportRepository reports, AuditLogService auditLog, ReportDeliveryService delivery) {
         this.reports = reports;
         this.auditLog = auditLog;
         this.delivery = delivery;
     }
 
-    /** Places a new or corrected report in the Dean queue. */
+    /** Places a new or corrected report in the Dean queue.
+     * @param reportId id of the report to submit
+     * @return the saved report in the pending-approval state
+     * @throws ValidationException when the report is missing or cannot be submitted
+     */
     @Transactional
     public Report submitForApproval(long reportId) {
         Report report = requireReport(reportId);
@@ -33,7 +41,12 @@ public class ApprovalService {
         return reports.save(report);
     }
 
-    /** Approves a pending report and starts its email delivery. */
+    /** Approves a pending report and starts its email delivery.
+     * @param reportId id of the report to approve
+     * @param deanUserId id of the Dean who approved the report
+     * @return the report after its delivery attempt
+     * @throws ValidationException when the report is missing or not pending approval
+     */
     @Transactional
     public Report approve(long reportId, long deanUserId) {
         Report report = requirePending(reportId);
@@ -43,7 +56,13 @@ public class ApprovalService {
         return delivery.deliverApproved(saved.getId());
     }
 
-    /** Rejects a pending report with a required note for the Administrator. */
+    /** Rejects a pending report with a required note for the Administrator.
+     * @param reportId id of the report to reject
+     * @param deanUserId id of the Dean who rejected the report
+     * @param comment explanation for the rejection
+     * @return the saved rejected report
+     * @throws ValidationException when the note is blank or too long, or the report is not pending
+     */
     @Transactional
     public Report reject(long reportId, long deanUserId, String comment) {
         if (comment == null || comment.isBlank() || comment.trim().length() > 1000) {

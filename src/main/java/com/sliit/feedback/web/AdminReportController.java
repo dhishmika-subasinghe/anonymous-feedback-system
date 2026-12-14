@@ -20,14 +20,21 @@ public class AdminReportController {
     private final ReportDeliveryService delivery;
     private final AnalysisService analysis;
 
-    /** Creates the report status page with report, delivery, and analysis services. */
+    /** Creates the report status page with report, delivery, and analysis services.
+     * @param reports repository used to load report states
+     * @param delivery service that retries approved report delivery
+     * @param analysis service that reports sessions withheld by the minimum
+     */
     public AdminReportController(ReportRepository reports, ReportDeliveryService delivery, AnalysisService analysis) {
         this.reports = reports;
         this.delivery = delivery;
         this.analysis = analysis;
     }
 
-    /** Shows report approval/delivery states and current withheld-session alerts. */
+    /** Shows report approval/delivery states and current withheld-session alerts.
+     * @param model values displayed by the reports page
+     * @return the Administrator report-list page
+     */
     @GetMapping
     public String list(Model model) {
         model.addAttribute("reports", reports.findAll());
@@ -35,7 +42,11 @@ public class AdminReportController {
         return "admin/reports/list";
     }
 
-    /** Makes an Administrator-requested send attempt for an approved report. */
+    /** Makes an Administrator-requested send attempt for an approved report.
+     * @param id id of the report to retry
+     * @param redirect status message shown after the attempt
+     * @return a redirect to the Administrator report list
+     */
     @PostMapping("/{id}/retry")
     public String retry(@PathVariable long id, RedirectAttributes redirect) {
         try {

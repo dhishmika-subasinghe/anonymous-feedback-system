@@ -37,7 +37,12 @@ public class FeedbackFormController {
     private final AccessCodeService accessCodes;
     private final ResponseService responses;
 
-    /** Creates the student form controller with session, question, code, and response services. */
+    /** Creates the student form controller with session, question, code, and response services.
+     * @param sessions service that loads feedback sessions
+     * @param questions service that loads the selected questions
+     * @param accessCodes service that checks one-use codes
+     * @param responses service that validates and stores anonymous answers
+     */
     public FeedbackFormController(SessionService sessions, QuestionService questions,
                                   AccessCodeService accessCodes, ResponseService responses) {
         this.sessions = sessions;
@@ -46,7 +51,12 @@ public class FeedbackFormController {
         this.responses = responses;
     }
 
-    /** Opens the form when its session and one-use link code are valid. */
+    /** Opens the form when its session and one-use link code are valid.
+     * @param sessionId id of the feedback session
+     * @param code one-use access code from the link
+     * @param model values displayed by the form or unavailable page
+     * @return the feedback form or an unavailable page
+     */
     @GetMapping("/feedback/{sessionId}")
     public String form(@PathVariable long sessionId, @RequestParam(required = false) String code, Model model) {
         try {
@@ -63,7 +73,13 @@ public class FeedbackFormController {
         }
     }
 
-    /** Validates and stores an anonymous response without logging the code or answers. */
+    /** Validates and stores an anonymous response without logging the code or answers.
+     * @param sessionId id of the feedback session
+     * @param code one-use access code for this submission
+     * @param formFields submitted form fields containing answers
+     * @param model values used to redisplay the form after validation errors
+     * @return the confirmation page, feedback form, or unavailable page
+     */
     @PostMapping("/feedback/{sessionId}")
     public String submit(@PathVariable long sessionId, @RequestParam(required = false) String code,
                          @RequestParam Map<String, String> formFields, Model model) {

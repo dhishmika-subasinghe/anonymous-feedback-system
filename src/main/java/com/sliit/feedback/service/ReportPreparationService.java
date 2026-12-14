@@ -19,7 +19,12 @@ public class ReportPreparationService {
     private final ReportStorage storage;
     private final ApprovalService approvals;
 
-    /** Creates the preparation workflow with PDF, storage, approval, and record services. */
+    /** Creates the preparation workflow with PDF, storage, approval, and record services.
+     * @param reports repository used to find and save report records
+     * @param generator creates the PDF contents
+     * @param storage saves the generated PDF
+     * @param approvals submits a new report for Dean review
+     */
     public ReportPreparationService(ReportRepository reports, PdfReportGenerator generator,
                                     ReportStorage storage, ApprovalService approvals) {
         this.reports = reports;
@@ -28,7 +33,10 @@ public class ReportPreparationService {
         this.approvals = approvals;
     }
 
-    /** Creates and queues an eligible analysis, or returns without making a PDF. */
+    /** Creates and queues an eligible analysis, or returns without making a PDF.
+     * @param analysis aggregate results for a closed session
+     * @return the report awaiting approval, an existing report, or null below the minimum response count
+     */
     @Transactional
     public Report prepare(SessionAnalysis analysis) {
         if (!analysis.reportReadiness().eligible()) return null;

@@ -17,7 +17,9 @@ public class SchemaInitializer implements ApplicationRunner {
 
     private final DatabaseConnection databaseConnection;
 
-    /** Creates the startup check with the configured connection provider. */
+    /** Creates the startup check with the configured connection provider.
+     * @param databaseConnection provider for the configured database connection
+     */
     public SchemaInitializer(DatabaseConnection databaseConnection) {
         this.databaseConnection = databaseConnection;
     }

@@ -10,7 +10,14 @@ import java.util.Map;
 /** Turns section averages and frequent sentiment words into up to three summary points. */
 @Service
 public class InsightAnalyzer {
-    /** Selects high-scoring areas as strengths and low-scoring areas for improvement. */
+    /** Creates the stateless insight analyzer. */
+    public InsightAnalyzer() { }
+
+    /** Selects high-scoring areas as strengths and low-scoring areas for improvement.
+     * @param questions analyzed question results
+     * @param summary overall score summary
+     * @return strengths and improvement suggestions
+     */
     public FeedbackInsights analyze(List<QuestionAnalysisResult> questions, AnalysisSummary summary) {
         List<Map.Entry<String, Double>> sections = new ArrayList<>(summary.sectionScores().entrySet());
         List<String> strengths = new ArrayList<>(sections.stream().filter(entry -> entry.getValue() >= 4.0)

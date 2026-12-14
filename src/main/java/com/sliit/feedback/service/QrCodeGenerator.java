@@ -16,7 +16,18 @@ import java.util.Map;
 @Service
 public class QrCodeGenerator {
 
-    /** Encodes a feedback URL into a PNG image of the requested dimensions. */
+    /** Creates a generator that produces QR images without storing state. */
+    public QrCodeGenerator() {
+    }
+
+    /** Encodes a feedback URL into a PNG image of the requested dimensions.
+     * @param value feedback URL to encode
+     * @param width image width in pixels
+     * @param height image height in pixels
+     * @return PNG image bytes
+     * @throws IllegalArgumentException when the URL or dimensions are invalid
+     * @throws IllegalStateException when the QR image cannot be generated
+     */
     public byte[] toPng(String value, int width, int height) {
         if (value == null || value.isBlank() || width < 64 || height < 64 || width > 2048 || height > 2048) {
             throw new IllegalArgumentException("QR content and dimensions are invalid");

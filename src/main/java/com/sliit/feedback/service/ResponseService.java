@@ -19,7 +19,12 @@ public class ResponseService {
     private final AccessCodeService accessCodes;
     private final ResponseRepository responses;
 
-    /** Creates the submission service with session, validation, code, and response components. */
+    /** Creates the submission service with session, validation, code, and response components.
+     * @param sessions service that loads the feedback session
+     * @param validator checks submitted answers against selected questions
+     * @param accessCodes service that consumes one-use access codes
+     * @param responses repository used to save anonymous answers
+     */
     public ResponseService(SessionService sessions, ResponseValidator validator,
                            AccessCodeService accessCodes, ResponseRepository responses) {
         this.sessions = sessions;
@@ -28,7 +33,11 @@ public class ResponseService {
         this.responses = responses;
     }
 
-    /** Saves one anonymous response; student and access-code data are never stored with it. */
+    /** Saves one anonymous response; student and access-code data are never stored with it.
+     * @param sessionId id of the feedback session
+     * @param accessCode one-use code submitted with the form
+     * @param submittedAnswers map from question ids to submitted answer text
+     */
     @Transactional
     public void submit(long sessionId, String accessCode, Map<Long, String> submittedAnswers) {
         FeedbackSession session = sessions.getById(sessionId);

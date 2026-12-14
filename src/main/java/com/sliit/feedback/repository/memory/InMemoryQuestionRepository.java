@@ -13,6 +13,9 @@ import java.util.List;
 @Profile("memory")
 public class InMemoryQuestionRepository implements QuestionRepository {
 
+    /** Creates an empty in-memory question store. */
+    public InMemoryQuestionRepository() { }
+
     private List<Question> questions = new ArrayList<>();
     private long nextId = 1;
 

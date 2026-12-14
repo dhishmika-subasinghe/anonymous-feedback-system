@@ -35,12 +35,17 @@ public class Report {
         this.createdAt = createdAt;
     }
 
-    /** @return saved report id, or 0 before saving */
+    /** Gets the saved report id.
+     * @return the report id, or 0 before saving
+     */
     public long getId() {
         return id;
     }
 
-    /** Sets a non-negative saved report id. */
+    /** Sets a non-negative saved report id.
+     * @param id saved report id
+     * @throws ValidationException when the id is negative
+     */
     public void setId(long id) {
         if (id < 0) {
             throw new ValidationException("Report id cannot be negative");
@@ -48,22 +53,31 @@ public class Report {
         this.id = id;
     }
 
-    /** @return the session summarized by this report */
+    /** Gets the session summarized by this report.
+     * @return the session id
+     */
     public long getSessionId() {
         return sessionId;
     }
 
-    /** @return when this report record was created */
+    /** Gets when this report record was created.
+     * @return the creation time
+     */
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
-    /** @return current Dean-approval state */
+    /** Gets the current Dean-approval state.
+     * @return the report status
+     */
     public ReportStatus getStatus() {
         return status;
     }
 
-    /** Sets the approval state; workflow rules belong to ApprovalService. */
+    /** Sets the approval state; workflow rules belong to ApprovalService.
+     * @param status new report status
+     * @throws ValidationException when the status is null
+     */
     public void setStatus(ReportStatus status) {
         if (status == null) {
             throw new ValidationException("Report status is required");
@@ -71,12 +85,17 @@ public class Report {
         this.status = status;
     }
 
-    /** @return current email-delivery state */
+    /** Gets the current email-delivery state.
+     * @return the delivery status
+     */
     public DeliveryStatus getDeliveryStatus() {
         return deliveryStatus;
     }
 
-    /** Sets the email-delivery state. */
+    /** Sets the email-delivery state.
+     * @param deliveryStatus new delivery status
+     * @throws ValidationException when the status is null
+     */
     public void setDeliveryStatus(DeliveryStatus deliveryStatus) {
         if (deliveryStatus == null) {
             throw new ValidationException("Delivery status is required");
@@ -84,12 +103,17 @@ public class Report {
         this.deliveryStatus = deliveryStatus;
     }
 
-    /** @return saved report file location, or null until a PDF is generated */
+    /** Gets the saved report file location.
+     * @return the file location, or null until a PDF is generated
+     */
     public String getFilePath() {
         return filePath;
     }
 
-    /** Sets the generated report's non-empty file location. */
+    /** Sets the generated report's non-empty file location.
+     * @param filePath path to the generated PDF
+     * @throws ValidationException when the path is null or blank
+     */
     public void setFilePath(String filePath) {
         if (filePath == null || filePath.trim().isEmpty()) {
             throw new ValidationException("Report file path must not be empty");
@@ -97,10 +121,15 @@ public class Report {
         this.filePath = filePath.trim();
     }
 
-    /** @return Dean's explanation when rejected, or null when not rejected */
+    /** Gets the Dean's explanation when the report was rejected.
+     * @return the rejection comment, or null when not rejected
+     */
     public String getRejectionComment() { return rejectionComment; }
 
-    /** Sets a short explanation that administrators can use to revise the report. */
+    /** Sets a short explanation that administrators can use to revise the report.
+     * @param rejectionComment explanation from the Dean, or null to clear it
+     * @throws ValidationException when the comment is longer than 1000 characters
+     */
     public void setRejectionComment(String rejectionComment) {
         if (rejectionComment != null && rejectionComment.trim().length() > 1000) {
             throw new ValidationException("Rejection comment must be at most 1000 characters");
@@ -108,13 +137,18 @@ public class Report {
         this.rejectionComment = rejectionComment == null || rejectionComment.isBlank() ? null : rejectionComment.trim();
     }
 
-    /** @return number of delivery attempts made so far */
+    /** Gets the number of delivery attempts made so far.
+     * @return the attempt count
+     */
     public int getDeliveryAttempts() { return deliveryAttempts; }
 
     /** Counts one attempt before a delivery result is saved. */
     public void recordDeliveryAttempt() { deliveryAttempts++; }
 
-    /** Restores the attempt count from storage. */
+    /** Restores the attempt count from storage.
+     * @param attempts saved delivery attempt count
+     * @throws ValidationException when the count is negative
+     */
     public void setDeliveryAttempts(int attempts) {
         if (attempts < 0) throw new ValidationException("Delivery attempts cannot be negative");
         this.deliveryAttempts = attempts;

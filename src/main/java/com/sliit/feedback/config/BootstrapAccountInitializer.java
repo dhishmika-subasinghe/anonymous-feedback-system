@@ -23,7 +23,16 @@ public class BootstrapAccountInitializer implements ApplicationRunner {
     private final String deanEmail;
     private final String deanPassword;
 
-    /** Receives bootstrap account values from environment-backed properties. */
+    /** Receives bootstrap account values from environment-backed properties.
+     * @param authService service used to create configured accounts
+     * @param users repository used to check whether accounts already exist
+     * @param adminName display name for the optional Administrator account
+     * @param adminEmail email for the optional Administrator account
+     * @param adminPassword password for the optional Administrator account
+     * @param deanName display name for the optional Dean account
+     * @param deanEmail email for the optional Dean account
+     * @param deanPassword password for the optional Dean account
+     */
     public BootstrapAccountInitializer(AuthService authService, UserRepository users,
             @Value("${feedback.bootstrap.admin-name:System Administrator}") String adminName,
             @Value("${feedback.bootstrap.admin-email:}") String adminEmail,
