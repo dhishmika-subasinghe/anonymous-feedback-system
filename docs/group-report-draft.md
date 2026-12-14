@@ -3,7 +3,7 @@
 **Course:** EC2493 Object Oriented Programming
 **Company:** E · **Main group:** E1  
 **Repository:** `dhishmika-subasinghe/anonymous-feedback-system`  
-**Status:** Draft for all members to review. This is not a signed contribution statement.
+**Status:** Draft for all members to review. The contribution areas follow Worksheet B and the project owner's confirmation; this is not a signed contribution statement.
 
 ## 1. Abstract
 
@@ -79,9 +79,9 @@ These measures reduce direct linkability, but do not prove perfect anonymity. A 
 
 ## 8. Verification results
 
-The latest local run on 15 December 2026 reported **130 tests, 0 failures, 0 errors**. Service line coverage was **88.6% (334/377)** and analysis coverage was **96.5% (248/257)**. The end-to-end integration test uses six synthetic answers to verify that session closure creates a PDF and places it in the Dean queue. The master-data admin integration test also creates, edits, lists, and deletes synthetic module, lecturer, and semester records. The opt-in demo mode was previously run with 35 synthetic answers and produced a pending-approval PDF. SMTP success is tested with a test double; a real sandbox send has not been verified.
+After PR #83 was merged, a clean verification on `main` on 15 December 2026 ran `mvn clean verify` and completed with **BUILD SUCCESS**: **130 tests, 0 failures, 0 errors, 0 skipped**. Service line coverage was **88.6% (334/377)** and analysis coverage was **96.5% (248/257)**. The end-to-end integration test uses six synthetic answers to verify that session closure creates a PDF and places it in the Dean queue. The master-data admin integration test also creates, edits, lists, and deletes synthetic module, lecturer, and semester records. The opt-in demo mode was previously run with 35 synthetic responses and produced a pending-approval PDF. SMTP success is tested with a test double; a real sandbox send has not been verified.
 
-**Update this section after the final test run** and add screenshots from a freshly seeded synthetic local demo. Do not claim a real email was sent unless the group verifies it.
+The Administrator question and session pages were reviewed with synthetic demo data. Saved screenshots from the student form, confirmation, report list, Dean review, and delivery status are still outstanding. Do not claim a real email was sent unless the group verifies it.
 
 ## 9. Limitations and next steps
 
@@ -90,11 +90,12 @@ The latest local run on 15 December 2026 reported **130 tests, 0 failures, 0 err
 - Review generated comments for indirect identifying details; the word-list scrubber cannot guarantee this.
 - Withheld-session alerts are currently held in application memory and reset on restart.
 - Rejected reports can be submitted again by the service, but the interface does not provide a complete edit-and-regenerate workflow.
-- Complete group review, saved screenshots, demo video, final archive, and `v1.0` release after the group validates the report and demo. The `v0.3` tag is already published.
+- PR #83 was merged into `main` on 15 December 2026. GitHub has no formal review submission recorded; the project owner confirmed the review in chat.
+- Saved screenshots, demo video, final archive, and `v1.0` release remain to be completed. The `v0.3` tag is already published.
 
 ## 10. Member responsibilities and contribution areas
 
-The contribution areas below follow the member allocations listed in Worksheet B. They describe each member's assigned area for the group project. The group should adjust an entry if its actual work distribution differed. Do not list AI-generated work as an individual's unaided implementation.
+The contribution areas below follow the member allocations listed in Worksheet B, as confirmed by the project owner. They describe the assigned areas; members should verify spellings, IDs, and any difference between allocation and work actually completed. Do not list AI-assisted work as an individual's unaided implementation.
 
 | Member (as listed in Worksheet B) | Contribution area listed in the worksheet |
 |---|---|
@@ -123,13 +124,14 @@ The supplied group roster and Worksheet B contain spelling/ID inconsistencies (i
 
 ## 11. AI-use declaration — group review required
 
-Generative AI tools, including OpenAI Codex and Claude, assisted with code drafts, tests, documentation, debugging, and integration across multiple parts of this application. AI assistance included changes across the full workflow, not only the original G58 assignment. The group must review the Git history and this statement, identify each member's actual use, remove inaccurate claims, and ensure every member can explain the code they submit. AI use must be disclosed according to the project brief.
+ChatGPT Codex assisted with implementation, tests, debugging, and documentation in this repository, including work across the workflow beyond the original G58 assignment. This statement records the assistance visible in this repository and does not claim which tools other members used independently. Each member should add any AI assistance they personally used, verify this declaration, and ensure they can explain the code they submit. AI use must be disclosed according to the project brief.
 
 ## 12. Submission checklist
 
-- [ ] Verify every name/ID and confirm that the listed contribution areas still match the group's work; review personal AI-use disclosure.
-- [ ] Update test count and coverage from a final clean test run.
+- [ ] Verify every name/ID and confirm that the listed contribution areas match each member's actual work; complete member-by-member AI-use disclosure.
+- [x] Update test count and coverage from a final clean test run (`mvn clean verify`, 130 passing).
 - [ ] Add verified synthetic screenshots to the manual and report.
 - [ ] Record the demo using `docs/demo-script.md`; keep it under 10 minutes.
 - [ ] Configure a Mailtrap sandbox if demonstrating email; never commit credentials.
-- [ ] Review/merge the pull request as a group, create the required release tags, and build the final ZIP.
+- [x] Merge the completed application PR into `main` (PR #83).
+- [ ] Build the final ZIP and create the `v1.0` tag after the remaining review, screenshots, and demo are complete.
