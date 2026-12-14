@@ -31,7 +31,7 @@ public class InMemorySessionRepository implements SessionRepository {
     }
 
     @Override
-    public synchronized FeedbackSession findById(long id) {
+    public synchronized FeedbackSession findById(Long id) {
         for (FeedbackSession session : sessions) {
             if (session.getId() == id) {
                 return session;
@@ -43,5 +43,10 @@ public class InMemorySessionRepository implements SessionRepository {
     @Override
     public synchronized List<FeedbackSession> findAll() {
         return new ArrayList<>(sessions);
+    }
+
+    @Override
+    public synchronized boolean deleteById(Long id) {
+        return sessions.removeIf(session -> session.getId() == id);
     }
 }

@@ -33,7 +33,7 @@ public class InMemoryQuestionRepository implements QuestionRepository {
     }
 
     @Override
-    public synchronized Question findById(long id) {
+    public synchronized Question findById(Long id) {
         for (Question question : questions) {
             if (question.getId() == id) {
                 return question;
@@ -45,5 +45,10 @@ public class InMemoryQuestionRepository implements QuestionRepository {
     @Override
     public synchronized List<Question> findAll() {
         return new ArrayList<>(questions);   // a copy
+    }
+
+    @Override
+    public synchronized boolean deleteById(Long id) {
+        return questions.removeIf(question -> question.getId() == id);
     }
 }
