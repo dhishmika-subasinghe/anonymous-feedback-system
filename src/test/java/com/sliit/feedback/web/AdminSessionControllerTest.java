@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
@@ -47,11 +48,16 @@ class AdminSessionControllerTest {
     @Autowired
     private SessionRepository sessionRepository;
 
+    private MockHttpSession adminWebSession;
+
     private FeedbackSession session;
     private long questionId;
 
     @BeforeEach
     void setUp() {
+        adminWebSession = new MockHttpSession();
+        adminWebSession.setAttribute("staffUserId", 1L);
+        adminWebSession.setAttribute("staffRole", "ADMINISTRATOR");
         Question question = questionService.add("RATING", "Test session question", true, null);
         questionId = question.getId();
 
@@ -64,7 +70,7 @@ class AdminSessionControllerTest {
 
     @Test
     void detailsPageShowsSessionAndQuestion() throws Exception {
-        mockMvc.perform(get("/admin/sessions/{id}", session.getId()))
+        mockMvc.perform(get("/admin/sessions/{id}", session.getId()).session(adminWebSession))
                 .andExpect(status().isOk())
                 .andExpect(view().name("admin/sessions/details"))
                 .andExpect(content().string(containsString("Session details")))
@@ -74,7 +80,7 @@ class AdminSessionControllerTest {
 
     @Test
     void editPageShowsSavedSessionValues() throws Exception {
-        mockMvc.perform(get("/admin/sessions/{id}/edit", session.getId()))
+        mockMvc.perform(get("/admin/sessions/{id}/edit", session.getId()).session(adminWebSession))
                 .andExpect(status().isOk())
                 .andExpect(view().name("admin/sessions/form"))
                 .andExpect(content().string(containsString("Edit scheduled session")))
@@ -86,7 +92,7 @@ class AdminSessionControllerTest {
         LocalDateTime newOpen = LocalDateTime.now().plusDays(3).withSecond(0).withNano(0);
         LocalDateTime newClose = newOpen.plusHours(7);
 
-        mockMvc.perform(post("/admin/sessions/{id}", session.getId())
+        mockMvc.perform(post("/admin/sessions/{id}", session.getId()).session(adminWebSession)
                         .param("moduleCode", "EC2493")
                         .param("moduleName", "New OOP module name")
                         .param("lecturerName", "Dr. Perera")
@@ -114,7 +120,7 @@ class AdminSessionControllerTest {
         sessionRepository.save(session);
         LocalDateTime open = LocalDateTime.now().plusDays(3).withSecond(0).withNano(0);
 
-        mockMvc.perform(post("/admin/sessions/{id}", session.getId())
+        mockMvc.perform(post("/admin/sessions/{id}", session.getId()).session(adminWebSession)
                         .param("moduleCode", "EC2493")
                         .param("moduleName", "Changed name")
                         .param("lecturerName", "Dr. Perera")
