@@ -28,15 +28,17 @@ public class AnalysisService implements SessionClosedListener {
     private final QuestionRepository questions;
     private final List<QuestionAnalysisStrategy> strategies;
     private final AnalysisSummaryCalculator summaryCalculator;
+    private final InsightAnalyzer insightAnalyzer;
     private final Map<Long, SessionAnalysis> completed = new ConcurrentHashMap<>();
 
     public AnalysisService(SessionScheduler scheduler, ResponseRepository responses,
                            QuestionRepository questions, List<QuestionAnalysisStrategy> strategies,
-                           AnalysisSummaryCalculator summaryCalculator) {
+                           AnalysisSummaryCalculator summaryCalculator, InsightAnalyzer insightAnalyzer) {
         this.responses = responses;
         this.questions = questions;
         this.strategies = List.copyOf(strategies);
         this.summaryCalculator = summaryCalculator;
+        this.insightAnalyzer = insightAnalyzer;
         scheduler.addListener(this);
     }
 
@@ -67,9 +69,10 @@ public class AnalysisService implements SessionClosedListener {
         }
 
         AnalysisSummary summary = summaryCalculator.calculate(results, responseCount, session.getEnrolment());
+        FeedbackInsights insights = insightAnalyzer.analyze(results, summary);
         SessionAnalysis analysis = new SessionAnalysis(session.getId(), session.getModuleCode(),
                 session.getModuleName(), session.getLecturerName(), session.getSemester(),
-                LocalDateTime.now(), summary, results);
+                LocalDateTime.now(), summary, results, insights);
         completed.put(session.getId(), analysis);
         log.info("Completed anonymous analysis for session {} with {} responses", session.getId(), responseCount);
     }

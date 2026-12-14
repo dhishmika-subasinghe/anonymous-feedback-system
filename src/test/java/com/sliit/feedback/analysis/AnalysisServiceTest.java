@@ -28,7 +28,7 @@ class AnalysisServiceTest {
         AnalysisService service = new AnalysisService(scheduler, responseRepository, questionRepository,
                 List.of(new RatingAnalysis(new StatisticsCalculator()), new MultipleChoiceAnalysis(),
                         new TextAnalysis(new CommentAnalyzer("helpful,clear", "poor,confusing"))),
-                new AnalysisSummaryCalculator());
+                new AnalysisSummaryCalculator(), new InsightAnalyzer());
         verify(scheduler).addListener(service);
 
         RatingQuestion question = new RatingQuestion("Rate the module", true);
@@ -51,5 +51,6 @@ class AnalysisServiceTest {
         assertEquals(5.0, result.summary().sectionScores().get("MODULE"), 0.0001);
         assertEquals(1, result.questions().size());
         assertEquals(1L, result.questions().get(0).answerCount());
+        assertEquals(List.of("MODULE (average 5.00/5)"), result.insights().strengths());
     }
 }

@@ -6,7 +6,8 @@ import java.util.List;
 /** Anonymous analysis output for one closed feedback session. */
 public record SessionAnalysis(long sessionId, String moduleCode, String moduleName,
                               String lecturerName, String semester, LocalDateTime closedAt,
-                              AnalysisSummary summary, List<QuestionAnalysisResult> questions) {
+                              AnalysisSummary summary, List<QuestionAnalysisResult> questions,
+                              FeedbackInsights insights) {
     public SessionAnalysis {
         questions = questions == null ? List.of() : List.copyOf(questions);
     }
