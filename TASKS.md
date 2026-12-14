@@ -131,8 +131,8 @@ Owner tags come from Worksheet B (G55 … G78). Take the ones assigned to you; t
 - [ ] **T24** Login page + role-based access filter; seed default accounts in README (test passwords only) · *G66*
 
 ### Phase 4 – Admin panel (Dec 7 – 9)
-- [ ] **T25** `ModuleService`, `LecturerService` (incl. LIC email) · *G58*
-- [ ] **T26** `AdminController` + pages: modules, lecturers, semesters · *G58*
+- [x] **T25** `ModuleService`, `LecturerService` (incl. LIC email) · *G58*
+- [x] **T26** `AdminController` + pages: modules, lecturers, semesters · *G58*
 - [x] **T27** `QuestionService` (add, edit, deactivate, assign to session comes with T28) + pages · *G58*
 - [x] **T28** `SessionService`, `SessionScheduler` (open/close windows, manual close, notify `SessionClosedListener`), enrolment + min-response settings + pages · *G58*
 

@@ -79,14 +79,14 @@ These measures reduce direct linkability, but do not prove perfect anonymity. A 
 
 ## 8. Verification results
 
-The latest local run on 14 December 2026 reported **130 tests, 0 failures, 0 errors**. Service line coverage was **80.9% (304/376)** and analysis coverage was **96.5% (247/256)**. The end-to-end integration test uses six synthetic answers to verify that session closure creates a PDF and places it in the Dean queue. The opt-in demo mode was also run with 35 synthetic answers and produced a pending-approval PDF. SMTP success is tested with a test double; a real sandbox send has not been verified.
+The latest local run on 15 December 2026 reported **130 tests, 0 failures, 0 errors**. Service line coverage was **88.6% (334/377)** and analysis coverage was **96.5% (248/257)**. The end-to-end integration test uses six synthetic answers to verify that session closure creates a PDF and places it in the Dean queue. The master-data admin integration test also creates, edits, lists, and deletes synthetic module, lecturer, and semester records. The opt-in demo mode was previously run with 35 synthetic answers and produced a pending-approval PDF. SMTP success is tested with a test double; a real sandbox send has not been verified.
 
 **Update this section after the final test run** and add screenshots from a freshly seeded synthetic local demo. Do not claim a real email was sent unless the group verifies it.
 
 ## 9. Limitations and next steps
 
 - Configure and verify a private SMTP sandbox before recording a delivery demonstration.
-- Strict Javadoc checking still reports undocumented public parameters/returns; finish that cleanup before claiming T57 complete.
+- Strict Javadoc generation completed with no warnings on 15 December 2026; T57 is complete.
 - Review generated comments for indirect identifying details; the word-list scrubber cannot guarantee this.
 - Withheld-session alerts are currently held in application memory and reset on restart.
 - Rejected reports can be submitted again by the service, but the interface does not provide a complete edit-and-regenerate workflow.
