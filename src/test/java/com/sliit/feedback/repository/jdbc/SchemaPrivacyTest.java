@@ -7,6 +7,9 @@ import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -47,6 +50,16 @@ class SchemaPrivacyTest {
         assertFalse(responseColumns.contains("CODE_HASH"));
         assertFalse(responseColumns.contains("ACCESS_CODE_ID"));
         assertEquals("DATE", dateType);
+    }
+
+    @Test
+    void responseForeignKeysNeverPointToAccessCodes() throws SQLException {
+        try (Connection connection = jdbcTemplate.getDataSource().getConnection();
+             ResultSet keys = connection.getMetaData().getImportedKeys(null, null, "RESPONSES")) {
+            while (keys.next()) {
+                assertFalse("ACCESS_CODES".equalsIgnoreCase(keys.getString("PKTABLE_NAME")));
+            }
+        }
     }
 
     private Set<String> columnsFor(String tableName) {
