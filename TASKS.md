@@ -171,8 +171,8 @@ Owner tags come from Worksheet B (G55 … G78). Take the ones assigned to you; t
 
 ### Phase 10 – Integration & feature complete (Dec 11)
 - [x] **T52** Wire the full flow: create session → codes → submit → close → analyse → PDF → approve → email · *All*
-- [ ] **T53** End-to-end test + Sprint 3 demo · *G78*
-- [ ] **T54** Tag `v0.3` (feature complete)
+- [x] **T53** End-to-end test + Sprint 3 demo · *G78*
+- [x] **T54** Tag `v0.3` (feature complete)
 
 ### Phase 11 – Hardening & documents (Dec 12 – 17)
 - [x] **T55** Regression checks for closed session, reused code, too few responses, and email failure · *All*

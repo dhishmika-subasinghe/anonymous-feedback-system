@@ -19,6 +19,8 @@ mvn spring-boot:run -Dspring-boot.run.arguments=--feedback.demo.seed=true
 
 The app creates a synthetic feedback session, stores 35 answers with no student or access-code IDs, closes the session, and creates a report in the configured report folder. The report enters the Dean review queue. The flag is off by default; do not use it against a database containing real coursework data.
 
+A synthetic example of the generated report is available at [sample-feedback-report-demo.pdf](samples/sample-feedback-report-demo.pdf). It contains fictional module and lecturer details only.
+
 ## Administrator workflow
 
 1. Add modules, lecturers, and semester labels.
@@ -47,4 +49,4 @@ For a coursework demo, use a sandbox such as Mailtrap. Set `FEEDBACK_SMTP_HOST`,
 
 ## Screenshots
 
-Capture fresh screenshots from the local running app after setting up synthetic data. Suggested views are: question types, a scheduled session, the student feedback form, a confirmation page, the Administrator report list, the Dean review page, and delivery status. Do not show real student records, email/password fields, SMTP settings, QR/access-code values, or local file paths. This repository does not include screenshots from a live course environment yet; the group must capture and insert its own synthetic local screenshots before marking T59 complete.
+Capture fresh screenshots from the local running app after setting up synthetic data. Suggested views are: question types, a scheduled session, the student feedback form, a confirmation page, the Administrator report list, the Dean review page, and delivery status. Do not show real student records, email/password fields, SMTP settings, QR/access-code values, or local file paths. The question list was checked in the isolated synthetic demo, but the project does not yet include saved screenshot files. Add the screenshots before marking T59 complete.

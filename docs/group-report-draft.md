@@ -90,7 +90,7 @@ The latest local run on 15 December 2026 reported **130 tests, 0 failures, 0 err
 - Review generated comments for indirect identifying details; the word-list scrubber cannot guarantee this.
 - Withheld-session alerts are currently held in application memory and reset on restart.
 - Rejected reports can be submitted again by the service, but the interface does not provide a complete edit-and-regenerate workflow.
-- Complete group review, screenshots, video, release tagging, and final archive after the group validates the report and demo.
+- Complete group review, saved screenshots, demo video, final archive, and `v1.0` release after the group validates the report and demo. The `v0.3` tag is already published.
 
 ## 10. Member responsibilities and contribution areas
 
