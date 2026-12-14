@@ -4,6 +4,7 @@ import com.sliit.feedback.exception.ValidationException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Factory pattern: other classes just say the type name ("RATING", "TEXT" ...)
@@ -31,7 +32,7 @@ public class QuestionFactory {
             throw new ValidationException("Question type is required");
         }
 
-        String t = type.trim().toUpperCase();
+        String t = type.trim().toUpperCase(Locale.ROOT);
 
         if (t.equals("RATING")) {
             return new RatingQuestion(text, mandatory);
