@@ -14,6 +14,8 @@ public class RetryPolicy {
         this.maxAttempts = maxAttempts;
     }
 
+    /** Checks whether another send can be attempted. */
     public boolean canRetry(Report report) { return report.getDeliveryAttempts() < maxAttempts; }
+    /** @return the configured maximum number of attempts */
     public int getMaxAttempts() { return maxAttempts; }
 }

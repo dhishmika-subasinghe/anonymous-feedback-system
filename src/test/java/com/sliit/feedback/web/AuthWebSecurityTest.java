@@ -39,6 +39,16 @@ class AuthWebSecurityTest {
     }
 
     @Test
+    void administratorAndDeanReportPagesRenderForTheirRoles() throws Exception {
+        mockMvc.perform(get("/admin/reports").session(staffSession("ADMINISTRATOR")))
+                .andExpect(status().isOk())
+                .andExpect(view().name("admin/reports/list"));
+        mockMvc.perform(get("/dean/reports").session(staffSession("DEAN")))
+                .andExpect(status().isOk())
+                .andExpect(view().name("dean/reports/list"));
+    }
+
+    @Test
     void successfulLoginCreatesRoleSessionAndLogoutEndsIt() throws Exception {
         authService.createAccount(UserRole.ADMINISTRATOR, "Synthetic Admin",
                 "auth-admin@example.test", "synthetic-test-password-1");

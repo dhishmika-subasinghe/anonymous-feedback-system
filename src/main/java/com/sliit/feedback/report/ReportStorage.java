@@ -16,6 +16,7 @@ public class ReportStorage {
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("yyyyMMdd");
     private final Path reportDirectory;
 
+    /** Creates report storage using the configured output directory. */
     public ReportStorage(@Value("${feedback.report-dir}") String reportDirectory) {
         this.reportDirectory = Path.of(reportDirectory).toAbsolutePath().normalize();
     }

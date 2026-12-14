@@ -1,30 +1,27 @@
 package com.sliit.feedback.service;
 
-import com.sliit.feedback.domain.report.AuditLogEntry;
 import com.sliit.feedback.domain.report.Report;
 import com.sliit.feedback.domain.report.ReportStatus;
 import com.sliit.feedback.exception.ValidationException;
-import com.sliit.feedback.repository.AuditLogRepository;
 import com.sliit.feedback.repository.ReportRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.time.LocalDateTime;
 
 /** Enforces the Dean review states and records staff decisions. */
 @Service
 public class ApprovalService {
     private final ReportRepository reports;
-    private final AuditLogRepository auditLog;
+    private final AuditLogService auditLog;
     private final ReportDeliveryService delivery;
 
-    public ApprovalService(ReportRepository reports, AuditLogRepository auditLog, ReportDeliveryService delivery) {
+    /** Creates the approval workflow with storage, audit, and delivery services. */
+    public ApprovalService(ReportRepository reports, AuditLogService auditLog, ReportDeliveryService delivery) {
         this.reports = reports;
         this.auditLog = auditLog;
         this.delivery = delivery;
     }
 
-    /** Places a draft or corrected rejected report in the Dean's queue. */
+    /** Places a new or corrected report in the Dean queue. */
     @Transactional
     public Report submitForApproval(long reportId) {
         Report report = requireReport(reportId);
@@ -36,17 +33,17 @@ public class ApprovalService {
         return reports.save(report);
     }
 
-    /** Approves a report and records which Dean performed the action. */
+    /** Approves a pending report and starts its email delivery. */
     @Transactional
     public Report approve(long reportId, long deanUserId) {
         Report report = requirePending(reportId);
         report.setStatus(ReportStatus.APPROVED);
         Report saved = reports.save(report);
-        auditLog.save(new AuditLogEntry(0, deanUserId, LocalDateTime.now(), "REPORT_APPROVED"));
+        auditLog.record(deanUserId, "REPORT_APPROVED");
         return delivery.deliverApproved(saved.getId());
     }
 
-    /** Rejects a report with a reason that the Administrator can use to revise it. */
+    /** Rejects a pending report with a required note for the Administrator. */
     @Transactional
     public Report reject(long reportId, long deanUserId, String comment) {
         if (comment == null || comment.isBlank() || comment.trim().length() > 1000) {
@@ -56,7 +53,7 @@ public class ApprovalService {
         report.setStatus(ReportStatus.REJECTED);
         report.setRejectionComment(comment);
         Report saved = reports.save(report);
-        auditLog.save(new AuditLogEntry(0, deanUserId, LocalDateTime.now(), "REPORT_REJECTED"));
+        auditLog.record(deanUserId, "REPORT_REJECTED");
         return saved;
     }
 

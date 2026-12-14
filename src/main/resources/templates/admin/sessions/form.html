@@ -17,23 +17,43 @@
     <div class="row g-3">
       <div class="col-md-4">
         <label class="form-label" for="moduleCode">Module code</label>
-        <input class="form-control" id="moduleCode" name="moduleCode" th:value="${form['moduleCode']}">
+        <select class="form-select" id="moduleCode" name="moduleCode" th:if="${!#lists.isEmpty(modules)}" required>
+          <option value="" disabled>Select a saved module</option>
+          <option th:each="module : ${modules}" th:value="${module.code}" th:text="${module.code + ' - ' + module.name}"
+                  th:attr="data-module-name=${module.name}" th:selected="${module.code == form['moduleCode']}"></option>
+        </select>
+        <input class="form-control" id="moduleCode" name="moduleCode" th:if="${#lists.isEmpty(modules)}" th:value="${form['moduleCode']}" required>
       </div>
       <div class="col-md-8">
         <label class="form-label" for="moduleName">Module name</label>
-        <input class="form-control" id="moduleName" name="moduleName" th:value="${form['moduleName']}">
+        <input class="form-control" id="moduleName" name="moduleName" th:value="${form['moduleName']}"
+               th:readonly="${!#lists.isEmpty(modules)}" required>
       </div>
       <div class="col-md-6">
-        <label class="form-label" for="lecturerName">Lecturer in charge</label>
-        <input class="form-control" id="lecturerName" name="lecturerName" th:value="${form['lecturerName']}">
+        <label class="form-label" for="lecturerEmail">Lecturer in charge (choose email)</label>
+        <select class="form-select" id="lecturerEmail" name="lecturerEmail" th:if="${!#lists.isEmpty(lecturers)}" required>
+          <option value="" disabled>Select a saved lecturer</option>
+          <option th:each="lecturer : ${lecturers}" th:value="${lecturer.email}" th:text="${lecturer.name + ' (' + lecturer.email + ')'}"
+                  th:attr="data-lecturer-name=${lecturer.name}" th:selected="${lecturer.email == form['lecturerEmail']}"></option>
+        </select>
+        <input class="form-control" id="lecturerName" name="lecturerName" th:if="${#lists.isEmpty(lecturers)}" th:value="${form['lecturerName']}" required>
       </div>
       <div class="col-md-6">
-        <label class="form-label" for="lecturerEmail">Lecturer email</label>
-        <input class="form-control" id="lecturerEmail" name="lecturerEmail" th:value="${form['lecturerEmail']}">
+        <label class="form-label" for="lecturerName">Lecturer name</label>
+        <input class="form-control" id="lecturerName" name="lecturerName" th:if="${!#lists.isEmpty(lecturers)}"
+               th:value="${form['lecturerName']}" th:readonly="true" required>
+        <input class="form-control" id="lecturerEmail" name="lecturerEmail" th:if="${#lists.isEmpty(lecturers)}"
+               th:value="${form['lecturerEmail']}" type="email" required>
       </div>
       <div class="col-md-4">
         <label class="form-label" for="semester">Semester</label>
-        <input class="form-control" id="semester" name="semester" placeholder="Y2S1 2026" th:value="${form['semester']}">
+        <select class="form-select" id="semester" name="semester" th:if="${!#lists.isEmpty(semesters)}" required>
+          <option value="" disabled>Select a saved semester</option>
+          <option th:each="term : ${semesters}" th:value="${term.label}" th:text="${term.label}"
+                  th:selected="${term.label == form['semester']}"></option>
+        </select>
+        <input class="form-control" id="semester" name="semester" placeholder="Y2S1 2026"
+               th:if="${#lists.isEmpty(semesters)}" th:value="${form['semester']}" required>
       </div>
       <div class="col-md-4">
         <label class="form-label" for="openAt">Opens</label>
@@ -71,5 +91,21 @@
     <a class="btn btn-link" th:href="@{/admin/sessions}">Cancel</a>
   </form>
 </main>
+<script>
+  const moduleSelect = document.querySelector('select[name="moduleCode"]');
+  const moduleName = document.querySelector('input[name="moduleName"]');
+  if (moduleSelect && moduleName) {
+    const setModuleName = () => moduleName.value = moduleSelect.selectedOptions[0]?.dataset.moduleName || '';
+    moduleSelect.addEventListener('change', setModuleName);
+    setModuleName();
+  }
+  const lecturerSelect = document.querySelector('select[name="lecturerEmail"]');
+  const lecturerName = document.querySelector('input[name="lecturerName"]');
+  if (lecturerSelect && lecturerName) {
+    const setLecturerName = () => lecturerName.value = lecturerSelect.selectedOptions[0]?.dataset.lecturerName || '';
+    lecturerSelect.addEventListener('change', setLecturerName);
+    setLecturerName();
+  }
+</script>
 </body>
 </html>

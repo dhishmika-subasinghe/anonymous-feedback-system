@@ -16,9 +16,10 @@ mvn spring-boot:run
 Open http://localhost:8081
 
 ## Configuration
-Edit `src/main/resources/application.properties` (database path, minimum responses).
-SMTP credentials go in `application-local.properties` (git-ignored, never commit).
-See `application-example.properties`.
+Business settings live in `src/main/resources/application.properties` (database path,
+minimum responses, report folder, comment word lists and retry delay). SMTP and first-run
+staff credentials come from environment variables or a private ignored local file. See
+`application-example.properties`.
 
 For a local first run, set `FEEDBACK_ADMIN_EMAIL` and `FEEDBACK_ADMIN_PASSWORD` in your
 private environment before starting the app. You can optionally set
@@ -38,6 +39,11 @@ accounts for coursework demonstrations.
 See `docs/` and `TASKS.md`.
 
 ## AI-use declaration
-(Claude (Anthropic) was used as a learning aid for T27: help designing and writing the Question model, QuestionService, admin pages and tests. I reviewed and ran the code myself.)
 
-OpenAI Codex was used as a learning aid for T28 session scheduling and editing, the session details page, related tests and viva notes, and Javadoc comments for G58 classes. Codex also assisted with T06–T24 domain, repository, database, and staff login drafts and their tests. Codex ran Maven tests. Group members must review, adapt, understand, and declare the specific assistance they used before submitting their work.
+Generative AI tools (Claude and OpenAI Codex) were used as learning aids on parts of this
+project. Assistance included code drafts, test drafts, documentation, and debugging across
+the question/session administration, persistence, staff access, anonymous submission,
+analysis, PDF report, Dean approval, audit, and email workflow. Codex ran Maven tests and a
+local HTTP smoke check. The team must review, adapt, and understand every submitted part,
+and each member must update this declaration to accurately state their own use. AI output
+is not a substitute for explaining the code in the viva.

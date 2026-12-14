@@ -1,0 +1,37 @@
+# Test plan
+
+## How to run
+
+From the repository root, run `mvn test`. The full run also produces a JaCoCo report at `target/site/jacoco/index.html`.
+
+## Coverage snapshot
+
+After the full test run on 14 Dec 2026:
+
+- Service package line coverage: **80.9%** (304 / 376 lines).
+- Analysis package line coverage: **96.5%** (247 / 256 lines).
+- Total suite: **129 tests, 0 failures, 0 errors**.
+
+These figures are a snapshot and must be regenerated after any later edits.
+
+## Test groups
+
+| Area | What is checked |
+|---|---|
+| Domain | Validation, question types, session states, one-use response shape, report state |
+| Repositories | JDBC save/load behavior, schema migration, no response-to-access-code relationship |
+| Services | Authentication and hashing, question/session rules, access-code consumption, response validation, analysis, report approval, retry handling |
+| Web | Login/session role checks, Administrator pages, student form submission |
+| PDF | PDF text, charts/pages, report naming, rejection when under the privacy threshold |
+| Workflow integration | Create a synthetic question/session, save six anonymous answers, close session, run analysis, create a PDF, and verify it enters Dean review |
+
+## Important edge cases covered
+
+- Missing, invalid, or duplicate question answers.
+- A session that is not open or a code that has already been used.
+- Empty analysis, invalid enrolment, malformed ratings, invalid choice values.
+- Response count below the report threshold.
+- Report approval from the wrong state and rejection without a written reason.
+- Attempted email before approval, successful email, and a retryable send failure.
+
+All test content is synthetic. The SMTP success path is verified with a test double; a real Mailtrap account must be configured separately for an external delivery demonstration.

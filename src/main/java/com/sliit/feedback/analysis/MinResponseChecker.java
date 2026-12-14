@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 public class MinResponseChecker {
     private final int configuredMinimum;
 
+    /** Creates the checker with the system-wide minimum response setting. */
     public MinResponseChecker(@Value("${feedback.min-responses}") int configuredMinimum) {
         if (configuredMinimum < 1) throw new IllegalArgumentException("Minimum responses must be positive");
         this.configuredMinimum = configuredMinimum;

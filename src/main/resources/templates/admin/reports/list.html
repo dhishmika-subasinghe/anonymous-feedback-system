@@ -9,6 +9,13 @@
   <h1 class="h3">Feedback reports</h1>
   <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
   <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+  <section class="alert alert-warning" th:if="${!#lists.isEmpty(withheldReports)}">
+    <h2 class="h6">Sessions withheld for privacy</h2>
+    <ul class="mb-0"><li th:each="item : ${withheldReports}">
+      Session <span th:text="${item.sessionId}"></span>: <span th:text="${item.reportReadiness.responseCount}"></span>
+      of <span th:text="${item.reportReadiness.requiredResponses}"></span> required responses. No PDF was created.
+    </li></ul>
+  </section>
   <table class="table table-striped"><thead><tr><th>Report</th><th>Session</th><th>Approval</th><th>Email</th><th>Attempts</th><th>Created</th><th>Dean comment</th><th></th></tr></thead>
     <tbody><tr th:each="report : ${reports}">
       <td th:text="${report.id}"></td><td th:text="${report.sessionId}"></td><td th:text="${report.status}"></td>

@@ -4,6 +4,9 @@ import com.sliit.feedback.domain.question.Question;
 import com.sliit.feedback.domain.session.FeedbackSession;
 import com.sliit.feedback.service.QuestionService;
 import com.sliit.feedback.service.SessionService;
+import com.sliit.feedback.service.ModuleService;
+import com.sliit.feedback.service.LecturerService;
+import com.sliit.feedback.service.SemesterService;
 import com.sliit.feedback.repository.SessionRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -48,6 +51,10 @@ class AdminSessionControllerTest {
     @Autowired
     private SessionRepository sessionRepository;
 
+    @Autowired private ModuleService moduleService;
+    @Autowired private LecturerService lecturerService;
+    @Autowired private SemesterService semesterService;
+
     private MockHttpSession adminWebSession;
 
     private FeedbackSession session;
@@ -89,15 +96,18 @@ class AdminSessionControllerTest {
 
     @Test
     void submittedEditUpdatesTheScheduledSession() throws Exception {
+        moduleService.create("EDIT2500", "New OOP module name");
+        lecturerService.create("Dr. Perera", "perera-edit@sliit.lk");
+        semesterService.create("Y2S2-EDIT");
         LocalDateTime newOpen = LocalDateTime.now().plusDays(3).withSecond(0).withNano(0);
         LocalDateTime newClose = newOpen.plusHours(7);
 
         mockMvc.perform(post("/admin/sessions/{id}", session.getId()).session(adminWebSession)
-                        .param("moduleCode", "EC2493")
+                        .param("moduleCode", "EDIT2500")
                         .param("moduleName", "New OOP module name")
                         .param("lecturerName", "Dr. Perera")
-                        .param("lecturerEmail", "perera@sliit.lk")
-                        .param("semester", "Y2S2 2026")
+                        .param("lecturerEmail", "perera-edit@sliit.lk")
+                        .param("semester", "Y2S2-EDIT")
                         .param("openAt", newOpen.format(FORM_DATE_TIME_FORMAT))
                         .param("closeAt", newClose.format(FORM_DATE_TIME_FORMAT))
                         .param("enrolment", "70")
@@ -107,7 +117,7 @@ class AdminSessionControllerTest {
                 .andExpect(redirectedUrl("/admin/sessions/" + session.getId()));
 
         FeedbackSession updated = sessionService.getById(session.getId());
-        assertEquals("EC2493", updated.getModuleCode());
+        assertEquals("EDIT2500", updated.getModuleCode());
         assertEquals("New OOP module name", updated.getModuleName());
         assertEquals("Dr. Perera", updated.getLecturerName());
         assertEquals(newOpen, updated.getOpenAt());

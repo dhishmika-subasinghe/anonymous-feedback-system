@@ -56,5 +56,6 @@ class AnalysisServiceTest {
         assertEquals(1L, result.questions().get(0).answerCount());
         assertEquals(List.of("MODULE (average 5.00/5)"), result.insights().strengths());
         assertFalse(result.reportReadiness().eligible());
+        assertEquals(1, service.findWithheldReports().size());
     }
 }

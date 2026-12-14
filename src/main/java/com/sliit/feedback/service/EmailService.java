@@ -17,11 +17,13 @@ public class EmailService implements NotificationService {
     private final JavaMailSender mailSender;
     private final String from;
 
+    /** Creates the SMTP sender with the configured JavaMail sender and from address. */
     public EmailService(JavaMailSender mailSender, @Value("${feedback.mail.from:${spring.mail.username:}}") String from) {
         this.mailSender = mailSender;
         this.from = from;
     }
 
+    /** Sends a report attachment to the supplied LIC email address. */
     @Override
     public void sendReport(String recipient, String subject, String message, Path attachment) {
         try {

@@ -23,6 +23,7 @@ public class PdfReportGenerator {
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
     private final ChartBuilder charts;
 
+    /** Creates the PDF generator with a chart renderer. */
     public PdfReportGenerator(ChartBuilder charts) { this.charts = charts; }
 
     /** Generates the report bytes. Student identifiers and access codes are never accepted here. */

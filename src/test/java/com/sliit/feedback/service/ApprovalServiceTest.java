@@ -1,10 +1,8 @@
 package com.sliit.feedback.service;
 
-import com.sliit.feedback.domain.report.AuditLogEntry;
 import com.sliit.feedback.domain.report.Report;
 import com.sliit.feedback.domain.report.ReportStatus;
 import com.sliit.feedback.exception.ValidationException;
-import com.sliit.feedback.repository.AuditLogRepository;
 import com.sliit.feedback.repository.ReportRepository;
 import org.junit.jupiter.api.Test;
 
@@ -19,7 +17,7 @@ import static org.mockito.Mockito.when;
 
 class ApprovalServiceTest {
     private final ReportRepository reports = mock(ReportRepository.class);
-    private final AuditLogRepository audit = mock(AuditLogRepository.class);
+    private final AuditLogService audit = mock(AuditLogService.class);
     private final ReportDeliveryService delivery = mock(ReportDeliveryService.class);
     private final ApprovalService service = new ApprovalService(reports, audit, delivery);
 
@@ -31,7 +29,7 @@ class ApprovalServiceTest {
         when(delivery.deliverApproved(5L)).thenAnswer(call -> report);
         assertEquals(ReportStatus.PENDING_APPROVAL, service.submitForApproval(5).getStatus());
         assertEquals(ReportStatus.APPROVED, service.approve(5, 12).getStatus());
-        verify(audit).save(any(AuditLogEntry.class));
+        verify(audit).record(12, "REPORT_APPROVED");
     }
 
     @Test
@@ -41,7 +39,7 @@ class ApprovalServiceTest {
         Report rejected = service.reject(5, 12, "Please check the workload section");
         assertEquals(ReportStatus.REJECTED, rejected.getStatus());
         assertEquals("Please check the workload section", rejected.getRejectionComment());
-        verify(audit).save(any(AuditLogEntry.class));
+        verify(audit).record(12, "REPORT_REJECTED");
         assertThrows(ValidationException.class, () -> service.reject(5, 12, " "));
     }
 

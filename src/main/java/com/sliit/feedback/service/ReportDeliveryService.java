@@ -24,6 +24,7 @@ public class ReportDeliveryService {
     private final ObjectProvider<NotificationService> notifications;
     private final RetryPolicy retryPolicy;
 
+    /** Creates the delivery service with report storage, session lookup, and optional mail. */
     public ReportDeliveryService(ReportRepository reports, SessionService sessions,
                                  ObjectProvider<NotificationService> notifications, RetryPolicy retryPolicy) {
         this.reports = reports;
@@ -32,6 +33,7 @@ public class ReportDeliveryService {
         this.retryPolicy = retryPolicy;
     }
 
+    /** Sends a report only when its approval state is APPROVED. */
     @Transactional
     public Report deliverApproved(long reportId) {
         Report report = reports.findById(reportId);
@@ -63,6 +65,7 @@ public class ReportDeliveryService {
     }
 
     /** Retries approved reports marked RETRYING, at the configured delay. */
+    /** Retries approved reports whose previous delivery needs another attempt. */
     @Scheduled(fixedDelayString = "${feedback.mail.retry.delay-ms}")
     public void retryPendingDeliveries() {
         for (Report report : reports.findAll()) {

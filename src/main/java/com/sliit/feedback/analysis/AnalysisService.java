@@ -34,6 +34,7 @@ public class AnalysisService implements SessionClosedListener {
     private final ReportPreparationService reportPreparation;
     private final Map<Long, SessionAnalysis> completed = new ConcurrentHashMap<>();
 
+    /** Registers the analysis listener and connects repositories and analysis strategies. */
     public AnalysisService(SessionScheduler scheduler, ResponseRepository responses,
                            QuestionRepository questions, List<QuestionAnalysisStrategy> strategies,
                            AnalysisSummaryCalculator summaryCalculator, InsightAnalyzer insightAnalyzer,
@@ -90,7 +91,15 @@ public class AnalysisService implements SessionClosedListener {
     }
 
     /** Returns the analysis created in this running application instance, or null if absent. */
+    /** @return analysis from this running instance, or null if the session was not analyzed */
     public SessionAnalysis findCompleted(long sessionId) {
         return completed.get(sessionId);
+    }
+
+    /** Lists sessions that closed below the response minimum for the Administrator dashboard. */
+    /** @return sessions whose report was withheld for having too few responses */
+    public List<SessionAnalysis> findWithheldReports() {
+        return completed.values().stream().filter(item -> !item.reportReadiness().eligible())
+                .sorted(java.util.Comparator.comparing(SessionAnalysis::closedAt).reversed()).toList();
     }
 }

@@ -13,6 +13,7 @@ import java.util.Optional;
 public class TextAnalysis implements QuestionAnalysisStrategy {
     private final CommentAnalyzer commentAnalyzer;
 
+    /** Creates the free-text strategy with its comment analyzer. */
     public TextAnalysis(CommentAnalyzer commentAnalyzer) { this.commentAnalyzer = commentAnalyzer; }
 
     @Override

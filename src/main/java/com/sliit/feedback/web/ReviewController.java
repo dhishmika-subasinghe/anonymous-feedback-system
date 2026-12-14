@@ -31,17 +31,20 @@ public class ReviewController {
     private final ReportRepository reports;
     private final ApprovalService approvals;
 
+    /** Creates the Dean review controller with its storage and approval workflow. */
     public ReviewController(ReportRepository reports, ApprovalService approvals) {
         this.reports = reports;
         this.approvals = approvals;
     }
 
+    /** Shows reports that are waiting for Dean review. */
     @GetMapping
     public String pending(Model model) {
         model.addAttribute("reports", reports.findByStatus(ReportStatus.PENDING_APPROVAL));
         return "dean/reports/list";
     }
 
+    /** Downloads a pending aggregate PDF for review. */
     @GetMapping("/{id}/pdf")
     public ResponseEntity<ByteArrayResource> pdf(@PathVariable long id) throws IOException {
         Report report = requirePending(id);
@@ -54,6 +57,7 @@ public class ReviewController {
                 .body(new ByteArrayResource(Files.readAllBytes(path)));
     }
 
+    /** Records the Dean's approval and starts delivery. */
     @PostMapping("/{id}/approve")
     public String approve(@PathVariable long id, HttpSession session, RedirectAttributes redirect) {
         try {
@@ -63,6 +67,7 @@ public class ReviewController {
         return "redirect:/dean/reports";
     }
 
+    /** Records a rejection reason for the Administrator. */
     @PostMapping("/{id}/reject")
     public String reject(@PathVariable long id, @RequestParam String comment,
                          HttpSession session, RedirectAttributes redirect) {

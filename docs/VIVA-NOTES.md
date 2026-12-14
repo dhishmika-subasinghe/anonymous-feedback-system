@@ -5,7 +5,7 @@ Read this together with the code. Every answer is short and in simple words.
 ## The big picture
 Admin adds **questions** -> admin schedules a **session** (module + lecturer + dates + chosen questions)
 -> the **scheduler** opens it and closes it at the right time -> when it closes, **listeners** are told
-(later the analysis part starts from there).
+-> analysis runs and an eligible report is sent for Dean review.
 
 Layers (each class has one job):
 - **domain** = the things (Question, FeedbackSession)
@@ -23,6 +23,27 @@ Javadoc is a comment written with `/** ... */` above a class or method. It expla
 | `Question` (abstract) | Parent of all questions: text, mandatory, active | Abstraction, encapsulation (private fields + validated setter) |
 | `RatingQuestion`, `MultipleChoiceQuestion`, `TextQuestion` | Children. Each one checks an answer in its own way | Inheritance, polymorphism |
 | `QuestionFactory` | Gives you the right question object from a type name | Factory pattern |
+
+## Analysis and report flow (simple explanation)
+
+- `AnalysisService` is told when the scheduler closes a session. It reads responses in a shuffled order and groups answer text by question id. It never asks for a student name or access code.
+- `RatingAnalysis`, `MultipleChoiceAnalysis`, and `TextAnalysis` each handle one question type. This is the Strategy pattern: the service picks the class that supports the question.
+- `StatisticsCalculator` calculates rating statistics. `AnalysisSummaryCalculator` combines section averages and the response rate. `InsightAnalyzer` picks high and low section scores to write short summary points.
+- `CommentAnalyzer` counts words and compares them with configurable positive/negative word lists. It masks common direct identifiers before a comment is put in a report. This is only a basic mask, so the Dean still needs to read comments carefully.
+- `MinResponseChecker` uses the stricter of the system minimum and session minimum. If there are too few answers, `ReportPreparationService` stops and there is no PDF.
+- `PdfReportGenerator` writes the summary and charts into a PDF. `ReportStorage` saves the file with a module, level, lecturer, date, and session name.
+- `ApprovalService` lets only reports in the pending state be approved or rejected. The Dean's decision is saved in `AuditLogService`.
+- `ReportDeliveryService` checks that the report is approved before sending it. It uses the `NotificationService` interface, so the email implementation can be changed without changing report rules.
+
+## OOP ideas you can explain
+
+- **Encapsulation:** `FeedbackSession` keeps its fields private; you cannot skip its date and response-count checks by assigning fields directly.
+- **Inheritance:** `RatingQuestion`, `MultipleChoiceQuestion`, and `TextQuestion` share the common `Question` parent.
+- **Polymorphism:** calling `validateAnswer` runs the right validation based on the actual child question object.
+- **Interface:** `QuestionRepository` explains what question storage must do. `JdbcQuestionRepository` supplies the SQL details.
+- **Collections:** a `Map` counts each option/rating; a `List` preserves selected questions and report summary points.
+
+Before the viva, practice explaining one flow from clicking the close-session button through analysis to the report queue. Do not memorize these notes without reading the matching classes.
 | `QuestionRepository` (interface) | Says what we can do: save, findById, findAll | Interface, Repository pattern |
 | `InMemoryQuestionRepository` | Keeps questions in a list | Implements the interface |
 | `QuestionService` | add, edit, deactivate | Uses the interface, not the memory class |

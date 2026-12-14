@@ -23,6 +23,7 @@ public class CommentAnalyzer {
     private final Set<String> positive;
     private final Set<String> negative;
 
+    /** Creates the analyzer with comma-separated sentiment word lists from configuration. */
     public CommentAnalyzer(@Value("${feedback.analysis.positive-words}") String positiveWords,
                            @Value("${feedback.analysis.negative-words}") String negativeWords) {
         this.positive = words(positiveWords);
