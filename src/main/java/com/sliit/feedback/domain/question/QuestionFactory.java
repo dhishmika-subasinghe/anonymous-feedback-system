@@ -28,21 +28,30 @@ public class QuestionFactory {
      * @throws ValidationException when the type or its data is invalid
      */
     public static Question create(String type, String text, boolean mandatory, String optionsText) {
+        return create(type, text, mandatory, optionsText, "GENERAL");
+    }
+
+    /** Creates the requested question and assigns its report section. */
+    public static Question create(String type, String text, boolean mandatory,
+                                  String optionsText, String section) {
         if (type == null) {
             throw new ValidationException("Question type is required");
         }
 
         String t = type.trim().toUpperCase(Locale.ROOT);
+        Question question;
 
         if (t.equals("RATING")) {
-            return new RatingQuestion(text, mandatory);
+            question = new RatingQuestion(text, mandatory);
         } else if (t.equals("TEXT")) {
-            return new TextQuestion(text, mandatory);
+            question = new TextQuestion(text, mandatory);
         } else if (t.equals("MULTIPLE_CHOICE")) {
-            return new MultipleChoiceQuestion(text, mandatory, splitOptions(optionsText));
+            question = new MultipleChoiceQuestion(text, mandatory, splitOptions(optionsText));
         } else {
             throw new ValidationException("Unknown question type: " + type);
         }
+        question.setSection(section);
+        return question;
     }
 
     /** Turns "Light, Heavy" (or one option per line) into a list of options. */

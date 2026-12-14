@@ -29,18 +29,20 @@ public class JdbcQuestionRepository implements QuestionRepository {
             KeyHolder keys = new GeneratedKeyHolder();
             jdbc.update(connection -> {
                 PreparedStatement statement = connection.prepareStatement(
-                        "INSERT INTO questions(question_type,question_text,is_mandatory,is_active) VALUES (?,?,?,?)",
+                        "INSERT INTO questions(question_type,question_text,is_mandatory,is_active,section_code) VALUES (?,?,?,?,?)",
                         Statement.RETURN_GENERATED_KEYS);
                 statement.setString(1, question.getType());
                 statement.setString(2, question.getText());
                 statement.setBoolean(3, question.isMandatory());
                 statement.setBoolean(4, question.isActive());
+                statement.setString(5, question.getSection());
                 return statement;
             }, keys);
             question.setId(keys.getKey().longValue());
         } else {
-            jdbc.update("UPDATE questions SET question_type=?,question_text=?,is_mandatory=?,is_active=? WHERE question_id=?",
-                    question.getType(), question.getText(), question.isMandatory(), question.isActive(), question.getId());
+            jdbc.update("UPDATE questions SET question_type=?,question_text=?,is_mandatory=?,is_active=?,section_code=? WHERE question_id=?",
+                    question.getType(), question.getText(), question.isMandatory(), question.isActive(),
+                    question.getSection(), question.getId());
         }
         jdbc.update("DELETE FROM question_options WHERE question_id=?", question.getId());
         if (question instanceof MultipleChoiceQuestion multipleChoice) {
@@ -66,6 +68,7 @@ public class JdbcQuestionRepository implements QuestionRepository {
             } else {
                 question = QuestionFactory.create(type, text, mandatory, null);
             }
+            question.setSection(rs.getString("section_code"));
             question.setId(rs.getLong("question_id"));
             if (!rs.getBoolean("is_active")) question.deactivate();
             return question;

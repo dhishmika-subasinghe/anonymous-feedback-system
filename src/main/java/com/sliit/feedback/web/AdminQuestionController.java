@@ -58,6 +58,7 @@ public class AdminQuestionController {
     public String newForm(Model model) {
         model.addAttribute("editing", false);
         model.addAttribute("mandatory", true);
+        model.addAttribute("section", "GENERAL");
         return FORM_PAGE;
     }
 
@@ -77,10 +78,11 @@ public class AdminQuestionController {
                          @RequestParam String text,
                          @RequestParam(defaultValue = "false") boolean mandatory,
                          @RequestParam(required = false) String options,
+                         @RequestParam(defaultValue = "GENERAL") String section,
                          Model model,
                          RedirectAttributes redirect) {
         try {
-            service.add(type, text, mandatory, options);
+            service.add(type, text, mandatory, options, section);
             redirect.addFlashAttribute("message", "Question added");
             return "redirect:/admin/questions";
         } catch (ValidationException e) {
@@ -91,6 +93,7 @@ public class AdminQuestionController {
             model.addAttribute("text", text);
             model.addAttribute("mandatory", mandatory);
             model.addAttribute("options", options);
+            model.addAttribute("section", section);
             return FORM_PAGE;
         }
     }
@@ -112,6 +115,7 @@ public class AdminQuestionController {
             model.addAttribute("type", question.getType());
             model.addAttribute("text", question.getText());
             model.addAttribute("mandatory", question.isMandatory());
+            model.addAttribute("section", question.getSection());
             return FORM_PAGE;
         } catch (QuestionNotFoundException e) {
             redirect.addFlashAttribute("error", e.getMessage());
@@ -133,10 +137,11 @@ public class AdminQuestionController {
     public String update(@PathVariable long id,
                          @RequestParam String text,
                          @RequestParam(defaultValue = "false") boolean mandatory,
+                         @RequestParam(defaultValue = "GENERAL") String section,
                          Model model,
                          RedirectAttributes redirect) {
         try {
-            service.edit(id, text, mandatory);
+            service.edit(id, text, mandatory, section);
             redirect.addFlashAttribute("message", "Question updated");
             return "redirect:/admin/questions";
         } catch (ValidationException e) {
@@ -146,6 +151,7 @@ public class AdminQuestionController {
             model.addAttribute("type", service.getById(id).getType());
             model.addAttribute("text", text);
             model.addAttribute("mandatory", mandatory);
+            model.addAttribute("section", section);
             return FORM_PAGE;
         } catch (QuestionNotFoundException e) {
             redirect.addFlashAttribute("error", e.getMessage());

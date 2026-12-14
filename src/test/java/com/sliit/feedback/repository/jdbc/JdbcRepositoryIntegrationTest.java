@@ -49,7 +49,9 @@ class JdbcRepositoryIntegrationTest {
         Module module = modules.save(new Module(0, "T" + suffix, "Synthetic module"));
         Lecturer lecturer = lecturers.save(new Lecturer(0, "Synthetic Lecturer", suffix + "@example.test"));
         Semester semester = semesters.save(new Semester(0, "Synthetic " + suffix));
-        Question question = questions.save(new RatingQuestion("Synthetic rating question", true));
+        Question question = new RatingQuestion("Synthetic rating question", true);
+        question.setSection("MODULE");
+        question = questions.save(question);
         MultipleChoiceQuestion choiceQuestion = (MultipleChoiceQuestion) questions.save(
                 new MultipleChoiceQuestion("Synthetic choice question", false, List.of("Option A", "Option B")));
         FeedbackSession session = new FeedbackSession(module, lecturer, semester,
@@ -61,6 +63,7 @@ class JdbcRepositoryIntegrationTest {
         assertEquals(lecturer.getEmail(), lecturers.findById(lecturer.getId()).getEmail());
         assertEquals(semester.getLabel(), semesters.findById(semester.getId()).getLabel());
         assertEquals(question.getText(), questions.findById(question.getId()).getText());
+        assertEquals("MODULE", questions.findById(question.getId()).getSection());
         assertEquals(choiceQuestion.getOptions(),
                 ((MultipleChoiceQuestion) questions.findById(choiceQuestion.getId())).getOptions());
         assertEquals(List.of(question.getId(), choiceQuestion.getId()), sessions.findById(session.getId()).getQuestionIds());

@@ -38,7 +38,12 @@ public class QuestionService {
      * @throws com.sliit.feedback.exception.ValidationException when the question data is invalid
      */
     public Question add(String type, String text, boolean mandatory, String optionsText) {
-        Question question = QuestionFactory.create(type, text, mandatory, optionsText);
+        return add(type, text, mandatory, optionsText, "GENERAL");
+    }
+
+    /** Creates and saves a question in the selected report section. */
+    public Question add(String type, String text, boolean mandatory, String optionsText, String section) {
+        Question question = QuestionFactory.create(type, text, mandatory, optionsText, section);
         return repository.save(question);
     }
 
@@ -53,8 +58,15 @@ public class QuestionService {
      */
     public Question edit(long id, String newText, boolean mandatory) {
         Question question = getById(id);
+        return edit(id, newText, mandatory, question.getSection());
+    }
+
+    /** Changes a question's text, mandatory setting, and report section. */
+    public Question edit(long id, String newText, boolean mandatory, String section) {
+        Question question = getById(id);
         question.setText(newText);
         question.setMandatory(mandatory);
+        question.setSection(section);
         return repository.save(question);
     }
 

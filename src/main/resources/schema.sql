@@ -33,8 +33,11 @@ CREATE TABLE IF NOT EXISTS questions (
         CHECK (question_type IN ('RATING', 'MULTIPLE_CHOICE', 'TEXT')),
     question_text VARCHAR(300) NOT NULL,
     is_mandatory BOOLEAN NOT NULL DEFAULT TRUE,
-    is_active BOOLEAN NOT NULL DEFAULT TRUE
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    section_code VARCHAR(50) NOT NULL DEFAULT 'GENERAL'
 );
+
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS section_code VARCHAR(50) NOT NULL DEFAULT 'GENERAL';
 
 CREATE TABLE IF NOT EXISTS question_options (
     question_id BIGINT NOT NULL,

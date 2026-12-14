@@ -39,7 +39,7 @@ public class RatingAnalysis implements QuestionAnalysisStrategy {
             long count = statistics.isPresent() ? statistics.get().distribution().get(rating) : 0L;
             distribution.put(Integer.toString(rating), count);
         }
-        return new QuestionAnalysisResult(input.question().getId(), input.question().getText(),
+        return new QuestionAnalysisResult(input.question().getId(), input.question().getText(), input.question().getSection(),
                 input.question().getType(), ratings.size(), statistics, distribution, List.of());
     }
 }

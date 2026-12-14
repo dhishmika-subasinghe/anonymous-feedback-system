@@ -21,7 +21,7 @@ public class TextAnalysis implements QuestionAnalysisStrategy {
         }
         List<String> comments = input.answers().stream().filter(value -> value != null && !value.isBlank())
                 .map(String::trim).toList();
-        return new QuestionAnalysisResult(question.getId(), question.getText(), question.getType(),
+        return new QuestionAnalysisResult(question.getId(), question.getText(), question.getSection(), question.getType(),
                 comments.size(), Optional.empty(), java.util.Map.of(), comments);
     }
 }

@@ -30,7 +30,7 @@ public class MultipleChoiceAnalysis implements QuestionAnalysisStrategy {
             counts.put(cleaned, counts.get(cleaned) + 1);
             answers++;
         }
-        return new QuestionAnalysisResult(question.getId(), question.getText(), question.getType(),
+        return new QuestionAnalysisResult(question.getId(), question.getText(), question.getSection(), question.getType(),
                 answers, Optional.empty(), counts, List.of());
     }
 }
