@@ -8,6 +8,7 @@ import com.sliit.feedback.observer.SessionClosedListener;
 import com.sliit.feedback.repository.QuestionRepository;
 import com.sliit.feedback.repository.ResponseRepository;
 import com.sliit.feedback.service.SessionScheduler;
+import com.sliit.feedback.service.ReportPreparationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -30,18 +31,20 @@ public class AnalysisService implements SessionClosedListener {
     private final AnalysisSummaryCalculator summaryCalculator;
     private final InsightAnalyzer insightAnalyzer;
     private final MinResponseChecker minResponseChecker;
+    private final ReportPreparationService reportPreparation;
     private final Map<Long, SessionAnalysis> completed = new ConcurrentHashMap<>();
 
     public AnalysisService(SessionScheduler scheduler, ResponseRepository responses,
                            QuestionRepository questions, List<QuestionAnalysisStrategy> strategies,
                            AnalysisSummaryCalculator summaryCalculator, InsightAnalyzer insightAnalyzer,
-                           MinResponseChecker minResponseChecker) {
+                           MinResponseChecker minResponseChecker, ReportPreparationService reportPreparation) {
         this.responses = responses;
         this.questions = questions;
         this.strategies = List.copyOf(strategies);
         this.summaryCalculator = summaryCalculator;
         this.insightAnalyzer = insightAnalyzer;
         this.minResponseChecker = minResponseChecker;
+        this.reportPreparation = reportPreparation;
         scheduler.addListener(this);
     }
 
@@ -78,6 +81,7 @@ public class AnalysisService implements SessionClosedListener {
                 session.getModuleName(), session.getLecturerName(), session.getSemester(),
                 LocalDateTime.now(), summary, results, insights, readiness);
         completed.put(session.getId(), analysis);
+        reportPreparation.prepare(analysis);
         log.info("Completed anonymous analysis for session {} with {} responses", session.getId(), responseCount);
         if (!readiness.eligible()) {
             log.warn("Administrator attention: session {} has {} responses; {} required. No report should be created.",

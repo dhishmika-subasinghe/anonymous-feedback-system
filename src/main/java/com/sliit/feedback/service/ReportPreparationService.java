@@ -1,0 +1,42 @@
+package com.sliit.feedback.service;
+
+import com.sliit.feedback.analysis.SessionAnalysis;
+import com.sliit.feedback.domain.report.Report;
+import com.sliit.feedback.domain.report.ReportStatus;
+import com.sliit.feedback.repository.ReportRepository;
+import com.sliit.feedback.report.PdfReportGenerator;
+import com.sliit.feedback.report.ReportStorage;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
+
+/** Creates a PDF and queues it for Dean approval when the privacy threshold is met. */
+@Service
+public class ReportPreparationService {
+    private final ReportRepository reports;
+    private final PdfReportGenerator generator;
+    private final ReportStorage storage;
+    private final ApprovalService approvals;
+
+    public ReportPreparationService(ReportRepository reports, PdfReportGenerator generator,
+                                    ReportStorage storage, ApprovalService approvals) {
+        this.reports = reports;
+        this.generator = generator;
+        this.storage = storage;
+        this.approvals = approvals;
+    }
+
+    @Transactional
+    public Report prepare(SessionAnalysis analysis) {
+        if (!analysis.reportReadiness().eligible()) return null;
+        Report existing = reports.findBySessionId(analysis.sessionId());
+        if (existing != null && existing.getStatus() != ReportStatus.REJECTED) return existing;
+        byte[] pdf = generator.generate(analysis);
+        var path = storage.save(analysis, pdf);
+        Report report = new Report(0, analysis.sessionId(), LocalDateTime.now());
+        report.setFilePath(path.toString());
+        Report saved = reports.save(report);
+        return approvals.submitForApproval(saved.getId());
+    }
+}

@@ -13,6 +13,7 @@ public class Report {
     private ReportStatus status = ReportStatus.DRAFT;
     private DeliveryStatus deliveryStatus = DeliveryStatus.PENDING;
     private String filePath;
+    private String rejectionComment;
 
     /**
      * Creates a draft report record.
@@ -93,5 +94,16 @@ public class Report {
             throw new ValidationException("Report file path must not be empty");
         }
         this.filePath = filePath.trim();
+    }
+
+    /** @return Dean's explanation when rejected, or null when not rejected */
+    public String getRejectionComment() { return rejectionComment; }
+
+    /** Sets a short explanation that administrators can use to revise the report. */
+    public void setRejectionComment(String rejectionComment) {
+        if (rejectionComment != null && rejectionComment.trim().length() > 1000) {
+            throw new ValidationException("Rejection comment must be at most 1000 characters");
+        }
+        this.rejectionComment = rejectionComment == null || rejectionComment.isBlank() ? null : rejectionComment.trim();
     }
 }

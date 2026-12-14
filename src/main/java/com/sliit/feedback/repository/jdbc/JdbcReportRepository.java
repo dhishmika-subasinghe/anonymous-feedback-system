@@ -28,19 +28,20 @@ public class JdbcReportRepository implements ReportRepository {
             KeyHolder keys = new GeneratedKeyHolder();
             jdbc.update(connection -> {
                 PreparedStatement statement = connection.prepareStatement(
-                        "INSERT INTO reports(session_id,report_status,delivery_status,file_path,created_at) VALUES (?,?,?,?,?)",
+                        "INSERT INTO reports(session_id,report_status,delivery_status,rejection_comment,file_path,created_at) VALUES (?,?,?,?,?,?)",
                         Statement.RETURN_GENERATED_KEYS);
                 statement.setLong(1, report.getSessionId());
                 statement.setString(2, report.getStatus().name());
                 statement.setString(3, report.getDeliveryStatus().name());
-                statement.setString(4, report.getFilePath());
-                statement.setTimestamp(5, Timestamp.valueOf(report.getCreatedAt()));
+                statement.setString(4, report.getRejectionComment());
+                statement.setString(5, report.getFilePath());
+                statement.setTimestamp(6, Timestamp.valueOf(report.getCreatedAt()));
                 return statement;
             }, keys);
             report.setId(keys.getKey().longValue());
         } else {
-            jdbc.update("UPDATE reports SET report_status=?,delivery_status=?,file_path=? WHERE report_id=?",
-                    report.getStatus().name(), report.getDeliveryStatus().name(), report.getFilePath(), report.getId());
+            jdbc.update("UPDATE reports SET report_status=?,delivery_status=?,rejection_comment=?,file_path=? WHERE report_id=?",
+                    report.getStatus().name(), report.getDeliveryStatus().name(), report.getRejectionComment(), report.getFilePath(), report.getId());
         }
         return report;
     }
@@ -81,6 +82,7 @@ public class JdbcReportRepository implements ReportRepository {
         report.setDeliveryStatus(DeliveryStatus.valueOf(rs.getString("delivery_status")));
         String filePath = rs.getString("file_path");
         if (filePath != null) report.setFilePath(filePath);
+        report.setRejectionComment(rs.getString("rejection_comment"));
         return report;
     }
 }

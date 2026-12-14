@@ -6,6 +6,7 @@ import com.sliit.feedback.domain.response.Response;
 import com.sliit.feedback.domain.session.FeedbackSession;
 import com.sliit.feedback.repository.QuestionRepository;
 import com.sliit.feedback.repository.ResponseRepository;
+import com.sliit.feedback.service.ReportPreparationService;
 import com.sliit.feedback.service.SessionScheduler;
 import org.junit.jupiter.api.Test;
 
@@ -29,7 +30,8 @@ class AnalysisServiceTest {
         AnalysisService service = new AnalysisService(scheduler, responseRepository, questionRepository,
                 List.of(new RatingAnalysis(new StatisticsCalculator()), new MultipleChoiceAnalysis(),
                         new TextAnalysis(new CommentAnalyzer("helpful,clear", "poor,confusing"))),
-                new AnalysisSummaryCalculator(), new InsightAnalyzer(), new MinResponseChecker(1));
+                new AnalysisSummaryCalculator(), new InsightAnalyzer(), new MinResponseChecker(1),
+                mock(ReportPreparationService.class));
         verify(scheduler).addListener(service);
 
         RatingQuestion question = new RatingQuestion("Rate the module", true);
