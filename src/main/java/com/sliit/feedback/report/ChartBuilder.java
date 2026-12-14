@@ -1,0 +1,45 @@
+package com.sliit.feedback.report;
+
+import com.sliit.feedback.analysis.QuestionAnalysisResult;
+import com.sliit.feedback.analysis.SessionAnalysis;
+import org.jfree.chart.ChartFactory;
+import org.jfree.chart.ChartUtils;
+import org.jfree.chart.JFreeChart;
+import org.jfree.data.category.DefaultCategoryDataset;
+import org.springframework.stereotype.Component;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+
+/** Creates PNG charts that can be embedded in the feedback PDF. */
+@Component
+public class ChartBuilder {
+    /** Builds a bar chart of average ratings by section. */
+    public byte[] sectionScores(SessionAnalysis analysis) {
+        DefaultCategoryDataset dataset = new DefaultCategoryDataset();
+        analysis.summary().sectionScores().forEach((section, score) -> dataset.addValue(score, "Average / 5", section));
+        return png(ChartFactory.createBarChart("Average score by section", "Section", "Average (1-5)", dataset));
+    }
+
+    /** Builds a chart with total counts for rating values 1 through 5. */
+    public byte[] ratingDistribution(SessionAnalysis analysis) {
+        DefaultCategoryDataset dataset = new DefaultCategoryDataset();
+        for (int rating = 1; rating <= 5; rating++) {
+            long count = 0;
+            for (QuestionAnalysisResult question : analysis.questions()) {
+                count += question.answerDistribution().getOrDefault(Integer.toString(rating), 0L);
+            }
+            dataset.addValue(count, "Answers", Integer.toString(rating));
+        }
+        return png(ChartFactory.createBarChart("Rating distribution", "Rating", "Number of answers", dataset));
+    }
+
+    private byte[] png(JFreeChart chart) {
+        try (ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+            ChartUtils.writeChartAsPNG(output, chart, 700, 360);
+            return output.toByteArray();
+        } catch (IOException exception) {
+            throw new IllegalStateException("Could not create report chart", exception);
+        }
+    }
+}
