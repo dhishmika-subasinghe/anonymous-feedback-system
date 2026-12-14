@@ -1,0 +1,27 @@
+package com.sliit.feedback.analysis;
+
+import com.sliit.feedback.domain.question.Question;
+import com.sliit.feedback.domain.question.TextQuestion;
+import com.sliit.feedback.exception.ValidationException;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+/** Strategy that collects non-empty comments for the separate comment analysis stage. */
+@Service
+public class TextAnalysis implements QuestionAnalysisStrategy {
+    @Override
+    public boolean supports(Question question) { return question instanceof TextQuestion; }
+
+    @Override
+    public QuestionAnalysisResult analyze(QuestionAnalysisInput input) {
+        if (!(input.question() instanceof TextQuestion question)) {
+            throw new ValidationException("Text analysis needs a free-text question");
+        }
+        List<String> comments = input.answers().stream().filter(value -> value != null && !value.isBlank())
+                .map(String::trim).toList();
+        return new QuestionAnalysisResult(question.getId(), question.getText(), question.getType(),
+                comments.size(), Optional.empty(), java.util.Map.of(), comments);
+    }
+}
