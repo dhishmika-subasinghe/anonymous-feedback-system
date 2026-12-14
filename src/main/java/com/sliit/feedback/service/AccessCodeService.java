@@ -68,6 +68,13 @@ public class AccessCodeService {
     /** Returns the number of unused codes for the session. */
     public long countUnused(long sessionId) { return accessCodes.countUnusedBySession(sessionId); }
 
+    /** Checks a code for a link page without consuming it. */
+    public boolean isUsable(String plainCode, long sessionId) {
+        if (plainCode == null || plainCode.isBlank()) return false;
+        AccessCode record = accessCodes.findByHash(hash(plainCode.trim()));
+        return record != null && record.getSessionId() == sessionId && !record.isUsed();
+    }
+
     private byte[] randomBytes(int length) {
         byte[] bytes = new byte[length];
         random.nextBytes(bytes);
