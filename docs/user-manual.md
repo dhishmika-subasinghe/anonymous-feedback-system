@@ -45,7 +45,7 @@ A synthetic example of the generated report is available at [sample-feedback-rep
 
 ## Email configuration
 
-For a coursework demo, use a sandbox such as Mailtrap. Set `FEEDBACK_SMTP_HOST`, `FEEDBACK_SMTP_PORT`, `FEEDBACK_SMTP_USERNAME`, `FEEDBACK_SMTP_PASSWORD`, and optionally `FEEDBACK_MAIL_FROM` in the local environment. Restart the app after setting them. With no SMTP configuration, the report remains approved but delivery is shown as failed and no email is sent.
+For a local coursework demo, follow [Local email delivery demo](local-email-demo.md). For an external sandbox such as Mailtrap, set `FEEDBACK_SMTP_HOST`, `FEEDBACK_SMTP_PORT`, `FEEDBACK_SMTP_USERNAME`, `FEEDBACK_SMTP_PASSWORD`, and optionally `FEEDBACK_MAIL_FROM` in the local environment. Restart the app after setting them. With no SMTP configuration, the report remains approved but delivery is shown as failed and no email is sent.
 
 ## Screenshots
 
@@ -90,3 +90,9 @@ The Dean reviews the report and approves it.
 After approval, the Administrator sees the delivery status. In this demo the email is retrying because a real SMTP sandbox was not configured.
 
 ![Delivery status](screenshots/admin-delivery-status.png)
+
+### Local email capture
+
+The local SMTP demo captured the approved report PDF. The report list showed SENT after one attempt. See [Local email delivery demo](local-email-demo.md) for the steps.
+
+![Local SMTP delivery status](screenshots/admin-delivery-sent.png)

@@ -79,21 +79,21 @@ These measures reduce direct linkability, but do not prove perfect anonymity. A 
 
 ## 8. Verification results
 
-After PR #83 was merged, a clean verification on `main` on 15 December 2026 ran `mvn clean verify` and completed with **BUILD SUCCESS**: **130 tests, 0 failures, 0 errors, 0 skipped**. Service line coverage was **88.6% (334/377)** and analysis coverage was **96.5% (248/257)**. The end-to-end integration test uses six synthetic answers to verify that session closure creates a PDF and places it in the Dean queue. The master-data admin integration test also creates, edits, lists, and deletes synthetic module, lecturer, and semester records. The opt-in demo mode was previously run with 35 synthetic responses and produced a pending-approval PDF. SMTP success is tested with a test double; a real sandbox send has not been verified.
+After PR #83 was merged, a clean verification on `main` on 15 December 2026 ran `mvn clean verify` and completed with **BUILD SUCCESS**: **130 tests, 0 failures, 0 errors, 0 skipped**. Service line coverage was **88.6% (334/377)** and analysis coverage was **96.5% (248/257)**. The end-to-end integration test uses six synthetic answers to verify that session closure creates a PDF and places it in the Dean queue. The master-data admin integration test also creates, edits, lists, and deletes synthetic module, lecturer, and semester records. The opt-in demo mode was previously run with 35 synthetic responses and produced a pending-approval PDF. The automated SMTP success path uses a test double. A separate local SMTP capture also received the approved message with one PDF attachment, and the Administrator page showed SENT after one attempt. No external email service was used.
 
-The screenshots below use synthetic demo data. The delivery screenshot shows the application status after approval. A real SMTP delivery has not been verified.
+The screenshots below use synthetic demo data. The local SMTP capture received the approved PDF email, and the application showed SENT.
 
 ![Administrator question list](screenshots/admin-questions.png)
 
 ![Dean review of a synthetic report](screenshots/dean-review.png)
 
-![Administrator delivery status after approval](screenshots/admin-delivery-status.png)
+![Administrator delivery status after local SMTP capture](screenshots/admin-delivery-sent.png)
 
 Additional workflow screenshots are included in the [user manual](user-manual.md).
 
 ## 9. Limitations and next steps
 
-- Configure and verify a private SMTP sandbox before recording a delivery demonstration.
+- Local SMTP capture was verified. An external mail provider can be configured separately if needed.
 - Strict Javadoc generation completed with no warnings on 15 December 2026; T57 is complete.
 - Review generated comments for indirect identifying details; the word-list scrubber cannot guarantee this.
 - Withheld-session alerts are currently held in application memory and reset on restart.
@@ -140,6 +140,6 @@ ChatGPT Codex assisted with implementation, tests, debugging, and documentation 
 - [x] Update test count and coverage from a final clean test run (`mvn clean verify`, 130 passing).
 - [x] Add synthetic screenshots to the manual and report.
 - [ ] Record the demo using `docs/demo-script.md`; keep it under 10 minutes.
-- [ ] Configure a Mailtrap sandbox if demonstrating email; never commit credentials.
+- [x] Verify approved PDF delivery using the local SMTP capture server.
 - [x] Merge the completed application PR into `main` (PR #83).
 - [ ] Build the final ZIP and create the `v1.0` tag after the remaining review, screenshots, and demo are complete.
