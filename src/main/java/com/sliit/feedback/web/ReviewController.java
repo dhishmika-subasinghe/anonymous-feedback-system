@@ -69,13 +69,16 @@ public class ReviewController {
 
     /** Records the Dean's approval and starts delivery.
      * @param id id of the report to approve
+     * @param confirmed whether the Dean confirmed the review
      * @param session current Dean sign-in session
      * @param redirect messages shown after returning to the review queue
      * @return a redirect to the Dean report list
      */
     @PostMapping("/{id}/approve")
-    public String approve(@PathVariable long id, HttpSession session, RedirectAttributes redirect) {
+    public String approve(@PathVariable long id, @RequestParam(defaultValue = "false") boolean confirmed,
+                          HttpSession session, RedirectAttributes redirect) {
         try {
+            if (!confirmed) throw new ValidationException("Confirm the report review before approving");
             approvals.approve(id, staffUserId(session));
             redirect.addFlashAttribute("message", "Report approved");
         } catch (ValidationException exception) { redirect.addFlashAttribute("error", exception.getMessage()); }

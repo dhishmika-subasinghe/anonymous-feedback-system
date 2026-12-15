@@ -48,6 +48,17 @@ public class AdminQuestionController {
         return LIST_PAGE;
     }
 
+    /** Adds missing standard form questions to the question bank.
+     * @param redirect message displayed after returning to the list
+     * @return redirect to the question list
+     */
+    @PostMapping("/standard-form")
+    public String loadStandardForm(RedirectAttributes redirect) {
+        int added = service.loadStandardForm();
+        redirect.addFlashAttribute("message", "Standard form loaded. Questions added: " + added);
+        return "redirect:/admin/questions";
+    }
+
     /**
      * Shows a blank form for a new question.
      *

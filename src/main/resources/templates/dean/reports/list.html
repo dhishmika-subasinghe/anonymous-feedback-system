@@ -16,6 +16,10 @@
       <p>Created <span th:text="${report.createdAt}"></span></p>
       <a class="btn btn-outline-primary" th:href="@{/dean/reports/{id}/pdf(id=${report.id})}">Download PDF for review</a>
       <form class="d-inline" method="post" th:action="@{/dean/reports/{id}/approve(id=${report.id})}">
+        <label class="form-check-label me-2">
+          <input class="form-check-input" type="checkbox" name="confirmed" value="true" required>
+          I have reviewed this report
+        </label>
         <button class="btn btn-success" type="submit">Approve</button>
       </form>
       <form class="mt-3" method="post" th:action="@{/dean/reports/{id}/reject(id=${report.id})}">

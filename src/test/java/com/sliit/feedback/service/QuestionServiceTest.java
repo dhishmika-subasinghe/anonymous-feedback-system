@@ -22,6 +22,17 @@ class QuestionServiceTest {
     }
 
     @Test
+    void standardFormLoadsOnceWithoutDuplicatingQuestions() {
+        assertEquals(23, service.loadStandardForm());
+        assertEquals(0, service.loadStandardForm());
+        assertEquals(23, service.listAll().size());
+        assertEquals(8, service.listAll().stream()
+                .filter(q -> q.getType().equals("RATING") && q.getSection().equals("LECTURER")).count());
+        assertEquals(3, service.listAll().stream()
+                .filter(q -> q.getType().equals("RATING") && q.getSection().equals("MODULE")).count());
+    }
+
+    @Test
     void addGivesIdAndStoresQuestion() {
         Question q = service.add("RATING", "Explains well?", true, null);
         assertTrue(q.getId() > 0);

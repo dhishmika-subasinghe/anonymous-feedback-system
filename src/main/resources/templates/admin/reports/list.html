@@ -24,6 +24,10 @@
       <td><form method="post" th:if="${report.status.name() == 'APPROVED' and report.deliveryStatus.name() != 'SENT'}"
                 th:action="@{/admin/reports/{id}/retry(id=${report.id})}">
         <button class="btn btn-sm btn-outline-primary" type="submit">Try email again</button>
+      </form>
+      <form method="post" th:if="${report.status.name() == 'REJECTED'}"
+            th:action="@{/admin/reports/{id}/resubmit(id=${report.id})}">
+        <button class="btn btn-sm btn-outline-primary" type="submit">Regenerate and resubmit</button>
       </form></td>
     </tr></tbody>
   </table>

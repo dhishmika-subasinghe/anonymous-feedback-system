@@ -18,6 +18,8 @@ import java.util.Map;
 import java.util.OptionalDouble;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import com.sliit.feedback.exception.ValidationException;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
@@ -62,6 +64,28 @@ class ReportPreparationServiceTest {
         assertEquals(null, service.prepare(sample(false)));
     }
 
+    @Test
+    void regeneratesOnlyMatchingRejectedReports() {
+        ReportRepository reports = mock(ReportRepository.class);
+        PdfReportGenerator generator = mock(PdfReportGenerator.class);
+        ReportStorage storage = mock(ReportStorage.class);
+        ApprovalService approvals = mock(ApprovalService.class);
+        Report report = new Report(12, 8, LocalDateTime.now());
+        report.setStatus(ReportStatus.REJECTED);
+        SessionAnalysis analysis = sample(true);
+        when(reports.findById(12L)).thenReturn(report);
+        when(generator.generate(analysis)).thenReturn(new byte[]{1});
+        when(storage.save(eq(analysis), any(byte[].class))).thenReturn(Path.of("reports/revised.pdf"));
+        ReportPreparationService service = new ReportPreparationService(reports, generator, storage, approvals);
+
+        service.regenerateRejected(12, analysis);
+        assertEquals(Path.of("reports/revised.pdf").toString(), report.getFilePath());
+        verify(approvals).submitForApproval(12);
+        assertThrows(ValidationException.class, () -> service.regenerateRejected(12, sample(false)));
+        report.setStatus(ReportStatus.APPROVED);
+        assertThrows(ValidationException.class, () -> service.regenerateRejected(12, analysis));
+    }
+
     private SessionAnalysis sample(boolean eligible) {
         return new SessionAnalysis(8, "EC2943", "OOP", "LIC", "S1", LocalDateTime.now(),
                 new AnalysisSummary(eligible ? 6 : 2, 20, eligible ? 30 : 10, OptionalDouble.empty(), Map.of()),
@@ -69,3 +93,5 @@ class ReportPreparationServiceTest {
                 new ReportReadiness(eligible, eligible ? 6 : 2, 5, "test"));
     }
 }
+
+

@@ -2,6 +2,7 @@ package com.sliit.feedback.service;
 
 import com.sliit.feedback.domain.question.Question;
 import com.sliit.feedback.domain.question.QuestionFactory;
+import com.sliit.feedback.demo.StandardFormTemplate;
 import com.sliit.feedback.exception.QuestionNotFoundException;
 import com.sliit.feedback.repository.QuestionRepository;
 import org.springframework.stereotype.Service;
@@ -25,6 +26,24 @@ public class QuestionService {
      */
     public QuestionService(QuestionRepository repository) {
         this.repository = repository;
+    }
+
+    /** Adds missing standard form questions without duplicating or reactivating existing entries.
+     * @return number of questions added
+     */
+    public synchronized int loadStandardForm() {
+        List<Question> existing = new ArrayList<>(repository.findAll());
+        int added = 0;
+        for (StandardFormTemplate.Item item : StandardFormTemplate.questions()) {
+            boolean present = existing.stream().anyMatch(question ->
+                    question.getText().equalsIgnoreCase(item.text()) && question.getType().equals(item.type())
+                            && question.getSection().equals(item.section()));
+            if (!present) {
+                existing.add(add(item.type(), item.text(), item.mandatory(), item.options(), item.section()));
+                added++;
+            }
+        }
+        return added;
     }
 
     /**
