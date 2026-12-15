@@ -3,40 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anonymous Student Feedback System</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>Student Feedback | SLIIT</title>
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
-<body>
-  <main class="container py-5">
-    <h1 class="h3">Anonymous Student Feedback System</h1>
-    <p class="text-muted">SLIIT Faculty of Engineering &middot; EC2493 OOP project</p>
-    <div class="alert alert-success">
-      Setup works. Minimum responses for a report:
-      <strong th:text="${minResponses}">5</strong>
+<body class="app-body">
+<header th:replace="~{fragments/shell :: topbar}"></header>
+<main class="container home-page">
+  <section class="hero-panel">
+    <div class="hero-copy">
+      <div class="eyebrow hero-eyebrow"><span class="status-dot"></span> SLIIT · EC2493 OOP project</div>
+      <h1>Anonymous Student<br class="hero-break"> Feedback System</h1>
+      <p>Collect confidential module feedback, review insights and manage reports in one secure workspace.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" th:if="${session.staffRole == null}" th:href="@{/login}">Staff sign in <span aria-hidden="true">→</span></a>
+        <a class="btn btn-light" th:if="${session.staffRole == 'ADMINISTRATOR'}" th:href="@{/admin/sessions}">Manage sessions <span aria-hidden="true">→</span></a>
+        <a class="btn btn-light" th:if="${session.staffRole == 'DEAN'}" th:href="@{/dean/reports}">Review reports <span aria-hidden="true">→</span></a>
+        <span class="hero-note"><span aria-hidden="true">◇</span> Anonymous by design</span>
+      </div>
     </div>
-    <nav aria-label="Staff navigation" class="d-flex flex-column gap-3">
-      <div th:if="${session.staffRole == null or session.staffRole == 'ADMINISTRATOR'}">
-        <h2 class="h5">Administrator</h2>
-        <div class="d-flex flex-wrap gap-2">
-          <a class="btn btn-primary" th:href="@{/admin/questions}">Manage questions</a>
-          <a class="btn btn-primary" th:href="@{/admin/sessions}">Manage sessions</a>
-          <a class="btn btn-outline-primary" th:href="@{/admin/modules}">Modules</a>
-          <a class="btn btn-outline-primary" th:href="@{/admin/lecturers}">Lecturers</a>
-          <a class="btn btn-outline-primary" th:href="@{/admin/semesters}">Semesters</a>
-          <a class="btn btn-outline-primary" th:href="@{/admin/reports}">Feedback reports</a>
-        </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="preview-card">
+        <div class="preview-top"><span class="preview-icon">▥</span><span>Feedback overview<small>Report preview</small></span><span class="preview-dots">•••</span></div>
+        <div class="preview-rule"></div>
+        <div class="preview-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="preview-label"><span></span> Aggregate insights</div>
       </div>
-      <div th:if="${session.staffRole == null or session.staffRole == 'DEAN'}">
-        <h2 class="h5">Dean</h2>
-        <a class="btn btn-outline-primary" th:href="@{/dean/reports}">Review reports</a>
-      </div>
-      <div>
-        <a th:if="${session.staffRole == null}" th:href="@{/login}">Staff sign in</a>
-        <form th:if="${session.staffRole != null}" method="post" th:action="@{/logout}">
-          <button class="btn btn-outline-secondary" type="submit">Sign out</button>
-        </form>
-      </div>
-    </nav>
-  </main>
+    </div>
+  </section>
+
+  <section class="workspace-section" th:if="${session.staffRole == null or session.staffRole == 'ADMINISTRATOR'}">
+    <div class="section-heading"><div><div class="eyebrow">Workspace</div><h2>Administrator tools</h2><p>Manage feedback collection and academic data.</p></div></div>
+    <div class="tool-grid">
+      <a class="tool-card" th:href="@{/admin/questions}"><span class="tool-icon"><svg><use href="/images/ui-icons.svg#questions"></use></svg></span><strong>Questions</strong><span>Build and maintain the question bank.</span><b aria-hidden="true">↗</b></a>
+      <a class="tool-card" th:href="@{/admin/sessions}"><span class="tool-icon teal"><svg><use href="/images/ui-icons.svg#calendar"></use></svg></span><strong>Sessions</strong><span>Schedule and manage feedback sessions.</span><b aria-hidden="true">↗</b></a>
+      <a class="tool-card" th:href="@{/admin/modules}"><span class="tool-icon amber"><svg><use href="/images/ui-icons.svg#book"></use></svg></span><strong>Modules</strong><span>Maintain module codes and details.</span><b aria-hidden="true">↗</b></a>
+      <a class="tool-card" th:href="@{/admin/lecturers}"><span class="tool-icon teal"><svg><use href="/images/ui-icons.svg#people"></use></svg></span><strong>Lecturers</strong><span>Manage lecturer and contact details.</span><b aria-hidden="true">↗</b></a>
+      <a class="tool-card" th:href="@{/admin/semesters}"><span class="tool-icon amber"><svg><use href="/images/ui-icons.svg#layers"></use></svg></span><strong>Semesters</strong><span>Organize academic periods.</span><b aria-hidden="true">↗</b></a>
+      <a class="tool-card" th:href="@{/admin/reports}"><span class="tool-icon"><svg><use href="/images/ui-icons.svg#report"></use></svg></span><strong>Feedback reports</strong><span>Track approval and email delivery.</span><b aria-hidden="true">↗</b></a>
+    </div>
+  </section>
+
+  <section class="workspace-section" th:if="${session.staffRole == null or session.staffRole == 'DEAN'}">
+    <div class="section-heading"><div><div class="eyebrow">Approval</div><h2>Dean review</h2><p>Review reports before delivery to the lecturer in charge.</p></div></div>
+    <a class="tool-card review-card" th:href="@{/dean/reports}"><span class="tool-icon teal"><svg><use href="/images/ui-icons.svg#shield"></use></svg></span><span><strong>Review reports</strong><span>Open the approval queue.</span></span><b aria-hidden="true">↗</b></a>
+  </section>
+  <p class="setup-note">Report threshold · <strong th:text="${minResponses}">5</strong> minimum responses</p>
+</main>
+<footer th:replace="~{fragments/shell :: footer}"></footer>
 </body>
 </html>
