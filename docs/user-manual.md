@@ -7,6 +7,8 @@
 3. Run `mvn test`, then `mvn spring-boot:run` from the repository folder.
 4. Open [http://localhost:8081](http://localhost:8081). Sign in at `/login` with the local test account.
 
+The home page links to Administrator pages and Dean review. Staff pages require the matching role. If you are signed in with another role, sign out and sign in again with the appropriate account.
+
 Use only synthetic names, modules, emails, and student counts in a demonstration. Never put passwords or SMTP credentials into Git.
 
 ### Optional synthetic report demo
