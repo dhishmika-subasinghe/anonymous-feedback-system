@@ -81,7 +81,9 @@ These measures reduce direct linkability, but do not prove perfect anonymity. A 
 
 After PR #83 was merged, a clean verification on `main` on 15 December 2026 ran `mvn clean verify` and completed with **BUILD SUCCESS**: **130 tests, 0 failures, 0 errors, 0 skipped**. Service line coverage was **88.6% (334/377)** and analysis coverage was **96.5% (248/257)**. The end-to-end integration test uses six synthetic answers to verify that session closure creates a PDF and places it in the Dean queue. The master-data admin integration test also creates, edits, lists, and deletes synthetic module, lecturer, and semester records. The opt-in demo mode was previously run with 35 synthetic responses and produced a pending-approval PDF. SMTP success is tested with a test double; a real sandbox send has not been verified.
 
-The Administrator question and session pages were reviewed with synthetic demo data. Saved screenshots from the student form, confirmation, report list, Dean review, and delivery status are still outstanding. Do not claim a real email was sent unless the group verifies it.
+The Administrator question list screenshot below uses synthetic data. Saved screenshots from a scheduled session, student form, confirmation, report list, Dean review, and delivery status are still outstanding. Do not claim a real email was sent unless the group verifies it.
+
+![Administrator question list with synthetic rating and free-text questions](screenshots/admin-questions.png)
 
 ## 9. Limitations and next steps
 
