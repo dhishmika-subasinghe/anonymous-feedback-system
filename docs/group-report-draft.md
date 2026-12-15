@@ -81,9 +81,15 @@ These measures reduce direct linkability, but do not prove perfect anonymity. A 
 
 After PR #83 was merged, a clean verification on `main` on 15 December 2026 ran `mvn clean verify` and completed with **BUILD SUCCESS**: **130 tests, 0 failures, 0 errors, 0 skipped**. Service line coverage was **88.6% (334/377)** and analysis coverage was **96.5% (248/257)**. The end-to-end integration test uses six synthetic answers to verify that session closure creates a PDF and places it in the Dean queue. The master-data admin integration test also creates, edits, lists, and deletes synthetic module, lecturer, and semester records. The opt-in demo mode was previously run with 35 synthetic responses and produced a pending-approval PDF. SMTP success is tested with a test double; a real sandbox send has not been verified.
 
-The Administrator question list screenshot below uses synthetic data. Saved screenshots from a scheduled session, student form, confirmation, report list, Dean review, and delivery status are still outstanding. Do not claim a real email was sent unless the group verifies it.
+The screenshots below use synthetic demo data. The delivery screenshot shows the application status after approval. A real SMTP delivery has not been verified.
 
-![Administrator question list with synthetic rating and free-text questions](screenshots/admin-questions.png)
+![Administrator question list](screenshots/admin-questions.png)
+
+![Dean review of a synthetic report](screenshots/dean-review.png)
+
+![Administrator delivery status after approval](screenshots/admin-delivery-status.png)
+
+Additional workflow screenshots are included in the [user manual](user-manual.md).
 
 ## 9. Limitations and next steps
 
@@ -93,36 +99,36 @@ The Administrator question list screenshot below uses synthetic data. Saved scre
 - Withheld-session alerts are currently held in application memory and reset on restart.
 - Rejected reports can be submitted again by the service, but the interface does not provide a complete edit-and-regenerate workflow.
 - PR #83 was merged into `main` on 15 December 2026. GitHub has no formal review submission recorded; the project owner confirmed the review in chat.
-- Saved screenshots, demo video, final archive, and `v1.0` release remain to be completed. The `v0.3` tag is already published.
+- Member confirmation, demo video, final archive, and `v1.0` release remain to be completed. The `v0.3` tag is already published.
 
 ## 10. Member responsibilities and contribution areas
 
 The contribution areas below follow the member allocations listed in Worksheet B, as confirmed by the project owner. They describe the assigned areas; members should verify spellings, IDs, and any difference between allocation and work actually completed. Do not list AI-assisted work as an individual's unaided implementation.
 
-| Member (as listed in Worksheet B) | Contribution area listed in the worksheet |
-|---|---|
-| Vithanage S. C. P. (G55) | SRS, planning, sprint board/reports |
-| Malinda M. G. B. (G55) | Standard form, sample data generator, README/acceptance criteria |
-| Mihiranga Y. A. S. T. (G57) | Domain model and design patterns |
-| Thavavasan T. (G57) | Architecture/UML, user hierarchy, exceptions, interfaces, design |
-| Kumara W. A. H. C. (G58) | Modules/lecturers/semesters services and admin pages |
-| Subasinghe P. K. K. D. (G58) | Question/session services, scheduler, admin pages |
-| Rajapaksha R. S. M. (G68) | Student feedback form UI |
-| Senavirathna K. M. C. S. (G68) | Validation, access codes, QR generator |
-| Kumara H. T. P. U. (G70) | Database schema and JDBC repositories |
-| Ashini B. H. P. (G70, E1 leader) | Anonymous storage, response service, anonymity tests, coordination |
-| Liyanagunawardana R. M. (G59) | Rating statistics and analysis strategy |
-| Hettipola R. H. W. M. M. T. (G59) | Scores, response rate, analysis on close |
-| Weerakoon S. G. (G62) | Comment analysis and anonymized comment summary |
-| Wickramasinghe D. H. H. (G62) | Strengths, improvements, response threshold |
-| Jayakody J. A. R. B. (G63, E2 leader) | PDF report and E2 coordination |
-| Ranaweera R. A. G. Y. R. (G63) | Charts and report storage |
-| Herath H. M. S. M. B. (G66) | Dean login and review portal |
-| Ariyarathna I. W. W. M. M. (G66) | Approval workflow and audit |
-| Subasingha S. M. E. (G78) | Email delivery and retry workflow |
-| Deshan G. C. (G78) | Integration tests, test plan, user manual |
+| Member (as listed in Worksheet B) | Worksheet ID | Contribution area listed in the worksheet |
+|---|---|---|
+| Vithanage S. C. P. (G55) | EN25300148 | SRS, planning, sprint board/reports |
+| Malinda M. G. B. (G55) | EN25300151 | Standard form, sample data generator, README/acceptance criteria |
+| Mihiranga Y. A. S. T. (G57) | EN25300156 | Domain model and design patterns |
+| Thavavasan T. (G57) | EN25300381 | Architecture/UML, user hierarchy, exceptions, interfaces, design |
+| Kumara W. A. H. C. (G58) | EN25300163 | Modules/lecturers/semesters services and admin pages |
+| Subasinghe P. K. K. D. (G58) | EN25300182 | Question/session services, scheduler, admin pages |
+| Rajapaksha R. S. M. (G68) | EN25300353 | Student feedback form UI |
+| Senavirathna K. M. C. S. (G68) | EN25300356 | Validation, access codes, QR generator |
+| Kumara H. T. P. U. (G70) | EN25300359 | Database schema and JDBC repositories |
+| Ashini B. H. P. (G70, E1 leader) | EN25300364 | Anonymous storage, response service, anonymity tests, coordination |
+| Liyanagunawardana R. M. (G59) | EN25300191 | Rating statistics and analysis strategy |
+| Hettipola R. H. W. M. M. T. (G59) | EN25300201 | Scores, response rate, analysis on close |
+| Weerakoon S. G. (G62) | EN25300246 | Comment analysis and anonymized comment summary |
+| Wickramasinghe D. H. H. (G62) | EN25300247 | Strengths, improvements, response threshold |
+| Jayakody J. A. R. B. (G63, E2 leader) | EN25300252 | PDF report and E2 coordination |
+| Ranaweera R. A. G. Y. R. (G63) | EN25300267 | Charts and report storage |
+| Herath H. M. S. M. B. (G66) | EN25300320 | Dean login and review portal |
+| Ariyarathna I. W. W. M. M. (G66) | EN25300322 | Approval workflow and audit |
+| Subasingha S. M. E. (G78) | EN25300284 | Email delivery and retry workflow |
+| Deshan G. C. (G78) | EN25300274 | Integration tests, test plan, user manual |
 
-The supplied group roster and Worksheet B contain spelling/ID inconsistencies (including the G57/G78 entries). Check names and IDs against the official student registration list before submission.
+The supplied roster lists Jayasundara H.G.S. (EN25300158) in G57, while Worksheet B lists Thavavasan T. (EN25300381). The roster leaves both G78 names and IDs blank. Confirm the G57 and G78 entries against registration records before submission. Other listed IDs match the supplied roster.
 
 ## 11. AI-use declaration — group review required
 
@@ -132,7 +138,7 @@ ChatGPT Codex assisted with implementation, tests, debugging, and documentation 
 
 - [ ] Verify every name/ID and confirm that the listed contribution areas match each member's actual work; complete member-by-member AI-use disclosure.
 - [x] Update test count and coverage from a final clean test run (`mvn clean verify`, 130 passing).
-- [ ] Add verified synthetic screenshots to the manual and report.
+- [x] Add synthetic screenshots to the manual and report.
 - [ ] Record the demo using `docs/demo-script.md`; keep it under 10 minutes.
 - [ ] Configure a Mailtrap sandbox if demonstrating email; never commit credentials.
 - [x] Merge the completed application PR into `main` (PR #83).

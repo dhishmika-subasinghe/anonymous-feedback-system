@@ -57,4 +57,36 @@ The list shows synthetic rating and free-text questions.
 
 ![Administrator question list with synthetic rating and free-text questions](screenshots/admin-questions.png)
 
-Still to capture: a scheduled session, the student feedback form, a confirmation page, the Administrator report list, the Dean review page, and delivery status. Add those views before marking T59 complete.
+### Session management
+
+The scheduled session appears alongside the completed demo session.
+
+![Feedback sessions](screenshots/admin-sessions.png)
+
+The details page lists the selected questions and session settings.
+
+![Session details](screenshots/admin-session-details.png)
+
+### Student submission
+
+The student completes the anonymous form and receives a confirmation after submitting.
+
+![Anonymous feedback form](screenshots/student-feedback-form.png)
+
+![Submission confirmation](screenshots/student-confirmation.png)
+
+### Report review and delivery
+
+The Administrator can see reports awaiting approval.
+
+![Pending report](screenshots/admin-reports-pending.png)
+
+The Dean reviews the report and approves it.
+
+![Dean review](screenshots/dean-review.png)
+
+![Approval confirmation](screenshots/dean-approved.png)
+
+After approval, the Administrator sees the delivery status. In this demo the email is retrying because a real SMTP sandbox was not configured.
+
+![Delivery status](screenshots/admin-delivery-status.png)
