@@ -14,8 +14,29 @@
       Setup works. Minimum responses for a report:
       <strong th:text="${minResponses}">5</strong>
     </div>
-    <a class="btn btn-primary" th:href="@{/admin/questions}">Admin: manage questions</a>
-    <a class="btn btn-primary" th:href="@{/admin/sessions}">Admin: manage sessions</a>
+    <nav aria-label="Staff navigation" class="d-flex flex-column gap-3">
+      <div th:if="${session.staffRole == null or session.staffRole == 'ADMINISTRATOR'}">
+        <h2 class="h5">Administrator</h2>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-primary" th:href="@{/admin/questions}">Manage questions</a>
+          <a class="btn btn-primary" th:href="@{/admin/sessions}">Manage sessions</a>
+          <a class="btn btn-outline-primary" th:href="@{/admin/modules}">Modules</a>
+          <a class="btn btn-outline-primary" th:href="@{/admin/lecturers}">Lecturers</a>
+          <a class="btn btn-outline-primary" th:href="@{/admin/semesters}">Semesters</a>
+          <a class="btn btn-outline-primary" th:href="@{/admin/reports}">Feedback reports</a>
+        </div>
+      </div>
+      <div th:if="${session.staffRole == null or session.staffRole == 'DEAN'}">
+        <h2 class="h5">Dean</h2>
+        <a class="btn btn-outline-primary" th:href="@{/dean/reports}">Review reports</a>
+      </div>
+      <div>
+        <a th:if="${session.staffRole == null}" th:href="@{/login}">Staff sign in</a>
+        <form th:if="${session.staffRole != null}" method="post" th:action="@{/logout}">
+          <button class="btn btn-outline-secondary" type="submit">Sign out</button>
+        </form>
+      </div>
+    </nav>
   </main>
 </body>
 </html>

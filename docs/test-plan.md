@@ -36,4 +36,4 @@ These figures are a snapshot and must be regenerated after any later edits.
 - Report approval from the wrong state and rejection without a written reason.
 - Attempted email before approval, successful email, and a retryable send failure.
 
-All test content is synthetic. The SMTP success path is verified with a test double; a real Mailtrap account must be configured separately for an external delivery demonstration.
+All test content is synthetic. Automated SMTP success checks use a test double. A manual local SMTP demo also captured the approved email with one PDF attachment and showed SENT after one attempt. See [local email demo](local-email-demo.md). No external email provider was used.

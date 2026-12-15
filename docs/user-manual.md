@@ -7,6 +7,8 @@
 3. Run `mvn test`, then `mvn spring-boot:run` from the repository folder.
 4. Open [http://localhost:8081](http://localhost:8081). Sign in at `/login` with the local test account.
 
+The home page links to Administrator pages and Dean review. Staff pages require the matching role. If you are signed in with another role, sign out and sign in again with the appropriate account.
+
 Use only synthetic names, modules, emails, and student counts in a demonstration. Never put passwords or SMTP credentials into Git.
 
 ### Optional synthetic report demo
@@ -45,7 +47,7 @@ A synthetic example of the generated report is available at [sample-feedback-rep
 
 ## Email configuration
 
-For a coursework demo, use a sandbox such as Mailtrap. Set `FEEDBACK_SMTP_HOST`, `FEEDBACK_SMTP_PORT`, `FEEDBACK_SMTP_USERNAME`, `FEEDBACK_SMTP_PASSWORD`, and optionally `FEEDBACK_MAIL_FROM` in the local environment. Restart the app after setting them. With no SMTP configuration, the report remains approved but delivery is shown as failed and no email is sent.
+For a local coursework demo, follow [Local email delivery demo](local-email-demo.md). For an external sandbox such as Mailtrap, set `FEEDBACK_SMTP_HOST`, `FEEDBACK_SMTP_PORT`, `FEEDBACK_SMTP_USERNAME`, `FEEDBACK_SMTP_PASSWORD`, and optionally `FEEDBACK_MAIL_FROM` in the local environment. Restart the app after setting them. With no SMTP configuration, the report remains approved but delivery is shown as failed and no email is sent.
 
 ## Screenshots
 
@@ -57,4 +59,42 @@ The list shows synthetic rating and free-text questions.
 
 ![Administrator question list with synthetic rating and free-text questions](screenshots/admin-questions.png)
 
-Still to capture: a scheduled session, the student feedback form, a confirmation page, the Administrator report list, the Dean review page, and delivery status. Add those views before marking T59 complete.
+### Session management
+
+The scheduled session appears alongside the completed demo session.
+
+![Feedback sessions](screenshots/admin-sessions.png)
+
+The details page lists the selected questions and session settings.
+
+![Session details](screenshots/admin-session-details.png)
+
+### Student submission
+
+The student completes the anonymous form and receives a confirmation after submitting.
+
+![Anonymous feedback form](screenshots/student-feedback-form.png)
+
+![Submission confirmation](screenshots/student-confirmation.png)
+
+### Report review and delivery
+
+The Administrator can see reports awaiting approval.
+
+![Pending report](screenshots/admin-reports-pending.png)
+
+The Dean reviews the report and approves it.
+
+![Dean review](screenshots/dean-review.png)
+
+![Approval confirmation](screenshots/dean-approved.png)
+
+After approval, the Administrator sees the delivery status. In this demo the email is retrying because a real SMTP sandbox was not configured.
+
+![Delivery status](screenshots/admin-delivery-status.png)
+
+### Local email capture
+
+The local SMTP demo captured the approved report PDF. The report list showed SENT after one attempt. See [Local email delivery demo](local-email-demo.md) for the steps.
+
+![Local SMTP delivery status](screenshots/admin-delivery-sent.png)

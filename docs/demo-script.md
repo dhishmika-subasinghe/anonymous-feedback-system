@@ -4,10 +4,10 @@ Use a disposable local database and fictional examples only. Do not show passwor
 
 ## Before recording
 
-1. Set local Administrator and Dean test accounts with `FEEDBACK_ADMIN_EMAIL`, `FEEDBACK_ADMIN_PASSWORD`, `FEEDBACK_DEAN_EMAIL`, and `FEEDBACK_DEAN_PASSWORD` in the same PowerShell window that will run Maven.
-2. Start with demo mode enabled: `mvn spring-boot:run -Dspring-boot.run.arguments=--feedback.demo.seed=true`.
-3. Confirm the log says it created 35 synthetic responses and that a PDF is in the configured report folder. Keep the database and PDF local.
-4. Open the browser to `http://localhost:8081`. Use a narrow browser window for the student-form view if showing the mobile layout.
+1. Follow [Local email delivery demo](local-email-demo.md) to start the capture server and the application with temporary staff accounts and an in-memory database.
+2. Confirm the log says it created 35 synthetic responses and a pending report. Open `http://localhost:18085`.
+3. Prepare a separate open synthetic session for the student form. In the Administrator session page, schedule it with an opening time in the past and a closing time in the future. Wait for the scheduler to show OPEN, then generate one access code and open its link privately. Keep the link and code out of the recording.
+4. Keep the student form open in a separate browser window. Use a narrow window for the mobile view. The seeded report is already pending for the Dean demonstration.
 
 ## Run of show
 
@@ -21,11 +21,11 @@ Use a disposable local database and fictional examples only. Do not show passwor
 | 4:10–5:10 | Admin reports | When a session closes, the observer triggers analysis. The configured minimum count prevents a report from exposing small groups. |
 | 5:10–6:15 | Open the sample PDF | Explain the aggregate statistics, charts, strengths, improvement points, and comment handling. Do not claim the word-list scrubber catches every indirect identity clue. |
 | 6:15–7:10 | Dean review page | A Dean can approve or reject with a reason. Approval is required before the system attempts email delivery. |
-| 7:10–8:00 | Delivery state and test results | Email delivery depends on private SMTP sandbox settings. Show the automated test summary instead of sending to a real LIC. Mention that service and analysis line coverage exceed 60%. |
+| 7:10–8:00 | Administrator delivery state, local capture window and test results | Show SENT and the local capture with one PDF attachment. The server does not forward mail. Mention that service and analysis line coverage exceed 60%. |
 
 ## Safe fallback
 
-If an account is unavailable, skip sign-in and show the recorded test results. If SMTP is not configured, show the FAILED delivery state and explain that the code prevents sending before approval. Do not edit the database by hand during the recording.
+If an account is unavailable, skip sign-in and show the recorded test results. If local SMTP is unavailable, show the FAILED or RETRYING delivery state and explain that sending requires approval and SMTP configuration. Do not edit the database by hand during the recording.
 
 ## Claims to avoid
 
