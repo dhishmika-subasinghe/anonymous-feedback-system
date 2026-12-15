@@ -49,4 +49,12 @@ For a coursework demo, use a sandbox such as Mailtrap. Set `FEEDBACK_SMTP_HOST`,
 
 ## Screenshots
 
-Capture fresh screenshots from the local running app after setting up synthetic data. Suggested views are: question types, a scheduled session, the student feedback form, a confirmation page, the Administrator report list, the Dean review page, and delivery status. Do not show real student records, email/password fields, SMTP settings, QR/access-code values, or local file paths. The question list was checked in the isolated synthetic demo, but the project does not yet include saved screenshot files. Add the screenshots before marking T59 complete.
+Use synthetic data for screenshots. Do not show real student records, email/password fields, SMTP settings, QR/access-code values, or local file paths.
+
+### Administrator question list
+
+The list shows synthetic rating and free-text questions.
+
+![Administrator question list with synthetic rating and free-text questions](screenshots/admin-questions.png)
+
+Still to capture: a scheduled session, the student feedback form, a confirmation page, the Administrator report list, the Dean review page, and delivery status. Add those views before marking T59 complete.
