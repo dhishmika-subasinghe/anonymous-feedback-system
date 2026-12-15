@@ -50,6 +50,8 @@ public class PdfReportGenerator {
 
     private void summaryPage(PDDocument document, SessionAnalysis analysis) throws IOException {
         try (Page page = new Page(document, "Anonymous Student Feedback Report")) {
+            page.line("Group E | SLIIT Faculty of Engineering | EC2493", 11);
+            page.line("", 8);
             page.line("Module: " + analysis.moduleCode() + " - " + analysis.moduleName(), 16);
             page.line("Lecturer: " + analysis.lecturerName(), 12);
             page.line("Semester: " + analysis.semester(), 12);

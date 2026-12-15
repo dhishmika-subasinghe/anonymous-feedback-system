@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Student Feedback | SLIIT</title>
+  <title>Student Feedback | Group E</title>
   <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
   <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
@@ -12,9 +12,9 @@
 <main class="container home-page">
   <section class="hero-panel">
     <div class="hero-copy">
-      <div class="eyebrow hero-eyebrow"><span class="status-dot"></span> SLIIT · EC2493 OOP project</div>
-      <h1>Anonymous Student<br class="hero-break"> Feedback System</h1>
-      <p>Collect confidential module feedback, review insights and manage reports in one secure workspace.</p>
+      <div class="eyebrow hero-eyebrow"><span class="status-dot"></span> Group E · SLIIT · EC2493</div>
+      <h1>Group E Student<br class="hero-break"> Feedback System</h1>
+      <p>Collect anonymous module feedback, review insights and manage reports in one secure workspace.</p>
       <div class="hero-actions">
         <a class="btn btn-light" th:if="${session.staffRole == null}" th:href="@{/login}">Staff sign in <span aria-hidden="true">→</span></a>
         <a class="btn btn-light" th:if="${session.staffRole == 'ADMINISTRATOR'}" th:href="@{/admin/sessions}">Manage sessions <span aria-hidden="true">→</span></a>

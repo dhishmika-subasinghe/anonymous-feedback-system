@@ -1,4 +1,4 @@
-# System design notes
+# Group E — System design notes
 
 ## Main architecture
 

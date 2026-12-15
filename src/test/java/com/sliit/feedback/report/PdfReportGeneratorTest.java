@@ -31,6 +31,7 @@ class PdfReportGeneratorTest {
             assertTrue(document.getNumberOfPages() >= 3);
             String text = new PDFTextStripper().getText(document);
             assertTrue(text.contains("Anonymous Student Feedback Report"));
+            assertTrue(text.contains("Group E | SLIIT Faculty of Engineering | EC2493"));
             assertTrue(text.contains("Response rate: 60.0%"));
             assertTrue(text.contains("LECTURER (average 4.50/5)"));
         }
