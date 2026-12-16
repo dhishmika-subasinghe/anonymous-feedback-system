@@ -16,7 +16,10 @@ body.app-body {
   color: var(--ink);
   font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
   overflow-x: clip;
-  background: #fff;
+  background:
+    radial-gradient(ellipse at 4% 12%, rgba(222, 216, 255, .32) 0, transparent 35%),
+    radial-gradient(ellipse at 96% 68%, rgba(211, 231, 250, .36) 0, transparent 38%),
+    linear-gradient(140deg, #faf9ff 0%, #f6f9fc 56%, #fffaf7 100%);
 }
 .app-body a { color: var(--ink); }
 .app-body a:hover { color: var(--primary-dark); }
@@ -29,7 +32,7 @@ body.app-body {
   justify-content: space-between;
   gap: 16px;
 }
-.site-header { background: #fff; border-bottom: 1px solid var(--line); }
+.site-header { background: rgba(255, 255, 255, .76); border-bottom: 1px solid rgba(222, 222, 222, .82); }
 .site-header .shell-inner { min-height: 72px; }
 .site-brand {
   display: inline-flex; align-items: center; gap: 11px;
@@ -82,7 +85,7 @@ body.app-body {
   background:
     radial-gradient(ellipse at 0% 50%, rgba(218, 205, 255, .82) 0, rgba(231, 224, 255, .42) 24%, transparent 47%),
     radial-gradient(ellipse at 100% 50%, rgba(203, 224, 255, .9) 0, rgba(224, 237, 255, .45) 25%, transparent 48%),
-    #fff;
+    rgba(255, 255, 255, .58);
 }
 .campus-figure { min-width: 0; margin: 0; }
 .campus-figure img {
@@ -135,7 +138,7 @@ body.app-body {
 .tool-card small { color: var(--muted); font-size: .7rem; line-height: 1.3; }
 .tool-card b { margin-left: auto; color: var(--ink); font-size: 1rem; font-weight: 500; }
 .setup-note { color: var(--muted); margin: 22px 0 0; font-size: .78rem; }
-.site-footer { margin-top: auto; color: var(--muted); font-size: .78rem; background: #fafafa; border-top: 1px solid var(--line); }
+.site-footer { margin-top: auto; color: var(--muted); font-size: .78rem; background: rgba(255, 255, 255, .62); border-top: 1px solid rgba(222, 222, 222, .82); }
 .site-footer .shell-inner { min-height: 50px; }
 .eyebrow { color: var(--primary); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .app-body main:not(.home-page) {
