@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Student Feedback | Group E</title>
   <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
-  <link rel="stylesheet" th:href="@{/css/app.css(v='campus-6')}">
+  <link rel="stylesheet" th:href="@{/css/app.css(v='campus-7')}">
 </head>
 <body class="app-body">
 <header th:replace="~{fragments/shell :: topbar}"></header>
@@ -23,31 +23,31 @@
     </figure>
   </section>
 
-  <div class="workspace-grid">
-    <section class="workspace-panel" th:if="${session.staffRole == null or session.staffRole == 'ADMINISTRATOR'}">
-      <div class="panel-heading">
-        <span class="panel-icon" aria-hidden="true"><svg><use href="/images/ui-icons.svg#people"></use></svg></span>
-        <div><h2>Administrator</h2><p>Manage feedback and academic data.</p></div>
-      </div>
-      <div class="tool-list">
-        <a class="tool-card" th:href="@{/admin/questions}"><span class="tool-icon"><svg><use href="/images/ui-icons.svg#questions"></use></svg></span><span><strong>Questions</strong><small>Maintain the question bank</small></span><b aria-hidden="true">›</b></a>
-        <a class="tool-card" th:href="@{/admin/sessions}"><span class="tool-icon"><svg><use href="/images/ui-icons.svg#calendar"></use></svg></span><span><strong>Sessions</strong><small>Schedule feedback sessions</small></span><b aria-hidden="true">›</b></a>
-        <a class="tool-card" th:href="@{/admin/modules}"><span class="tool-icon"><svg><use href="/images/ui-icons.svg#book"></use></svg></span><span><strong>Modules</strong><small>Maintain module details</small></span><b aria-hidden="true">›</b></a>
-        <a class="tool-card" th:href="@{/admin/lecturers}"><span class="tool-icon"><svg><use href="/images/ui-icons.svg#people"></use></svg></span><span><strong>Lecturers</strong><small>Manage lecturer contacts</small></span><b aria-hidden="true">›</b></a>
-        <a class="tool-card" th:href="@{/admin/semesters}"><span class="tool-icon"><svg><use href="/images/ui-icons.svg#layers"></use></svg></span><span><strong>Semesters</strong><small>Organize academic periods</small></span><b aria-hidden="true">›</b></a>
-        <a class="tool-card" th:href="@{/admin/reports}"><span class="tool-icon"><svg><use href="/images/ui-icons.svg#report"></use></svg></span><span><strong>Feedback reports</strong><small>Track approval and delivery</small></span><b aria-hidden="true">›</b></a>
-      </div>
-    </section>
-    <section class="workspace-panel" th:if="${session.staffRole == null or session.staffRole == 'DEAN'}">
-      <div class="panel-heading">
-        <span class="panel-icon" aria-hidden="true"><svg><use href="/images/ui-icons.svg#shield"></use></svg></span>
-        <div><h2>Dean</h2><p>Review reports before delivery.</p></div>
-      </div>
-      <div class="tool-list">
-        <a class="tool-card" th:href="@{/dean/reports}"><span class="tool-icon"><svg><use href="/images/ui-icons.svg#shield"></use></svg></span><span><strong>Review reports</strong><small>Open the approval queue</small></span><b aria-hidden="true">›</b></a>
-      </div>
-    </section>
-  </div>
+  <section class="dashboard-grid" aria-label="Dashboards">
+    <article class="dashboard-card admin-dashboard" th:if="${session.staffRole == null or session.staffRole == 'ADMINISTRATOR'}">
+      <span class="panel-icon" aria-hidden="true"><svg><use href="/images/ui-icons.svg#people"></use></svg></span>
+      <div class="dashboard-copy"><h2>Administrator Dashboard</h2><p>Manage the feedback system, academic data, and reports.</p></div>
+      <a class="dashboard-action" th:href="@{/admin/questions}">Open dashboard <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="dashboard-card dean-dashboard" th:if="${session.staffRole == null or session.staffRole == 'DEAN'}">
+      <span class="panel-icon" aria-hidden="true"><svg><use href="/images/ui-icons.svg#shield"></use></svg></span>
+      <div class="dashboard-copy"><h2>Dean Dashboard</h2><p>Monitor feedback insights and review reports.</p></div>
+      <a class="dashboard-action" th:href="@{/dean/reports}">Open dashboard <span aria-hidden="true">→</span></a>
+    </article>
+  </section>
+
+  <section class="management-section" th:if="${session.staffRole == null or session.staffRole == 'ADMINISTRATOR'}">
+    <div class="management-heading"><h2>System Management</h2><span>Quick access</span></div>
+    <div class="management-grid">
+      <a class="tool-card" th:href="@{/admin/questions}"><span class="tool-icon"><svg><use href="/images/ui-icons.svg#questions"></use></svg></span><span><strong>Questions</strong><small>Create and manage feedback questions</small></span><b aria-hidden="true">→</b></a>
+      <a class="tool-card" th:href="@{/admin/sessions}"><span class="tool-icon"><svg><use href="/images/ui-icons.svg#calendar"></use></svg></span><span><strong>Sessions</strong><small>Set up and manage feedback sessions</small></span><b aria-hidden="true">→</b></a>
+      <a class="tool-card" th:href="@{/admin/modules}"><span class="tool-icon"><svg><use href="/images/ui-icons.svg#book"></use></svg></span><span><strong>Modules</strong><small>Maintain academic modules</small></span><b aria-hidden="true">→</b></a>
+      <a class="tool-card" th:href="@{/admin/lecturers}"><span class="tool-icon"><svg><use href="/images/ui-icons.svg#people"></use></svg></span><span><strong>Lecturers</strong><small>Manage lecturer information</small></span><b aria-hidden="true">→</b></a>
+      <a class="tool-card" th:href="@{/admin/semesters}"><span class="tool-icon"><svg><use href="/images/ui-icons.svg#layers"></use></svg></span><span><strong>Semesters</strong><small>Configure academic semesters</small></span><b aria-hidden="true">→</b></a>
+      <a class="tool-card" th:href="@{/admin/reports}"><span class="tool-icon"><svg><use href="/images/ui-icons.svg#report"></use></svg></span><span><strong>Feedback reports</strong><small>View and analyse feedback results</small></span><b aria-hidden="true">→</b></a>
+      <a class="tool-card full-span" th:href="@{/dean/reports}"><span class="tool-icon"><svg><use href="/images/ui-icons.svg#shield"></use></svg></span><span><strong>Review reports</strong><small>Access consolidated reports awaiting review</small></span><b aria-hidden="true">→</b></a>
+    </div>
+  </section>
   <p class="setup-note">Report threshold · <strong th:text="${minResponses}">5</strong> minimum responses</p>
 </main>
 <footer th:replace="~{fragments/shell :: footer}"></footer>
