@@ -69,9 +69,16 @@ body.app-body {
 }
 .home-page { padding: 44px 0 36px; flex: 1 0 auto; }
 .hero-panel {
-  display: flex; align-items: center; min-height: 235px; padding: 36px 8px;
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center; gap: 38px; min-height: 300px; padding: 34px 8px;
   border-bottom: 2px solid var(--primary); background: #fff;
 }
+.campus-figure { min-width: 0; margin: 0; }
+.campus-figure img {
+  display: block; width: 100%; height: clamp(210px, 25vw, 300px);
+  object-fit: cover; object-position: center 55%; border: 1px solid var(--line);
+}
+.campus-figure figcaption { margin-top: 6px; color: var(--muted); font-size: .72rem; }
 .group-badge { padding: 5px 10px; font-size: .76rem; border-radius: 3px; }
 .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
 .hero-copy h1 {
@@ -143,7 +150,8 @@ body.app-body {
   .header-home { display: none; }
   .header-actions { gap: 8px; }
   .home-page { padding-top: 24px; }
-  .hero-panel { min-height: 195px; padding: 26px 2px; }
+  .hero-panel { grid-template-columns: 1fr; gap: 18px; min-height: 0; padding: 26px 2px; }
+  .campus-figure img { height: clamp(190px, 48vw, 300px); }
   .workspace-grid { grid-template-columns: 1fr; gap: 32px; margin-top: 25px; }
   .site-footer .shell-inner { padding: 12px 0; flex-wrap: wrap; gap: 4px; }
   .app-body main:not(.home-page) { margin: 16px auto 20px; }
