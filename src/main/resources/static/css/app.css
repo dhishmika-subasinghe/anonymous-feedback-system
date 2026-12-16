@@ -15,11 +15,8 @@ body.app-body {
   flex-direction: column;
   color: var(--ink);
   font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
-  background:
-    radial-gradient(ellipse at 0% 18%, rgba(224, 215, 255, .62) 0, transparent 29%),
-    radial-gradient(ellipse at 100% 20%, rgba(211, 229, 255, .7) 0, transparent 31%),
-    linear-gradient(#fff, #fff);
-  background-attachment: fixed;
+  overflow-x: clip;
+  background: #fff;
 }
 .app-body a { color: var(--ink); }
 .app-body a:hover { color: var(--primary-dark); }
@@ -73,9 +70,19 @@ body.app-body {
 }
 .home-page { padding: 44px 0 36px; flex: 1 0 auto; }
 .hero-panel {
-  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  align-items: center; gap: 38px; min-height: 300px; padding: 34px 8px;
-  border-bottom: 2px solid var(--primary); background: #fff;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 38px;
+  min-height: 300px;
+  padding: 34px max(24px, calc((100vw - 1120px) / 2));
+  border-bottom: 2px solid var(--primary);
+  background:
+    radial-gradient(ellipse at 0% 50%, rgba(218, 205, 255, .82) 0, rgba(231, 224, 255, .42) 24%, transparent 47%),
+    radial-gradient(ellipse at 100% 50%, rgba(203, 224, 255, .9) 0, rgba(224, 237, 255, .45) 25%, transparent 48%),
+    #fff;
 }
 .campus-figure { min-width: 0; margin: 0; }
 .campus-figure img {
@@ -154,7 +161,7 @@ body.app-body {
   .header-home { display: none; }
   .header-actions { gap: 8px; }
   .home-page { padding-top: 24px; }
-  .hero-panel { grid-template-columns: 1fr; gap: 18px; min-height: 0; padding: 26px 2px; }
+  .hero-panel { grid-template-columns: 1fr; gap: 18px; min-height: 0; padding: 26px 14px; }
   .campus-figure img { height: clamp(190px, 48vw, 300px); }
   .workspace-grid { grid-template-columns: 1fr; gap: 32px; margin-top: 25px; }
   .site-footer .shell-inner { padding: 12px 0; flex-wrap: wrap; gap: 4px; }
