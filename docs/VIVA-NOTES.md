@@ -1,4 +1,4 @@
-# Viva notes (G58: questions and sessions)
+# Group E — Viva notes (G58: questions and sessions)
 
 Read this together with the code. Every answer is short and in simple words.
 

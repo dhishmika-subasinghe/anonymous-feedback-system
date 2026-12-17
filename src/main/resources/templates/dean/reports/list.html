@@ -2,10 +2,13 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reports awaiting approval</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>Reports awaiting approval | Group E</title>
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/css/app.css(v='campus-6')}">
 </head>
-<body class="bg-light"><main class="container py-4">
+<body class="app-body ">
+<header th:replace="~{fragments/shell :: topbar}"></header>
+<main class="container py-4">
   <h1 class="h3">Reports awaiting your review</h1>
   <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
   <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
@@ -16,6 +19,10 @@
       <p>Created <span th:text="${report.createdAt}"></span></p>
       <a class="btn btn-outline-primary" th:href="@{/dean/reports/{id}/pdf(id=${report.id})}">Download PDF for review</a>
       <form class="d-inline" method="post" th:action="@{/dean/reports/{id}/approve(id=${report.id})}">
+        <label class="form-check-label me-2">
+          <input class="form-check-input" type="checkbox" name="confirmed" value="true" required>
+          I have reviewed this report
+        </label>
         <button class="btn btn-success" type="submit">Approve</button>
       </form>
       <form class="mt-3" method="post" th:action="@{/dean/reports/{id}/reject(id=${report.id})}">
@@ -27,4 +34,5 @@
     </div>
   </article>
   <a class="btn btn-link" th:href="@{/}">Back to home</a>
-</main></body></html>
+</main><footer th:replace="~{fragments/shell :: footer}"></footer>
+</body></html>

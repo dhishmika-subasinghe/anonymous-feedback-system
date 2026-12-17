@@ -1,4 +1,4 @@
-# Anonymous Student Feedback System – Structure & Task List
+# Group E — Anonymous Student Feedback System – Structure & Task List
 
 EC2493 Object Oriented Programming · Company E · Deadline: **Fri 18 Dec 2026, 5:00 PM**
 Plan written: Mon 30 Nov 2026. Tick a box (`[x]`) in the same commit that finishes the task.
@@ -103,32 +103,32 @@ Owner tags come from Worksheet B (G55 … G78). Take the ones assigned to you; t
 - [x] **T02** Maven `pom.xml` with Spring Boot, Thymeleaf, JDBC, H2, JUnit, JaCoCo; "Hello" page runs · *G70*
 - [x] **T03** Create package structure above (empty `package-info.java`) · *G57*
 - [x] **T04** `application.properties` + `application-example.properties`, `ConfigLoader` · *G70*
-- [ ] **T05** GitHub Issues for T01–T60, project board, `docs/sprints/sprint-1.md` · *G55*
-- [ ] **T06** Enums and exceptions: `ReportStatus`, `DeliveryStatus`, all custom exceptions · *G57*
-- [ ] **T07** Shared interfaces: `SessionClosedListener`, `AnalysisStrategy`, `ReportGenerator`, `NotificationService` · *G57*
+- [x] **T05** GitHub Issues for T01–T60, project board, `docs/sprints/sprint-1.md` · *G55*
+- [x] **T06** Enums and exceptions: `ReportStatus`, `DeliveryStatus`, all custom exceptions · *G57*
+- [x] **T07** Shared interfaces: `SessionClosedListener`, `AnalysisStrategy`, `ReportGenerator`, `NotificationService` · *G57*
 
 ### Phase 1 – Domain model (Dec 2 – 3)
-- [ ] **T08** Abstract `User` + `Administrator`, `Dean`, `LecturerInCharge` (private fields, validated setters) · *G57*
-- [ ] **T09** Abstract `Question` + `RatingQuestion` (1–5), `MultipleChoiceQuestion`, `TextQuestion`; mandatory flag, `validate(answer)` · *G57*
-- [ ] **T10** `QuestionFactory` (Factory pattern) · *G57*
-- [ ] **T11** `Module`, `Semester`, `Lecturer` (LIC with email), `FeedbackSession` (open/close dates, enrolment, min responses) · *G57*
-- [ ] **T12** Immutable `Response` / `Answer` (date only, no student/code link) · *G57*
-- [ ] **T13** `Report`, `AuditLogEntry` · *G57*
-- [ ] **T14** Unit tests for domain validation · *G57*
-- [ ] **T15** `StandardFormTemplate`: the SLIIT form v1.3 as a question set (8 lecturer rating items, Yes/No items, 3 module items, 2 free-text boxes, attendance/grade/workload) · *G55*
+- [x] **T08** Abstract `User` + `Administrator`, `Dean`, `LecturerInCharge` (private fields, validated setters) · *G57*
+- [x] **T09** Abstract `Question` + `RatingQuestion` (1–5), `MultipleChoiceQuestion`, `TextQuestion`; mandatory flag, `validate(answer)` · *G57*
+- [x] **T10** `QuestionFactory` (Factory pattern) · *G57*
+- [x] **T11** `Module`, `Semester`, `Lecturer` (LIC with email), `FeedbackSession` (open/close dates, enrolment, min responses) · *G57*
+- [x] **T12** Immutable `Response` / `Answer` (date only, no student/code link) · *G57*
+- [x] **T13** `Report`, `AuditLogEntry` · *G57*
+- [x] **T14** Unit tests for domain validation · *G57*
+- [x] **T15** `StandardFormTemplate`: the SLIIT form v1.3 as a question set (8 lecturer rating items, Yes/No items, 3 module items, 2 free-text boxes, attendance/grade/workload) · *G55*
 
 ### Phase 2 – Database & repositories (Dec 2 – 6)
-- [ ] **T16** `schema.sql`: modules, lecturers, semesters, questions, sessions, session_questions, users, reports, audit_log, delivery_status, **access_codes**, **responses**, **answers** · *G70*
-- [ ] **T17** `DatabaseConnection` (Singleton) + `SchemaInitializer` · *G70*
-- [ ] **T18** `Repository<T,ID>` and the 7 interfaces (Module, Lecturer, Question, Session, User, Report, AuditLog) · *G70*
-- [ ] **T19** Jdbc implementations for those 7 + tests · *G70*
-- [ ] **T20** `AccessCodeRepository`, `ResponseRepository`: **no foreign key, no shared ID, no ordering link**, date only; shuffle/randomise on read · *G70 (Ashini's part)*
-- [ ] **T21** Repository tests incl. an anonymity test proving responses cannot be joined to codes · *G70*
-- [ ] **T22** Anonymity analysis section in `docs/design.md` (small counts, unique comments, insertion order, no IP/user-agent logging) · *G70/G57*
+- [x] **T16** `schema.sql`: modules, lecturers, semesters, questions, sessions, session_questions, users, reports, audit_log, delivery_status, **access_codes**, **responses**, **answers** · *G70*
+- [x] **T17** `DatabaseConnection` (Singleton) + `SchemaInitializer` · *G70*
+- [x] **T18** `Repository<T,ID>` and the 7 interfaces (Module, Lecturer, Question, Session, User, Report, AuditLog) · *G70*
+- [x] **T19** Jdbc implementations for those 7 + tests · *G70*
+- [x] **T20** `AccessCodeRepository`, `ResponseRepository`: **no foreign key, no shared ID, no ordering link**, date only; shuffle/randomise on read · *G70 (Ashini's part)*
+- [x] **T21** Repository tests incl. an anonymity test proving responses cannot be joined to codes · *G70*
+- [x] **T22** Anonymity analysis section in `docs/design.md` (small counts, unique comments, insertion order, no IP/user-agent logging) · *G70/G57*
 
 ### Phase 3 – Security (Dec 4 & 7)
-- [ ] **T23** `AuthService`: salted password hashing, roles (Administrator, Dean, optional LIC) · *G66*
-- [ ] **T24** Login page + role-based access filter; seed default accounts in README (test passwords only) · *G66*
+- [x] **T23** `AuthService`: salted password hashing, roles (Administrator, Dean, optional LIC) · *G66*
+- [x] **T24** Login page + role-based access filter; seed default accounts in README (test passwords only) · *G66*
 
 ### Phase 4 – Admin panel (Dec 7 – 9)
 - [x] **T25** `ModuleService`, `LecturerService` (incl. LIC email) · *G58*
@@ -137,16 +137,16 @@ Owner tags come from Worksheet B (G55 … G78). Take the ones assigned to you; t
 - [x] **T28** `SessionService`, `SessionScheduler` (open/close windows, manual close, notify `SessionClosedListener`), enrolment + min-response settings + pages · *G58*
 
 ### Phase 5 – Student side (Dec 7 – 10)
-- [ ] **T29** `AccessCodeService`: generate batch, `verifyAndConsume` (single use) · *G68*
-- [ ] **T30** `QrCodeGenerator` (ZXing) + admin page to download QR/codes · *G68*
-- [ ] **T31** `ResponseValidator` (mandatory/optional, 1–5 range) · *G68*
-- [ ] **T32** `ResponseService`: consume code and save response in separate tables · *G70*
-- [ ] **T33** `FeedbackFormController` + responsive Bootstrap form (rating, MCQ, text), validation errors, confirmation page, link/QR landing page; test at 360 px · *G68*
+- [x] **T29** `AccessCodeService`: generate batch, `verifyAndConsume` (single use) · *G68*
+- [x] **T30** `QrCodeGenerator` (ZXing) + admin page to download QR/codes · *G68*
+- [x] **T31** `ResponseValidator` (mandatory/optional, 1–5 range) · *G68*
+- [x] **T32** `ResponseService`: consume code and save response in separate tables · *G70*
+- [x] **T33** `FeedbackFormController` + responsive Bootstrap form (rating, MCQ, text), validation errors, confirmation page, link/QR landing page; test at 360 px · *G68*
 - [x] **T34** `SampleDataGenerator` (35 synthetic anonymous responses, one module; opt-in demo mode) · *G55*
 
 ### Phase 6 – Analysis (Dec 4 – 9)
-- [ ] **T35** `StatisticsCalculator` written by hand: count, mean, median, mode, std dev, distribution + unit tests · *G59*
-- [ ] **T36** `AnalysisStrategy` + `RatingAnalysis` (polymorphic per question type) · *G59*
+- [x] **T35** `StatisticsCalculator` written by hand: count, mean, median, mode, std dev, distribution + unit tests · *G59*
+- [x] **T36** `AnalysisStrategy` + `RatingAnalysis` (polymorphic per question type) · *G59*
 - [x] **T37** Section scores, overall score, response rate · *G59*
 - [x] **T38** `AnalysisService` triggered on session close (Observer) · *G59*
 - [x] **T39** `CommentAnalyzer`: keyword frequency, pos/neg/neutral word list, anonymised comment list · *G62*

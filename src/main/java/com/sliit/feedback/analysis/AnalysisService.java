@@ -61,6 +61,21 @@ public class AnalysisService implements SessionClosedListener {
     /** Analyzes only the selected questions and never exposes response identifiers. */
     @Override
     public void onSessionClosed(FeedbackSession session) {
+        SessionAnalysis analysis = analyze(session);
+        completed.put(session.getId(), analysis);
+        reportPreparation.prepare(analysis);
+        log.info("Completed anonymous analysis for session {} with {} responses", session.getId(), analysis.reportReadiness().responseCount());
+        if (!analysis.reportReadiness().eligible()) {
+            log.warn("Administrator attention: session {} has {} responses; {} required. No report should be created.",
+                    session.getId(), analysis.reportReadiness().responseCount(), analysis.reportReadiness().requiredResponses());
+        }
+    }
+
+    /** Recalculates aggregate results without creating or submitting a report.
+     * @param session closed session to analyze
+     * @return anonymous analysis for the session
+     */
+    public SessionAnalysis analyze(FeedbackSession session) {
         long responseCount = responses.countBySessionId(session.getId());
         List<Response> anonymousResponses = responses.findBySessionShuffled(session.getId());
         Map<Long, List<String>> answersByQuestion = new LinkedHashMap<>();
@@ -90,13 +105,7 @@ public class AnalysisService implements SessionClosedListener {
         SessionAnalysis analysis = new SessionAnalysis(session.getId(), session.getModuleCode(),
                 session.getModuleName(), session.getLecturerName(), session.getSemester(),
                 LocalDateTime.now(), summary, results, insights, readiness);
-        completed.put(session.getId(), analysis);
-        reportPreparation.prepare(analysis);
-        log.info("Completed anonymous analysis for session {} with {} responses", session.getId(), responseCount);
-        if (!readiness.eligible()) {
-            log.warn("Administrator attention: session {} has {} responses; {} required. No report should be created.",
-                    session.getId(), responseCount, readiness.requiredResponses());
-        }
+        return analysis;
     }
 
     /** Returns the analysis created in this running application instance, or null if absent.

@@ -1,4 +1,4 @@
-# Local email delivery demo
+# Group E — Local email delivery demo
 
 The demo SMTP server captures mail on your computer. It accepts only recipients ending in `.test` and never forwards messages. Python 3 and Java 17 or later are required.
 

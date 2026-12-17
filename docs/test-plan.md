@@ -1,4 +1,4 @@
-# Test plan
+# Group E — Test plan
 
 ## How to run
 

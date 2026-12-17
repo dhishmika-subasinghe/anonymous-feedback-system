@@ -1,4 +1,4 @@
-# Demonstration script (target: 8 minutes)
+# Group E — Demonstration script (target: 8 minutes)
 
 Use a disposable local database and fictional examples only. Do not show passwords, SMTP credentials, student names, real email addresses, access-code lists, or real feedback.
 

@@ -1,4 +1,4 @@
-# Software requirements summary
+# Group E — Software requirements summary
 
 ## Purpose and boundary
 

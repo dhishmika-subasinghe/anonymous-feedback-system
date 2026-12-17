@@ -4,6 +4,7 @@ import com.sliit.feedback.analysis.SessionAnalysis;
 import com.sliit.feedback.domain.report.Report;
 import com.sliit.feedback.domain.report.ReportStatus;
 import com.sliit.feedback.repository.ReportRepository;
+import com.sliit.feedback.exception.ValidationException;
 import com.sliit.feedback.report.PdfReportGenerator;
 import com.sliit.feedback.report.ReportStorage;
 import org.springframework.stereotype.Service;
@@ -41,7 +42,7 @@ public class ReportPreparationService {
     public Report prepare(SessionAnalysis analysis) {
         if (!analysis.reportReadiness().eligible()) return null;
         Report existing = reports.findBySessionId(analysis.sessionId());
-        if (existing != null && existing.getStatus() != ReportStatus.REJECTED) return existing;
+        if (existing != null) return existing;
         byte[] pdf = generator.generate(analysis);
         var path = storage.save(analysis, pdf);
         Report report = new Report(0, analysis.sessionId(), LocalDateTime.now());
@@ -49,4 +50,24 @@ public class ReportPreparationService {
         Report saved = reports.save(report);
         return approvals.submitForApproval(saved.getId());
     }
+
+    /** Regenerates a rejected report and returns it to the Dean queue.
+     * @param reportId rejected report id
+     * @param analysis newly calculated aggregate results
+     * @return the report awaiting review
+     */
+    @Transactional
+    public Report regenerateRejected(long reportId, SessionAnalysis analysis) {
+        Report report = reports.findById(reportId);
+        if (report == null || report.getStatus() != ReportStatus.REJECTED
+                || analysis == null || report.getSessionId() != analysis.sessionId()
+                || !analysis.reportReadiness().eligible()) {
+            throw new ValidationException("Only eligible rejected reports can be regenerated");
+        }
+        byte[] pdf = generator.generate(analysis);
+        report.setFilePath(storage.save(analysis, pdf).toString());
+        reports.save(report);
+        return approvals.submitForApproval(reportId);
+    }
+
 }
