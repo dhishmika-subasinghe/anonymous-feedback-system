@@ -1,7 +1,7 @@
-# Anonymous Student Feedback System — Group Report Draft
+# Group E — Anonymous Student Feedback System — Group Report Draft
 
 **Course:** EC2493 Object Oriented Programming
-**Company:** E · **Main group:** E1  
+**Company:** E · **Main groups:** E1 & E2
 **Repository:** `dhishmika-subasinghe/anonymous-feedback-system`  
 **Status:** Draft for all members to review. The contribution areas follow Worksheet B and the project owner's confirmation; this is not a signed contribution statement.
 

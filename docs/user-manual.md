@@ -1,4 +1,4 @@
-# Local user manual
+# Group E — Local user manual
 
 ## Start the application
 

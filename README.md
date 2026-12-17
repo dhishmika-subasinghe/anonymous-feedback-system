@@ -1,4 +1,4 @@
-# Anonymous Student Feedback System
+# Group E — Anonymous Student Feedback System
 
 EC2493 Object Oriented Programming semester project - SLIIT Faculty of Engineering.
 Students give anonymous module feedback via link/QR; the system analyses it, produces a PDF
