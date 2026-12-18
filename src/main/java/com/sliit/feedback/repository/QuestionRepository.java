@@ -2,8 +2,6 @@ package com.sliit.feedback.repository;
 
 import com.sliit.feedback.domain.question.Question;
 
-import java.util.List;
-
 /**
  * Says WHAT we can do with stored questions, not HOW it is stored.
  * Now the questions are kept in memory. Later we can write a version that uses

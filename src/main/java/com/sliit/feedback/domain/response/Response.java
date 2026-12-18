@@ -39,7 +39,7 @@ public final class Response {
         }
 
         List<Answer> safeAnswers = new ArrayList<>();
-        Set<Long> questionIds = new HashSet<>();
+        Set<String> questionIds = new HashSet<>();
         for (Answer answer : answers) {
             if (answer == null) {
                 throw new ValidationException("A response cannot contain a missing answer");

@@ -32,7 +32,7 @@ public class JdbcResponseRepository implements ResponseRepository {
                 responseId, response.getSessionId(), Date.valueOf(response.getSubmittedDate()));
         for (Answer answer : response.getAnswers()) {
             jdbc.update("INSERT INTO answers(response_id,question_id,answer_text) VALUES (?,?,?)",
-                    responseId, answer.getQuestionId(), answer.getText());
+                    responseId, Long.parseLong(answer.getQuestionId()), answer.getAnswerValue());
         }
     }
 
@@ -42,7 +42,7 @@ public class JdbcResponseRepository implements ResponseRepository {
                 (rs, row) -> {
                     UUID responseId = rs.getObject("response_id", UUID.class);
                     List<Answer> answers = jdbc.query("SELECT question_id,answer_text FROM answers WHERE response_id=?",
-                            (answerRs, answerRow) -> new Answer(answerRs.getLong("question_id"),
+                            (answerRs, answerRow) -> new Answer(Long.toString(answerRs.getLong("question_id")),
                                     answerRs.getString("answer_text")), responseId);
                     return new Response(rs.getLong("session_id"), rs.getDate("submitted_date").toLocalDate(), answers);
                 }, sessionId);

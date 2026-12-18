@@ -35,7 +35,7 @@ class ResponseValidatorTest {
         var result = validator.validate(session, Map.of(1L, "5", 2L, "Right"));
 
         assertEquals(3, result.size());
-        assertEquals("", result.get(2).getText());
+        assertEquals("", result.get(2).getAnswerValue());
         assertThrows(ValidationException.class,
                 () -> validator.validate(session, Map.of(1L, "6", 2L, "Right")));
         assertThrows(ValidationException.class,
@@ -71,6 +71,6 @@ class ResponseValidatorTest {
 
         var result = new ResponseValidator(questions).validate(openSession(List.of(1L)), Map.of(1L, " 5 "));
 
-        assertEquals("5", result.get(0).getText());
+        assertEquals("5", result.get(0).getAnswerValue());
     }
 }

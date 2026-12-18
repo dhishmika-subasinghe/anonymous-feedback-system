@@ -3,7 +3,6 @@ package com.sliit.feedback.repository.jdbc;
 import com.sliit.feedback.domain.question.Question;
 import com.sliit.feedback.domain.question.MultipleChoiceQuestion;
 import com.sliit.feedback.domain.question.RatingQuestion;
-import com.sliit.feedback.domain.report.AuditLogEntry;
 import com.sliit.feedback.domain.report.Report;
 import com.sliit.feedback.domain.session.FeedbackSession;
 import com.sliit.feedback.domain.session.Lecturer;
@@ -75,9 +74,6 @@ class JdbcRepositoryIntegrationTest {
         Administrator administrator = (Administrator) users.save(new Administrator(
                 0, "Synthetic Admin", "admin-" + suffix + "@example.test", "test-hash-only"));
         Report report = reports.save(new Report(0, session.getId(), LocalDateTime.now()));
-        AuditLogEntry audit = auditLogs.save(new AuditLogEntry(0, administrator.getId(),
-                LocalDateTime.now(), "TEST_EVENT"));
-
         assertNotNull(users.findByEmail(administrator.getEmail()));
         assertEquals(report.getId(), reports.findBySessionId(session.getId()).getId());
         assertEquals("TEST_EVENT", auditLogs.findByActorUserId(administrator.getId()).get(0).getAction());

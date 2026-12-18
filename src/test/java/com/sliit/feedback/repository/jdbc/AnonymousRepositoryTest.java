@@ -51,8 +51,8 @@ class AnonymousRepositoryTest {
         assertTrue(accessCodes.consume(hash1, session.getId()));
         assertFalse(accessCodes.consume(hash1, session.getId()));
 
-        responses.save(new Response(session.getId(), LocalDate.now(), List.of(new Answer(question.getId(), "5"))));
-        responses.save(new Response(session.getId(), LocalDate.now(), List.of(new Answer(question.getId(), "4"))));
+        responses.save(new Response(session.getId(), LocalDate.now(), List.of(new Answer(String.valueOf(question.getId()), "5"))));
+        responses.save(new Response(session.getId(), LocalDate.now(), List.of(new Answer(String.valueOf(question.getId()), "4"))));
 
         assertEquals(1, accessCodes.countUnusedBySession(session.getId()));
         assertEquals(2, responses.countBySessionId(session.getId()));
