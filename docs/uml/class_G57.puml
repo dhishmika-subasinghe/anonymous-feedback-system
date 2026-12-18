@@ -1,0 +1,69 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+package "com.sliit.feedback.domain.user" {
+    enum UserRole {
+        ADMINISTRATOR
+        DEAN
+        LECTURER_IN_CHARGE
+    }
+
+    abstract class User {
+        - id : long
+        - name : String
+        - email : String
+        - passwordHash : String
+        # User(id : long, name : String, email : String, passwordHash : String)
+        + {abstract} getRole() : UserRole
+        + getId() : long
+        + setId(id : long) : void
+        + getName() : String
+        + setName(name : String) : void
+        + getEmail() : String
+        + setEmail(email : String) : void
+        + getPasswordHash() : String
+        + setPasswordHash(passwordHash : String) : void
+    }
+
+    class Administrator {
+        + getRole() : UserRole
+    }
+    class Dean {
+        + getRole() : UserRole
+    }
+    class LecturerInCharge {
+        + getRole() : UserRole
+    }
+
+    User <|-- Administrator
+    User <|-- Dean
+    User <|-- LecturerInCharge
+    User --> UserRole
+}
+
+package "com.sliit.feedback.exception" {
+    class FeedbackException
+    class DuplicateSubmissionException
+    class InvalidAccessCodeException
+    class ValidationException
+    class DatabaseException
+
+    FeedbackException <|-- DuplicateSubmissionException
+    FeedbackException <|-- InvalidAccessCodeException
+    FeedbackException <|-- ValidationException
+    FeedbackException <|-- DatabaseException
+}
+
+interface SessionClosedListener {
+    + onSessionClosed(sessionId : String) : void
+}
+interface AnalysisStrategy {
+    + analyse(sessionId : String) : Map
+}
+interface ReportGenerator {
+    + generateReport(sessionId : String) : File
+}
+interface NotificationService {
+    + sendReport(recipientEmail : String, subject : String, body : String, attachment : File) : void
+}
+@enduml

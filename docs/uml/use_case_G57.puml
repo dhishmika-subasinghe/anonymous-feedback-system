@@ -1,0 +1,37 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Student" as Student
+actor "Administrator" as Admin
+actor "Dean" as Dean
+actor "Lecturer-in-Charge" as LIC
+
+rectangle "Anonymous Student Feedback System" {
+    usecase "UC1: Access Form via Link / QR" as UC1
+    usecase "UC2: Submit Anonymous Feedback" as UC2
+    usecase "UC3: Manage Modules, Lecturers & Semesters" as UC3
+    usecase "UC4: Manage Questions & Sessions" as UC4
+    usecase "UC5: Generate Access / QR Codes" as UC5
+    usecase "UC6: Close Session & Trigger Analysis" as UC6
+    usecase "UC7: Generate PDF Report" as UC7
+    usecase "UC8: Review Pending Reports" as UC8
+    usecase "UC9: Approve / Reject Report" as UC9
+    usecase "UC10: Email Approved Report to LIC" as UC10
+}
+
+Student --> UC1
+Student --> UC2
+
+Admin --> UC3
+Admin --> UC4
+Admin --> UC5
+Admin --> UC6
+Admin --> UC7
+
+Dean --> UC8
+Dean --> UC9
+
+UC9 ..> UC10 : <<include>> (when APPROVED)
+UC10 --> LIC
+@enduml

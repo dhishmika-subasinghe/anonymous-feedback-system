@@ -1,0 +1,13 @@
+@startuml
+[*] --> DRAFT : Session closed & report generated
+DRAFT --> PENDING_APPROVAL : Submitted for Dean review
+PENDING_APPROVAL --> APPROVED : Dean approves
+PENDING_APPROVAL --> REJECTED : Dean rejects with comment
+REJECTED --> DRAFT : Returned to Administrator
+APPROVED --> SENT : Email delivered to LIC
+APPROVED --> RETRYING : Temporary SMTP failure
+RETRYING --> SENT : Retry succeeded
+RETRYING --> FAILED : Max retries reached (Admin alerted)
+SENT --> [*]
+FAILED --> [*]
+@enduml
