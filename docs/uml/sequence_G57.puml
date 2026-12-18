@@ -1,0 +1,19 @@
+@startuml
+actor "Administrator" as Admin
+participant "SessionService" as Session
+participant "AnalysisService\n(SessionClosedListener)" as Analysis
+participant "PdfReportGenerator\n(ReportGenerator)" as Report
+actor "Dean" as Dean
+participant "ApprovalService" as Approval
+participant "EmailService\n(NotificationService)" as Email
+actor "LIC" as LIC
+
+Admin -> Session : closeSession(sessionId)
+Session -> Analysis : onSessionClosed(sessionId)
+Analysis -> Analysis : compute stats & check min response
+Analysis -> Report : generateReport(sessionId)
+Report --> Approval : Report (status = DRAFT -> PENDING_APPROVAL)
+Dean -> Approval : approveReport(reportId)
+Approval -> Email : sendReport(licEmail, subject, body, pdfFile)
+Email --> LIC : Approved PDF Report
+@enduml
