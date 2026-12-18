@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Staff sign in | Group E</title>
   <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
-  <link rel="stylesheet" th:href="@{/css/app.css(v='campus-6')}">
+  <link rel="stylesheet" th:href="@{/css/app.css(v='dashboard-1')}">
 </head>
 <body class="app-body">
 <header th:replace="~{fragments/shell :: topbar}"></header>
@@ -14,6 +14,15 @@
   <h1 class="h3">Staff sign in</h1>
   <p class="text-secondary mb-4">Sign in with your administrator or Dean account.</p>
   <div class="alert alert-danger" role="alert" th:if="${error}" th:text="${error}"></div>
+  <aside class="alert alert-info demo-login-hint" role="note"
+         th:if="${demoAdminEmail != null and demoDeanEmail != null}">
+    <strong>Local demo sign-in details</strong>
+    <p class="mb-2">These temporary accounts are shown only when demo mode is enabled.</p>
+    <div><b>Administrator</b> · <span th:text="${demoAdminEmail}">demo admin email</span>
+      <span class="d-block">Password: <code th:text="${demoAdminPassword}">demo password</code></span></div>
+    <div class="mt-2"><b>Dean</b> · <span th:text="${demoDeanEmail}">demo Dean email</span>
+      <span class="d-block">Password: <code th:text="${demoDeanPassword}">demo password</code></span></div>
+  </aside>
   <form th:action="@{/login}" method="post">
     <div class="mb-3">
       <label class="form-label" for="email">Email</label>

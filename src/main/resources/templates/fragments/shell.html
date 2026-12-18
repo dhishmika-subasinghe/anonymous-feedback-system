@@ -18,6 +18,17 @@
       </form>
     </nav>
   </div>
+  <nav class="staff-nav" aria-label="Staff workspace" th:if="${session.staffRole == 'ADMINISTRATOR'}">
+    <div class="staff-nav-inner">
+      <a th:href="@{/admin/dashboard}">Dashboard</a><a th:href="@{/admin/questions}">Questions</a>
+      <a th:href="@{/admin/sessions}">Sessions &amp; codes</a><a th:href="@{/admin/modules}">Modules</a>
+      <a th:href="@{/admin/lecturers}">Lecturers</a><a th:href="@{/admin/semesters}">Semesters</a>
+      <a th:href="@{/admin/reports}">Reports &amp; delivery</a>
+    </div>
+  </nav>
+  <nav class="staff-nav dean-nav" aria-label="Dean workspace" th:if="${session.staffRole == 'DEAN'}">
+    <div class="staff-nav-inner"><a th:href="@{/dean/reports}">Report review</a></div>
+  </nav>
 </header>
 <footer th:fragment="footer" class="site-footer">
   <div class="shell-inner"><span>Group E · Student Feedback System</span><span>SLIIT Faculty of Engineering · EC2493 · E1 &amp; E2</span></div>

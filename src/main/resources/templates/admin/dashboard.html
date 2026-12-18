@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administrator dashboard | Group E</title>
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/css/app.css(v='dashboard-1')}">
+</head>
+<body class="app-body">
+<header th:replace="~{fragments/shell :: topbar}"></header>
+<main class="container admin-dashboard-page">
+  <div class="dashboard-page-heading">
+    <div>
+      <p class="eyebrow">Administrator overview</p>
+      <h1>Feedback management dashboard</h1>
+      <p class="dashboard-intro">A quick view of academic records, sessions, reports, and tasks needing attention.</p>
+    </div>
+    <a class="btn btn-primary" th:href="@{/admin/sessions/new}">Schedule a session <span aria-hidden="true">→</span></a>
+  </div>
+
+  <section class="summary-grid" aria-label="System totals">
+    <a class="summary-card" th:href="@{/admin/modules}"><span class="summary-label">Modules</span><strong th:text="${moduleCount}">0</strong><small>Academic modules</small></a>
+    <a class="summary-card" th:href="@{/admin/lecturers}"><span class="summary-label">Lecturers / LICs</span><strong th:text="${lecturerCount}">0</strong><small>Registered contacts</small></a>
+    <a class="summary-card" th:href="@{/admin/semesters}"><span class="summary-label">Semesters</span><strong th:text="${semesterCount}">0</strong><small>Academic periods</small></a>
+    <a class="summary-card" th:href="@{/admin/questions}"><span class="summary-label">Questions</span><strong th:text="${questionCount}">0</strong><small><span th:text="${activeQuestionCount}">0</span> active for new sessions</small></a>
+    <a class="summary-card" th:href="@{/admin/sessions}"><span class="summary-label">Sessions</span><strong th:text="${sessionCount}">0</strong><small><span th:text="${openSessionCount}">0</span> open · <span th:text="${scheduledSessionCount}">0</span> scheduled</small></a>
+    <a class="summary-card" th:href="@{/admin/reports}"><span class="summary-label">Reports</span><strong th:text="${reportCount}">0</strong><small>Approval and delivery status</small></a>
+  </section>
+
+  <section class="dashboard-section" aria-labelledby="attention-heading">
+    <div class="section-heading-row">
+      <div><p class="eyebrow">Workflow</p><h2 id="attention-heading">Needs attention</h2></div>
+      <a class="text-link" th:href="@{/admin/reports}">Open report status <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="attention-list" th:if="${!#lists.isEmpty(pendingReports) or !#lists.isEmpty(withheldReports) or !#lists.isEmpty(deliveryAlerts)}">
+      <article class="attention-item" th:each="report : ${pendingReports}">
+        <span class="attention-icon review-icon" aria-hidden="true">!</span>
+        <div><strong>Dean review pending</strong><p>Report <span th:text="${report.id}">1</span> is waiting for approval.</p></div>
+        <a th:href="@{/admin/reports}">Report status</a>
+      </article>
+      <article class="attention-item" th:each="item : ${withheldReports}">
+        <span class="attention-icon threshold-icon" aria-hidden="true">i</span>
+        <div><strong>Session below the response minimum</strong><p>Session <span th:text="${item.sessionId}">1</span>: <span th:text="${item.reportReadiness.responseCount}">0</span> of <span th:text="${item.reportReadiness.requiredResponses}">5</span> responses. No PDF was created.</p></div>
+        <a th:href="@{/admin/sessions}">View sessions</a>
+      </article>
+      <article class="attention-item" th:each="report : ${deliveryAlerts}">
+        <span class="attention-icon delivery-icon" aria-hidden="true">!</span>
+        <div><strong>Email delivery needs attention</strong><p>Report <span th:text="${report.id}">1</span> is <span th:text="${report.deliveryStatus}">FAILED</span>.</p></div>
+        <a th:href="@{/admin/reports}">Check delivery</a>
+      </article>
+    </div>
+    <p class="attention-empty" th:if="${#lists.isEmpty(pendingReports) and #lists.isEmpty(withheldReports) and #lists.isEmpty(deliveryAlerts)}">No current alerts. Reports and delivery are up to date.</p>
+  </section>
+
+  <section class="dashboard-section" aria-labelledby="sessions-heading">
+    <div class="section-heading-row">
+      <div><p class="eyebrow">Recent activity</p><h2 id="sessions-heading">Feedback sessions</h2></div>
+      <a class="text-link" th:href="@{/admin/sessions}">All sessions <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="table-responsive dashboard-table-wrap">
+      <table class="table align-middle dashboard-table">
+        <thead><tr><th>Module</th><th>Lecturer</th><th>Semester</th><th>Closes</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr th:if="${#lists.isEmpty(recentSessions)}"><td colspan="6" class="empty-row">No sessions yet. Schedule your first feedback session.</td></tr>
+          <tr th:each="item : ${recentSessions}">
+            <td><strong th:text="${item.moduleCode}">EC2493</strong><small th:text="${item.moduleName}">Object Oriented Programming</small></td>
+            <td th:text="${item.lecturerName}">Lecturer in Charge</td>
+            <td th:text="${item.semester}">Semester</td>
+            <td th:text="${#temporals.format(item.closeAt, 'MMM d, yyyy HH:mm')}">Close date</td>
+            <td><span class="session-status" th:text="${item.status}" th:classappend="${item.status.name() == 'OPEN'} ? ' is-open' : (${item.status.name() == 'SCHEDULED'} ? ' is-scheduled' : ' is-closed')">SCHEDULED</span></td>
+            <td class="action-cell">
+              <a class="btn btn-sm btn-outline-primary" th:href="@{/admin/sessions/{id}(id=${item.id})}">Details</a>
+              <a class="btn btn-sm btn-outline-secondary" th:if="${item.status.name() != 'CLOSED'}" th:href="@{/admin/sessions/{id}/codes(id=${item.id})}">Access codes</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="dashboard-section quick-actions-section" aria-labelledby="actions-heading">
+    <div class="section-heading-row"><div><p class="eyebrow">Quick access</p><h2 id="actions-heading">Manage the system</h2></div></div>
+    <div class="quick-action-grid">
+      <a th:href="@{/admin/questions}"><strong>Question bank</strong><span>Prepare and maintain feedback questions</span><b aria-hidden="true">→</b></a>
+      <a th:href="@{/admin/sessions}"><strong>Feedback sessions</strong><span>Schedule, open, and close sessions</span><b aria-hidden="true">→</b></a>
+      <a th:href="@{/admin/modules}"><strong>Academic records</strong><span>Manage modules, lecturers, and semesters</span><b aria-hidden="true">→</b></a>
+      <a th:href="@{/admin/reports}"><strong>Reports and delivery</strong><span>Review approval, alerts, and email status</span><b aria-hidden="true">→</b></a>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{fragments/shell :: footer}"></footer>
+</body>
+</html>

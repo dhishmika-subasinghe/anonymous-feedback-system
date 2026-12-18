@@ -29,10 +29,10 @@ public class JdbcResponseRepository implements ResponseRepository {
     public void save(Response response) {
         UUID responseId = UUID.randomUUID();
         jdbc.update("INSERT INTO responses(response_id,session_id,submitted_date) VALUES (?,?,?)",
-                responseId, response.getSessionId(), Date.valueOf(response.getSubmittedDate()));
+                responseId.toString(), response.getSessionId(), Date.valueOf(response.getSubmittedDate()));
         for (Answer answer : response.getAnswers()) {
             jdbc.update("INSERT INTO answers(response_id,question_id,answer_text) VALUES (?,?,?)",
-                    responseId, answer.getQuestionId(), answer.getText());
+                    responseId.toString(), answer.getQuestionId(), answer.getText());
         }
     }
 
@@ -40,7 +40,7 @@ public class JdbcResponseRepository implements ResponseRepository {
     public List<Response> findBySessionShuffled(long sessionId) {
         List<Response> responses = jdbc.query("SELECT response_id,session_id,submitted_date FROM responses WHERE session_id=?",
                 (rs, row) -> {
-                    UUID responseId = rs.getObject("response_id", UUID.class);
+                    String responseId = rs.getString("response_id");
                     List<Answer> answers = jdbc.query("SELECT question_id,answer_text FROM answers WHERE response_id=?",
                             (answerRs, answerRow) -> new Answer(answerRs.getLong("question_id"),
                                     answerRs.getString("answer_text")), responseId);

@@ -4,7 +4,7 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Access codes - Admin | Group E</title>
   <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
-  <link rel="stylesheet" th:href="@{/css/app.css(v='campus-6')}">
+  <link rel="stylesheet" th:href="@{/css/app.css(v='dashboard-1')}">
 </head>
 <body class="app-body">
 <header th:replace="~{fragments/shell :: topbar}"></header>
@@ -13,10 +13,18 @@
   <p><strong th:text="${feedbackSession.moduleCode}">EC0000</strong> — <span th:text="${feedbackSession.moduleName}">Module</span></p>
   <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
   <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+  <section class="alert alert-warning" th:if="${feedbackUrlIsLocal}">
+    <h2 class="h6">QR links currently point to this computer</h2>
+    <p class="mb-2">The configured address is <code th:text="${feedbackBaseUrl}">http://localhost:8081</code>. A student's phone cannot use your computer's <code>localhost</code> address, so QR scans from phones will not open this app.</p>
+    <p class="mb-0">Before making student QR codes, set <code>FEEDBACK_BASE_URL</code> to an address students can reach (for example, your deployed app address), restart the app, then generate a fresh batch. QR images already downloaded keep their old address.</p>
+  </section>
+  <section class="alert alert-success" th:unless="${feedbackUrlIsLocal}">
+    QR links are configured to use <code th:text="${feedbackBaseUrl}">https://feedback.example.edu</code>. Check that students can open this address before distributing the codes.
+  </section>
   <p>Unused codes: <strong th:text="${unusedCodeCount}">0</strong></p>
   <section class="card"><div class="card-body">
     <h2 class="h5">Generate and download</h2>
-    <p class="text-secondary">The ZIP contains a CSV with each code and link, plus one QR image per code. Keep the file private and share one code with each student. The system stores only code hashes.</p>
+    <p class="text-secondary">Each QR image contains its own one-use access code and opens the feedback form for this session. The ZIP contains a CSV matching each code to its link, plus one QR image per code. Give each student a different QR privately; do not post the ZIP or a shared QR publicly. The system stores only code hashes.</p>
     <form method="post" th:action="@{/admin/sessions/{id}/codes(id=${feedbackSession.id})}" class="row g-2 align-items-end">
       <div class="col-12 col-sm-6 col-md-4"><label class="form-label" for="count">Number of codes</label><input class="form-control" id="count" type="number" name="count" min="1" th:max="${maxBatchSize}" th:value="${defaultBatchSize}" required></div>
       <div class="col-12 col-sm-6 col-md-4"><button class="btn btn-primary w-100">Download codes and QR images</button></div>

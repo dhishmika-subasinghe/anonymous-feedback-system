@@ -21,6 +21,9 @@ minimum responses, report folder, comment word lists and retry delay). SMTP and 
 staff credentials come from environment variables or a private ignored local file. See
 `application-example.properties`.
 
+The default database is a persistent local H2 database. To use a MySQL 8 server instead,
+see [MySQL setup](docs/mysql-setup.md). Existing H2 records are not copied automatically.
+
 For a local first run, set `FEEDBACK_ADMIN_EMAIL` and `FEEDBACK_ADMIN_PASSWORD` in your
 private environment before starting the app. You can optionally set
 `FEEDBACK_DEAN_EMAIL` and `FEEDBACK_DEAN_PASSWORD` for a Dean account. Passwords are
@@ -44,6 +47,12 @@ mvn spring-boot:run -Dspring-boot.run.arguments=--feedback.demo.seed=true
 ```
 
 This opt-in mode closes the demo session immediately so the analysis creates an example PDF in the configured report folder and queues it for Dean review. It uses only fictional names and the reserved `example.test` email domain. The generated PDF and local database are runtime artifacts; do not commit them. Demo mode creates new records each time it is enabled, so use a fresh local database when you want a clean demonstration.
+
+For a local presentation only, `FEEDBACK_DEMO_LOGIN_HINT=true` displays the configured
+temporary Administrator and Dean sign-in details on the login page when demo mode is on.
+The values still come from environment variables and are never hard-coded in the project.
+Turn this hint off for any public or recorded deployment; the demo login page intentionally
+shows passwords when the hint is enabled.
 
 ## Documents
 See `docs/` and `TASKS.md`.

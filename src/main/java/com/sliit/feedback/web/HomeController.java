@@ -5,7 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
-/** Temporary home page. It shows that the web page and the settings file work. */
+/** Displays the public home page and the configured response threshold. */
 @Controller
 public class HomeController {
 

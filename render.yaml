@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: group-e-feedback
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: mysql
+      - key: FEEDBACK_BASE_URL
+        fromService:
+          type: web
+          name: group-e-feedback
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: FEEDBACK_MYSQL_URL
+        sync: false
+      - key: FEEDBACK_MYSQL_USERNAME
+        sync: false
+      - key: FEEDBACK_MYSQL_PASSWORD
+        sync: false
+      - key: FEEDBACK_ADMIN_EMAIL
+        sync: false
+      - key: FEEDBACK_ADMIN_PASSWORD
+        sync: false
+      - key: FEEDBACK_DEAN_EMAIL
+        sync: false
+      - key: FEEDBACK_DEAN_PASSWORD
+        sync: false

@@ -2,6 +2,7 @@ package com.sliit.feedback.web;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.net.URI;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -75,7 +76,20 @@ public class AdminAccessCodeController {
         model.addAttribute("unusedCodeCount", accessCodes.countUnused(sessionId));
         model.addAttribute("maxBatchSize", maxBatchSize);
         model.addAttribute("defaultBatchSize", defaultBatchSize);
+        model.addAttribute("feedbackBaseUrl", baseUrl);
+        model.addAttribute("feedbackUrlIsLocal", isLocalAddress(baseUrl));
         return "admin/sessions/codes";
+    }
+
+    private boolean isLocalAddress(String url) {
+        try {
+            String host = URI.create(url).getHost();
+            return host == null || host.equalsIgnoreCase("localhost")
+                    || host.equals("127.0.0.1") || host.equals("0.0.0.0")
+                    || host.equals("::1");
+        } catch (IllegalArgumentException exception) {
+            return true;
+        }
     }
 
     /**

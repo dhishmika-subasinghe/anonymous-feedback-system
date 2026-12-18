@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Student Feedback | Group E</title>
   <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
-  <link rel="stylesheet" th:href="@{/css/app.css(v='campus-8')}">
+  <link rel="stylesheet" th:href="@{/css/app.css(v='dashboard-1')}">
 </head>
 <body class="app-body">
 <header th:replace="~{fragments/shell :: topbar}"></header>
@@ -26,7 +26,7 @@
     <article class="dashboard-card admin-dashboard" th:if="${session.staffRole == null or session.staffRole == 'ADMINISTRATOR'}">
       <span class="panel-icon" aria-hidden="true"><svg><use href="/images/ui-icons.svg#people"></use></svg></span>
       <div class="dashboard-copy"><h2>Administrator Dashboard</h2><p>Manage the feedback system, academic data, and reports.</p></div>
-      <a class="dashboard-action" th:href="@{/admin/questions}">Open dashboard <span aria-hidden="true">→</span></a>
+      <a class="dashboard-action" th:href="@{/admin/dashboard}">Open dashboard <span aria-hidden="true">→</span></a>
     </article>
     <article class="dashboard-card dean-dashboard" th:if="${session.staffRole == null or session.staffRole == 'DEAN'}">
       <span class="panel-icon" aria-hidden="true"><svg><use href="/images/ui-icons.svg#shield"></use></svg></span>

@@ -21,7 +21,7 @@ public class DatabaseConnection {
     /**
      * Uses the data source configured in application properties.
      *
-     * @param dataSource configured H2 connection pool
+     * @param dataSource configured JDBC connection pool
      */
     public DatabaseConnection(DataSource dataSource) {
         this.dataSource = dataSource;
