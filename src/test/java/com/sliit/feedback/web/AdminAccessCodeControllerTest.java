@@ -1,7 +1,15 @@
 package com.sliit.feedback.web;
 
-import com.sliit.feedback.service.QuestionService;
-import com.sliit.feedback.service.SessionService;
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.zip.ZipInputStream;
+
+import static org.hamcrest.Matchers.containsString;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -10,21 +18,15 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
-import org.springframework.transaction.annotation.Transactional;
-
-import java.io.ByteArrayInputStream;
-import java.nio.charset.StandardCharsets;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.zip.ZipInputStream;
-
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.sliit.feedback.service.QuestionService;
+import com.sliit.feedback.service.SessionService;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -45,8 +47,11 @@ class AdminAccessCodeControllerTest {
         admin.setAttribute("staffUserId", 1L);
         admin.setAttribute("staffRole", "ADMINISTRATOR");
 
-        mockMvc.perform(get("/admin/sessions/{id}/codes", session.getId()).session(admin))
-                .andExpect(status().isOk()).andExpect(view().name("admin/sessions/codes"));
+                mockMvc.perform(get("/admin/sessions/{id}/codes", session.getId()).session(admin))
+                .andExpect(status().isOk()).andExpect(view().name("admin/sessions/codes"))
+                .andExpect(content().string(containsString(
+                        "action=\"/admin/sessions/" + session.getId() + "/codes\"")))
+                .andExpect(content().string(containsString("ZIPTEST")));
         MvcResult result = mockMvc.perform(post("/admin/sessions/{id}/codes", session.getId())
                         .session(admin).param("count", "2"))
                 .andExpect(status().isOk()).andReturn();

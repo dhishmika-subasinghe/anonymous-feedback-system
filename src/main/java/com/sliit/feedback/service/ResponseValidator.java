@@ -1,19 +1,20 @@
 package com.sliit.feedback.service;
 
-import com.sliit.feedback.domain.question.Question;
-import com.sliit.feedback.domain.response.Answer;
-import com.sliit.feedback.domain.session.FeedbackSession;
-import com.sliit.feedback.domain.session.SessionStatus;
-import com.sliit.feedback.exception.SessionClosedException;
-import com.sliit.feedback.exception.ValidationException;
-import org.springframework.stereotype.Service;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+
+import org.springframework.stereotype.Service;
+
+import com.sliit.feedback.domain.question.Question;
+import com.sliit.feedback.domain.response.Answer;
+import com.sliit.feedback.domain.session.FeedbackSession;
+import com.sliit.feedback.domain.session.SessionStatus;
+import com.sliit.feedback.exception.SessionClosedException;
+import com.sliit.feedback.exception.ValidationException;
 
 /** Checks that a submitted answer map matches a session's selected questions and rules. */
 @Service
@@ -52,7 +53,7 @@ public class ResponseValidator {
             Question question = questions.getById(id);
             String value = values.get(id);
             question.validateAnswer(value);
-            result.add(new Answer(id, value == null ? "" : value));
+            result.add(new Answer(id, value == null ? "" : value.trim()));
         }
         return List.copyOf(result);
     }
