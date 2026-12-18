@@ -1,11 +1,13 @@
 package com.sliit.feedback.web;
 
-import com.sliit.feedback.domain.session.FeedbackSession;
-import com.sliit.feedback.exception.ValidationException;
-import com.sliit.feedback.exception.SessionClosedException;
-import com.sliit.feedback.service.AccessCodeService;
-import com.sliit.feedback.service.QrCodeGenerator;
-import com.sliit.feedback.service.SessionService;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpHeaders;
@@ -20,13 +22,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
-import java.util.List;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipOutputStream;
+import com.sliit.feedback.domain.session.FeedbackSession;
+import com.sliit.feedback.exception.SessionClosedException;
+import com.sliit.feedback.exception.ValidationException;
+import com.sliit.feedback.service.AccessCodeService;
+import com.sliit.feedback.service.QrCodeGenerator;
+import com.sliit.feedback.service.SessionService;
 
 /** Lets an administrator generate a one-time ZIP containing codes and matching QR images. */
 @Controller
@@ -70,7 +71,7 @@ public class AdminAccessCodeController {
     @GetMapping
     public String page(@PathVariable long sessionId, Model model) {
         FeedbackSession session = sessions.getById(sessionId);
-        model.addAttribute("session", session);
+        model.addAttribute("feedbackSession", session);
         model.addAttribute("unusedCodeCount", accessCodes.countUnused(sessionId));
         model.addAttribute("maxBatchSize", maxBatchSize);
         model.addAttribute("defaultBatchSize", defaultBatchSize);

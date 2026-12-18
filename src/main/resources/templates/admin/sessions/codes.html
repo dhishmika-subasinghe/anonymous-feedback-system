@@ -10,18 +10,18 @@
 <header th:replace="~{fragments/shell :: topbar}"></header>
 <main class="container py-4">
   <h1 class="h3">Student access codes</h1>
-  <p><strong th:text="${session.moduleCode}">EC0000</strong> — <span th:text="${session.moduleName}">Module</span></p>
+  <p><strong th:text="${feedbackSession.moduleCode}">EC0000</strong> — <span th:text="${feedbackSession.moduleName}">Module</span></p>
   <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
   <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
   <p>Unused codes: <strong th:text="${unusedCodeCount}">0</strong></p>
   <section class="card"><div class="card-body">
     <h2 class="h5">Generate and download</h2>
     <p class="text-secondary">The ZIP contains a CSV with each code and link, plus one QR image per code. Keep the file private and share one code with each student. The system stores only code hashes.</p>
-    <form method="post" th:action="@{/admin/sessions/{id}/codes(id=${session.id})}" class="row g-2 align-items-end">
+    <form method="post" th:action="@{/admin/sessions/{id}/codes(id=${feedbackSession.id})}" class="row g-2 align-items-end">
       <div class="col-12 col-sm-6 col-md-4"><label class="form-label" for="count">Number of codes</label><input class="form-control" id="count" type="number" name="count" min="1" th:max="${maxBatchSize}" th:value="${defaultBatchSize}" required></div>
       <div class="col-12 col-sm-6 col-md-4"><button class="btn btn-primary w-100">Download codes and QR images</button></div>
     </form>
   </div></section>
-  <p class="mt-3"><a th:href="@{/admin/sessions/{id}(id=${session.id})}">Back to session details</a></p>
+  <p class="mt-3"><a th:href="@{/admin/sessions/{id}(id=${feedbackSession.id})}">Back to session details</a></p>
 </main><footer th:replace="~{fragments/shell :: footer}"></footer>
 </body></html>

@@ -1,5 +1,15 @@
 package com.sliit.feedback.service;
 
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.junit.jupiter.api.Test;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
 import com.sliit.feedback.domain.question.MultipleChoiceQuestion;
 import com.sliit.feedback.domain.question.Question;
 import com.sliit.feedback.domain.question.RatingQuestion;
@@ -7,16 +17,6 @@ import com.sliit.feedback.domain.question.TextQuestion;
 import com.sliit.feedback.domain.session.FeedbackSession;
 import com.sliit.feedback.exception.SessionClosedException;
 import com.sliit.feedback.exception.ValidationException;
-import org.junit.jupiter.api.Test;
-
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Map;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 class ResponseValidatorTest {
 
@@ -61,5 +61,16 @@ class ResponseValidatorTest {
         session.assignQuestions(ids);
         session.open();
         return session;
+    }
+
+        @Test
+    void storesTrimmedAnswers() {
+        QuestionService questions = mock(QuestionService.class);
+        Question rating = new RatingQuestion("Rate the module", true); rating.setId(1);
+        when(questions.getById(1)).thenReturn(rating);
+
+        var result = new ResponseValidator(questions).validate(openSession(List.of(1L)), Map.of(1L, " 5 "));
+
+        assertEquals("5", result.get(0).getText());
     }
 }
