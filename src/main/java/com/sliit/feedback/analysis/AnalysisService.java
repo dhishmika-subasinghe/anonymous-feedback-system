@@ -82,8 +82,8 @@ public class AnalysisService implements SessionClosedListener {
         for (Long questionId : session.getQuestionIds()) answersByQuestion.put(questionId, new ArrayList<>());
         for (Response response : anonymousResponses) {
             for (Answer answer : response.getAnswers()) {
-                List<String> values = answersByQuestion.get(answer.getQuestionId());
-                if (values != null && !answer.getText().isBlank()) values.add(answer.getText());
+                List<String> values = answersByQuestion.get(Long.valueOf(answer.getQuestionId()));
+                if (values != null && !answer.getAnswerValue().isBlank()) values.add(answer.getAnswerValue());
             }
         }
 

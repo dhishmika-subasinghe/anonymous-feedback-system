@@ -38,7 +38,7 @@ class AnalysisServiceTest {
         question.setId(7);
         question.setSection("MODULE");
         when(questionRepository.findById(7L)).thenReturn(question);
-        Response response = new Response(3, LocalDate.now(), List.of(new Answer(7, "5"), new Answer(7 + 1, "unused")));
+        Response response = new Response(3, LocalDate.now(), List.of(new Answer("7", "5"), new Answer("8", "unused")));
         when(responseRepository.countBySessionId(3)).thenReturn(1L);
         when(responseRepository.findBySessionShuffled(3)).thenReturn(List.of(response));
 

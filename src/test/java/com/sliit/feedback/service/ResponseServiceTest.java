@@ -25,7 +25,7 @@ class ResponseServiceTest {
                 "flow@example.test", "Flow semester", LocalDateTime.now().minusMinutes(1),
                 LocalDateTime.now().plusMinutes(5), 30, 5);
         when(sessions.getById(9)).thenReturn(session);
-        when(validator.validate(session, Map.of(1L, "5"))).thenReturn(List.of(new Answer(1, "5")));
+        when(validator.validate(session, Map.of(1L, "5"))).thenReturn(List.of(new Answer("1", "5")));
         ResponseService service = new ResponseService(sessions, validator, accessCodes, responses);
 
         service.submit(9, "synthetic-code", Map.of(1L, "5"));
@@ -35,6 +35,6 @@ class ResponseServiceTest {
         order.verify(accessCodes).verifyAndConsume("synthetic-code", 9);
         order.verify(responses).save(org.mockito.ArgumentMatchers.argThat(response ->
                 response.getSessionId() == 9 && response.getSubmittedDate() != null
-                        && response.getAnswers().get(0).getText().equals("5")));
+                        && response.getAnswers().get(0).getAnswerValue().equals("5")));
     }
 }

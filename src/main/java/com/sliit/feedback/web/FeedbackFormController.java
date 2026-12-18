@@ -18,6 +18,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.time.LocalDateTime;
@@ -29,6 +30,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** Public student pages for opening and submitting one anonymous feedback form. */
+@RequestMapping("/feedback/{sessionId}")
 @Controller
 public class FeedbackFormController {
     private static final Pattern ANSWER_FIELD = Pattern.compile("^answers\\[(\\d+)]$");
@@ -57,7 +59,7 @@ public class FeedbackFormController {
      * @param model values displayed by the form or unavailable page
      * @return the feedback form or an unavailable page
      */
-    @GetMapping("/feedback/{sessionId}")
+    @GetMapping
     public String form(@PathVariable long sessionId, @RequestParam(required = false) String code, Model model) {
         try {
             FeedbackSession session = sessions.getById(sessionId);
@@ -80,7 +82,7 @@ public class FeedbackFormController {
      * @param model values used to redisplay the form after validation errors
      * @return the confirmation page, feedback form, or unavailable page
      */
-    @PostMapping("/feedback/{sessionId}")
+    @PostMapping
     public String submit(@PathVariable long sessionId, @RequestParam(required = false) String code,
                          @RequestParam Map<String, String> formFields, Model model) {
         try {

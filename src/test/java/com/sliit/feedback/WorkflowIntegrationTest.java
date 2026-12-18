@@ -7,7 +7,6 @@ import com.sliit.feedback.domain.report.Report;
 import com.sliit.feedback.domain.report.ReportStatus;
 import com.sliit.feedback.domain.session.FeedbackSession;
 import com.sliit.feedback.domain.session.SessionStatus;
-import com.sliit.feedback.repository.QuestionRepository;
 import com.sliit.feedback.repository.ReportRepository;
 import com.sliit.feedback.repository.ResponseRepository;
 import com.sliit.feedback.service.QuestionService;
@@ -63,7 +62,7 @@ class WorkflowIntegrationTest {
                 now.minusMinutes(1), closeAt, 20, 5, List.of(question.getId()));
 
         for (int index = 0; index < 6; index++) {
-            responses.save(new Response(session.getId(), LocalDate.now(), List.of(new Answer(question.getId(), "5"))));
+            responses.save(new Response(session.getId(), LocalDate.now(), List.of(new Answer(String.valueOf(question.getId()), "5"))));
         }
         scheduler.updateStatuses(closeAt.plusSeconds(1));
 

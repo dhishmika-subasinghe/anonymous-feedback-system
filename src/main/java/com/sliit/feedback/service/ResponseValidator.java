@@ -53,7 +53,7 @@ public class ResponseValidator {
             Question question = questions.getById(id);
             String value = values.get(id);
             question.validateAnswer(value);
-            result.add(new Answer(id, value == null ? "" : value.trim()));
+            result.add(new Answer(String.valueOf(id), value == null ? "" : value.trim()));
         }
         return List.copyOf(result);
     }

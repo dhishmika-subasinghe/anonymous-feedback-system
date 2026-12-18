@@ -1,0 +1,87 @@
+{"properties": [
+  {
+    "name": "feedback.mail.from",
+    "type": "java.lang.String",
+    "description": "A description for 'feedback.mail.from'"
+  },
+  {
+    "name": "feedback.mail.retry.max-attempts",
+    "type": "java.lang.String",
+    "description": "A description for 'feedback.mail.retry.max-attempts'"
+  },
+  {
+    "name": "feedback.mail.retry.delay-ms",
+    "type": "java.lang.String",
+    "description": "A description for 'feedback.mail.retry.delay-ms'"
+  },
+  {
+    "name": "feedback.min-responses",
+    "type": "java.lang.String",
+    "description": "A description for 'feedback.min-responses'"
+  },
+  {
+    "name": "feedback.report-dir",
+    "type": "java.lang.String",
+    "description": "A description for 'feedback.report-dir'"
+  },
+  {
+    "name": "feedback.auth.pbkdf2-iterations",
+    "type": "java.lang.String",
+    "description": "A description for 'feedback.auth.pbkdf2-iterations'"
+  },
+  {
+    "name": "feedback.access-codes.max-batch",
+    "type": "java.lang.String",
+    "description": "A description for 'feedback.access-codes.max-batch'"
+  },
+  {
+    "name": "feedback.access-codes.default-batch",
+    "type": "java.lang.String",
+    "description": "A description for 'feedback.access-codes.default-batch'"
+  },
+  {
+    "name": "feedback.base-url",
+    "type": "java.lang.String",
+    "description": "A description for 'feedback.base-url'"
+  },
+  {
+    "name": "feedback.analysis.positive-words",
+    "type": "java.lang.String",
+    "description": "A description for 'feedback.analysis.positive-words'"
+  },
+  {
+    "name": "feedback.analysis.negative-words",
+    "type": "java.lang.String",
+    "description": "A description for 'feedback.analysis.negative-words'"
+  },
+  {
+    "name": "feedback.bootstrap.admin-name",
+    "type": "java.lang.String",
+    "description": "A description for 'feedback.bootstrap.admin-name'"
+  },
+  {
+    "name": "feedback.bootstrap.admin-email",
+    "type": "java.lang.String",
+    "description": "A description for 'feedback.bootstrap.admin-email'"
+  },
+  {
+    "name": "feedback.bootstrap.admin-password",
+    "type": "java.lang.String",
+    "description": "A description for 'feedback.bootstrap.admin-password'"
+  },
+  {
+    "name": "feedback.bootstrap.dean-email",
+    "type": "java.lang.String",
+    "description": "A description for 'feedback.bootstrap.dean-email'"
+  },
+  {
+    "name": "feedback.bootstrap.dean-name",
+    "type": "java.lang.String",
+    "description": "A description for 'feedback.bootstrap.dean-name'"
+  },
+  {
+    "name": "feedback.bootstrap.dean-password",
+    "type": "java.lang.String",
+    "description": "A description for 'feedback.bootstrap.dean-password'"
+  }
+]}

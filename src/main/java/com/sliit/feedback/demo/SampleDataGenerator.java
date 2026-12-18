@@ -78,9 +78,9 @@ public class SampleDataGenerator implements ApplicationRunner {
         for (int index = 0; index < SAMPLE_COUNT; index++) {
             String commentText = index % 4 == 0 ? syntheticComments.get(index / 4) : "";
             List<Answer> answers = List.of(
-                    new Answer(lecturerRating.getId(), Integer.toString(3 + (index % 3))),
-                    new Answer(moduleRating.getId(), Integer.toString(3 + ((index + 1) % 3))),
-                    new Answer(comment.getId(), commentText));
+                    new Answer(String.valueOf(lecturerRating.getId()), Integer.toString(3 + (index % 3))),
+                    new Answer(String.valueOf(moduleRating.getId()), Integer.toString(3 + ((index + 1) % 3))),
+                    new Answer(String.valueOf(comment.getId()), commentText));
             responses.save(new Response(session.getId(), LocalDate.now(), answers));
         }
 
