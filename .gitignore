@@ -5,6 +5,7 @@ data/
 *.trace.db
 /reports/
 application-local.properties
+.local-tidb-settings.xml
 .idea/
 *.iml
 .vscode/

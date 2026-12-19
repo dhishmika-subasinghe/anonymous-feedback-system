@@ -15,6 +15,8 @@ mvn spring-boot:run
 ```
 Open http://localhost:8081
 
+On Windows, use [`run-tidb.bat`](run-tidb.bat) to start the app against the team's TiDB database. The first run asks for TiDB and staff credentials; passwords are stored encrypted for the current Windows account. See [Windows TiDB quick start](docs/quick-start-windows.md).
+
 ## Configuration
 Business settings live in `src/main/resources/application.properties` (database path,
 minimum responses, report folder, comment word lists and retry delay). SMTP and first-run
