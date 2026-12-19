@@ -50,11 +50,20 @@ class AdminAccessCodeControllerTest {
                 mockMvc.perform(get("/admin/sessions/{id}/codes", session.getId()).session(admin))
                 .andExpect(status().isOk()).andExpect(view().name("admin/sessions/codes"))
                 .andExpect(content().string(containsString(
-                        "action=\"/admin/sessions/" + session.getId() + "/codes\"")))
+                        "action=\"/admin/sessions/" + session.getId() + "/codes/preview\"")))
                 .andExpect(content().string(containsString("ZIPTEST")));
-        MvcResult result = mockMvc.perform(post("/admin/sessions/{id}/codes", session.getId())
+        mockMvc.perform(post("/admin/sessions/{id}/codes/preview", session.getId())
                         .session(admin).param("count", "2"))
-                .andExpect(status().isOk()).andReturn();
+                .andExpect(status().isOk())
+                .andExpect(view().name("admin/sessions/codes"))
+                .andExpect(content().string(containsString("QR codes generated")))
+                .andExpect(content().string(containsString("data:image/png;base64,")))
+                .andExpect(content().string(containsString("/admin/sessions/" + session.getId() + "/codes/download")));
+        MvcResult result = mockMvc.perform(get("/admin/sessions/{id}/codes/download", session.getId())
+                        .session(admin))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType("application/zip"))
+                .andReturn();
 
         List<String> entries = new ArrayList<>();
         String csv = "";

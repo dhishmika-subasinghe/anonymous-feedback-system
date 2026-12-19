@@ -49,7 +49,7 @@ mvn spring-boot:run -Dspring-boot.run.arguments=--feedback.demo.seed=true
 This opt-in mode closes the demo session immediately so the analysis creates an example PDF in the configured report folder and queues it for Dean review. It uses only fictional names and the reserved `example.test` email domain. The generated PDF and local database are runtime artifacts; do not commit them. Demo mode creates new records each time it is enabled, so use a fresh local database when you want a clean demonstration.
 
 For a local presentation only, `FEEDBACK_DEMO_LOGIN_HINT=true` displays the configured
-temporary Administrator and Dean sign-in details on the login page when demo mode is on.
+temporary Administrator and Dean sign-in details on the login page.
 The values still come from environment variables and are never hard-coded in the project.
 Turn this hint off for any public or recorded deployment; the demo login page intentionally
 shows passwords when the hint is enabled.

@@ -18,7 +18,6 @@ import org.springframework.ui.Model;
 @Controller
 public class LoginController {
     private final AuthService authService;
-    private final boolean demoSeedEnabled;
     private final boolean showDemoLoginHint;
     private final String adminEmail;
     private final String adminPassword;
@@ -29,14 +28,12 @@ public class LoginController {
      * @param authService service that verifies staff credentials
      */
     public LoginController(AuthService authService,
-            @Value("${feedback.demo.seed:false}") boolean demoSeedEnabled,
             @Value("${feedback.demo.login-hint:false}") boolean showDemoLoginHint,
             @Value("${feedback.bootstrap.admin-email:}") String adminEmail,
             @Value("${feedback.bootstrap.admin-password:}") String adminPassword,
             @Value("${feedback.bootstrap.dean-email:}") String deanEmail,
             @Value("${feedback.bootstrap.dean-password:}") String deanPassword) {
         this.authService = authService;
-        this.demoSeedEnabled = demoSeedEnabled;
         this.showDemoLoginHint = showDemoLoginHint;
         this.adminEmail = adminEmail;
         this.adminPassword = adminPassword;
@@ -49,8 +46,8 @@ public class LoginController {
      */
     @GetMapping("/login")
     public String loginPage(Model model) {
-        // Only a disposable, explicitly enabled demo may reveal its temporary sign-in details.
-        if (demoSeedEnabled && showDemoLoginHint
+        // Only an explicitly enabled local hint may reveal environment-backed credentials.
+        if (showDemoLoginHint
                 && !adminEmail.isBlank() && !adminPassword.isBlank()
                 && !deanEmail.isBlank() && !deanPassword.isBlank()) {
             model.addAttribute("demoAdminEmail", adminEmail);

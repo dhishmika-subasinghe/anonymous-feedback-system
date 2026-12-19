@@ -46,16 +46,40 @@ body.app-body {
 .site-brand strong, .site-brand small { display: block; line-height: 1.3; }
 .site-brand strong { font-size: 1.04rem; letter-spacing: -.025em; }
 .site-brand small { font-size: .75rem; color: var(--muted); margin-top: 2px; }
-.header-actions { display: flex; align-items: center; gap: 17px; }
+.header-actions { display: flex; align-items: center; gap: 9px; }
 .header-actions form { margin: 0; }
-.header-home { font-size: .9rem; font-weight: 600; text-decoration: none; }
+.header-actions .header-control, .header-actions .header-home,
+.header-actions .role-pill, .header-actions form .btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 40px;
+  padding: 0 14px; border: 1px solid var(--line); border-radius: 7px;
+  font-size: .84rem; font-weight: 650; line-height: 1; white-space: nowrap;
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.header-actions .header-home {
+  color: var(--ink) !important; background: rgba(255,255,255,.8); text-decoration: none;
+}
+.header-actions .header-home:hover, .header-actions .header-home:focus-visible {
+  color: var(--primary-dark) !important; border-color: #e3a3a6; background: #fff4f4;
+}
+.header-actions .role-pill {
+  color: #343841; background: #f3f4f6; border-color: #e1e3e8; font-size: .72rem;
+  letter-spacing: .025em;
+}
+.header-actions .btn.header-control, .header-actions form .btn { min-height: 40px; padding: 0 14px; }
+.header-actions .btn-outline-primary {
+  --bs-btn-color: var(--primary-dark); --bs-btn-border-color: #dca3a6;
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--primary);
+  --bs-btn-hover-border-color: var(--primary);
+  --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--primary-dark);
+  --bs-btn-active-border-color: var(--primary-dark);
+}
 .role-pill, .group-badge {
   display: inline-flex; align-items: center; gap: 8px;
   color: var(--ink); background: #f5f5f5; border: 1px solid var(--line);
   border-radius: 3px; font-weight: 650;
 }
 .role-pill { padding: 5px 10px; font-size: .72rem; }
-.app-body .btn { border-radius: 4px; font-weight: 600; padding: .55rem .9rem; }
+.app-body .btn { border-radius: 5px; font-weight: 600; padding: .55rem .9rem; transition: color .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
 .app-body .btn-sm { border-radius: 3px; padding: .32rem .65rem; }
 .app-body .btn-primary {
   --bs-btn-bg: var(--primary); --bs-btn-border-color: var(--primary);
@@ -67,6 +91,7 @@ body.app-body {
   --bs-btn-hover-bg: var(--ink); --bs-btn-hover-border-color: var(--ink);
 }
 .app-body a.btn { color: var(--bs-btn-color); }
+.app-body a.btn:hover, .app-body a.btn:focus-visible { color: var(--bs-btn-hover-color, var(--bs-btn-color)); }
 .app-body a.btn-primary { color: #fff; }
 .app-body main.container, .home-page {
   width: min(1120px, calc(100% - 48px)); max-width: none; margin: 0 auto;
@@ -158,9 +183,16 @@ body.app-body {
 .app-body .form-control:focus, .app-body .form-select:focus { border-color: var(--primary); box-shadow: 0 0 0 .18rem #d4262e24; }
 .app-body .form-label { font-weight: 600; font-size: .92rem; }
 .auth-page .form-control { min-height: 44px; }
+.login-tip {
+  display: grid; gap: 4px; padding: 12px 14px; border: 1px solid #e4dff0;
+  border-left: 3px solid var(--primary); border-radius: 5px; background: #faf9ff;
+  color: var(--ink); font-size: .82rem; overflow-wrap: anywhere;
+}
+.login-tip strong { color: var(--primary-dark); font-size: .84rem; }
+.login-tip code { color: #353348; }
 .app-body .nav { gap: 5px; flex-wrap: wrap; }
-.app-body .nav-link { border-radius: 3px; background: #fff; border: 1px solid var(--line); color: var(--ink); font-weight: 600; }
-.app-body .nav-link:hover { border-color: var(--primary); color: var(--primary); }
+.app-body .nav-link { border-radius: 5px; background: #fff; border: 1px solid var(--line); color: var(--ink); font-weight: 600; transition: color .16s ease, background-color .16s ease, border-color .16s ease; }
+.app-body .nav-link:hover, .app-body .nav-link:focus-visible { border-color: #e3a3a6; background: #fff4f4; color: var(--primary-dark) !important; }
 .app-body .alert { border-radius: 4px; }
 .app-body .text-muted, .app-body .text-secondary { color: var(--muted) !important; }
 .app-body .table-responsive { margin-bottom: 16px; }
@@ -196,6 +228,7 @@ body.app-body {
   .site-brand { gap: 7px; }
   .brand-mark { width: 34px; height: 34px; }
   .header-actions .btn { font-size: .8rem; padding: .45rem .6rem; }
+  .header-actions .btn.header-control, .header-actions form .btn, .header-actions .header-home { min-height: 36px; padding: 0 10px; }
   .hero-copy h1 { font-size: 1.6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -210,8 +243,9 @@ body.app-body {
 .staff-nav-inner a {
   flex: 0 0 auto; padding: 7px 10px; border-radius: 4px; color: var(--muted) !important;
   text-decoration: none; font-size: .82rem; font-weight: 650; white-space: nowrap;
+  transition: color .16s ease, background-color .16s ease, box-shadow .16s ease;
 }
-.staff-nav-inner a:hover, .staff-nav-inner a:focus-visible { color: var(--primary-dark) !important; background: #fff; }
+.staff-nav-inner a:hover, .staff-nav-inner a:focus-visible { color: var(--primary-dark) !important; background: #fff2f2; box-shadow: inset 0 -2px 0 var(--primary); }
 .dean-nav .staff-nav-inner a { color: var(--primary-dark) !important; }
 .admin-dashboard-page { padding-top: 30px !important; }
 .dashboard-page-heading, .section-heading-row { display: flex; justify-content: space-between; align-items: end; gap: 18px; }

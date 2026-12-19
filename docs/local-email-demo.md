@@ -23,6 +23,7 @@ $env:FEEDBACK_ADMIN_EMAIL = 'demo.admin@example.test'
 $env:FEEDBACK_DEAN_EMAIL = 'demo.dean@example.test'
 $env:FEEDBACK_ADMIN_PASSWORD = Read-Host 'Choose a temporary demo password'
 $env:FEEDBACK_DEAN_PASSWORD = $env:FEEDBACK_ADMIN_PASSWORD
+$env:FEEDBACK_DEMO_LOGIN_HINT = 'true'
 $env:FEEDBACK_REPORT_DIR = "$env:TEMP\feedback-demo-reports"
 $env:SPRING_MAIL_HOST = '127.0.0.1'
 $env:SPRING_MAIL_PORT = '1025'

@@ -4,32 +4,79 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Access codes - Admin | Group E</title>
   <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
-  <link rel="stylesheet" th:href="@{/css/app.css(v='dashboard-1')}">
+  <link rel="stylesheet" th:href="@{/css/app.css(v='dashboard-3')}">
 </head>
 <body class="app-body">
 <header th:replace="~{fragments/shell :: topbar}"></header>
-<main class="container py-4">
-  <h1 class="h3">Student access codes</h1>
-  <p><strong th:text="${feedbackSession.moduleCode}">EC0000</strong> — <span th:text="${feedbackSession.moduleName}">Module</span></p>
+<main class="container py-4 qr-page">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+    <div>
+      <p class="text-uppercase small fw-semibold text-secondary mb-1">Session access</p>
+      <h1 class="h3 mb-1">Student QR codes</h1>
+      <p class="mb-0"><strong th:text="${feedbackSession.moduleCode}">EC0000</strong> — <span th:text="${feedbackSession.moduleName}">Module</span></p>
+    </div>
+    <span class="badge text-bg-light border" th:text="${feedbackSession.status}">OPEN</span>
+  </div>
   <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
   <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
-  <section class="alert alert-warning" th:if="${feedbackUrlIsLocal}">
-    <h2 class="h6">QR links currently point to this computer</h2>
-    <p class="mb-2">The configured address is <code th:text="${feedbackBaseUrl}">http://localhost:8081</code>. A student's phone cannot use your computer's <code>localhost</code> address, so QR scans from phones will not open this app.</p>
-    <p class="mb-0">Before making student QR codes, set <code>FEEDBACK_BASE_URL</code> to an address students can reach (for example, your deployed app address), restart the app, then generate a fresh batch. QR images already downloaded keep their old address.</p>
+  <section class="alert alert-info py-2" th:if="${feedbackUrlIsLocal}">
+    <span class="fw-semibold">Laptop demo:</span> QR links use <code th:text="${feedbackBaseUrl}">http://localhost:8081</code>. They open on this computer; a phone needs an address it can reach.
   </section>
-  <section class="alert alert-success" th:unless="${feedbackUrlIsLocal}">
-    QR links are configured to use <code th:text="${feedbackBaseUrl}">https://feedback.example.edu</code>. Check that students can open this address before distributing the codes.
+  <section class="alert alert-success py-2" th:unless="${feedbackUrlIsLocal}">
+    QR links use <code th:text="${feedbackBaseUrl}">https://feedback.example.edu</code>. Open one on a phone before sharing the batch.
   </section>
-  <p>Unused codes: <strong th:text="${unusedCodeCount}">0</strong></p>
-  <section class="card"><div class="card-body">
-    <h2 class="h5">Generate and download</h2>
-    <p class="text-secondary">Each QR image contains its own one-use access code and opens the feedback form for this session. The ZIP contains a CSV matching each code to its link, plus one QR image per code. Give each student a different QR privately; do not post the ZIP or a shared QR publicly. The system stores only code hashes.</p>
-    <form method="post" th:action="@{/admin/sessions/{id}/codes(id=${feedbackSession.id})}" class="row g-2 align-items-end">
-      <div class="col-12 col-sm-6 col-md-4"><label class="form-label" for="count">Number of codes</label><input class="form-control" id="count" type="number" name="count" min="1" th:max="${maxBatchSize}" th:value="${defaultBatchSize}" required></div>
-      <div class="col-12 col-sm-6 col-md-4"><button class="btn btn-primary w-100">Download codes and QR images</button></div>
+  <div class="qr-summary d-flex flex-wrap gap-3 align-items-center mb-3">
+    <span><span class="text-secondary">Unused codes</span> <strong th:text="${unusedCodeCount}">0</strong></span>
+    <span class="small text-secondary">Each student needs a different, one-use QR code.</span>
+  </div>
+
+  <section class="card qr-generate-card mb-4"><div class="card-body p-4">
+    <h2 class="h5">Make a QR batch</h2>
+    <p class="text-secondary">Generate codes and preview their QR images here. Download the matching ZIP when you are ready to save or print them.</p>
+    <form method="post" th:action="@{/admin/sessions/{id}/codes/preview(id=${feedbackSession.id})}" class="row g-3 align-items-end">
+      <div class="col-12 col-sm-5 col-md-3"><label class="form-label" for="count">Number of QR codes</label><input class="form-control" id="count" type="number" name="count" min="1" th:max="${previewBatchSize}" th:value="${defaultBatchSize}" required><div class="form-text">Up to <span th:text="${previewBatchSize}">60</span> per on-page batch.</div></div>
+      <div class="col-12 col-sm-7 col-md-5"><button class="btn btn-primary w-100">Generate QR codes and show here</button></div>
     </form>
   </div></section>
+
+  <section class="qr-results mb-4" th:if="${generatedQrs != null}">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+      <div><p class="text-uppercase small fw-semibold text-secondary mb-1">Ready to use</p><h2 class="h4 mb-0"><span th:text="${generatedQrCount}">0</span> QR codes generated</h2></div>
+      <div class="d-flex flex-wrap gap-2 no-print">
+        <button class="btn btn-outline-primary" type="button" onclick="window.print()">Print QR codes</button>
+        <a class="btn btn-primary" th:href="@{/admin/sessions/{id}/codes/download(id=${feedbackSession.id})}">Download batch ZIP</a>
+      </div>
+    </div>
+    <p class="small text-secondary no-print">Each QR is for one student. Share each code privately; don’t post the full batch publicly.</p>
+    <div class="qr-grid">
+      <article class="qr-card" th:each="qr, iter : ${generatedQrs}">
+        <div class="qr-card-label"><span>STUDENT ACCESS</span><strong th:text="${'#' + (iter.index + 1)}">#1</strong></div>
+        <img class="qr-image" th:src="|data:image/png;base64,${qr.imageBase64}|" th:alt="|QR code ${iter.index + 1}|">
+        <div class="qr-card-footer"><strong>Scan to give feedback</strong><span>Anonymous • one use</span></div>
+      </article>
+    </div>
+  </section>
+
   <p class="mt-3"><a th:href="@{/admin/sessions/{id}(id=${feedbackSession.id})}">Back to session details</a></p>
 </main><footer th:replace="~{fragments/shell :: footer}"></footer>
+<style>
+  .qr-page { padding-bottom: 3rem !important; }
+  .qr-summary { padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 5px; background: rgba(255,255,255,.75); }
+  .qr-generate-card { border-color: rgba(212,38,46,.24); box-shadow: 0 12px 30px rgba(23,23,23,.045); }
+  .qr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+  .qr-card { display: flex; flex-direction: column; align-items: center; padding: 14px; border: 1px solid var(--line); border-radius: 7px; background: #fff; box-shadow: 0 8px 24px rgba(23,23,23,.045); break-inside: avoid; }
+  .qr-card-label, .qr-card-footer { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .qr-card-label { color: var(--muted); font-size: .68rem; letter-spacing: .08em; }
+  .qr-card-label strong { color: var(--primary-dark); font-size: .8rem; letter-spacing: 0; }
+  .qr-image { display: block; width: 160px; height: 160px; margin: 10px auto; image-rendering: pixelated; }
+  .qr-card-footer { flex-direction: column; text-align: center; font-size: .82rem; }
+  .qr-card-footer span { color: var(--muted); font-size: .72rem; }
+  @media print {
+    body.app-body { background: #fff !important; }
+    .site-header, footer, .no-print, .qr-generate-card, .qr-summary, .alert, main > p:last-child { display: none !important; }
+    .qr-page { width: 100% !important; padding: 0 !important; }
+    .qr-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .qr-card { box-shadow: none; border-color: #aaa; }
+  }
+</style>
 </body></html>

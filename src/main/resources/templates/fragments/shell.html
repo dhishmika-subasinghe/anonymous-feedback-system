@@ -10,11 +10,11 @@
       <span><strong>Group E</strong><small>Student Feedback · SLIIT</small></span>
     </a>
     <nav class="header-actions" aria-label="Account navigation">
-      <a class="header-home" th:href="@{/}">Home</a>
-      <span class="role-pill" th:if="${session.staffRole != null}" th:text="${session.staffRole}"></span>
+      <a class="header-home header-control" th:href="@{/}">Home</a>
+      <span class="role-pill header-control" th:if="${session.staffRole != null}" th:text="${session.staffRole}"></span>
       <a class="btn btn-primary" th:if="${session.staffRole == null}" th:href="@{/login}">Staff sign in <span aria-hidden="true">→</span></a>
       <form th:if="${session.staffRole != null}" method="post" th:action="@{/logout}">
-        <button class="btn btn-outline-primary" type="submit">Sign out</button>
+        <button class="btn btn-outline-primary header-control" type="submit">Sign out</button>
       </form>
     </nav>
   </div>
