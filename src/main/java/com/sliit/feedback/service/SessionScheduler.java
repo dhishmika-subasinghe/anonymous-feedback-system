@@ -12,7 +12,11 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * Opens and closes sessions at the right time (FR7), closes a session
@@ -26,6 +30,10 @@ public class SessionScheduler {
 
     private final SessionRepository repository;
     private final List<SessionClosedListener> listeners = new ArrayList<>();
+    // A listener is marked complete only after it returns successfully. Closed
+    // sessions are revisited on every scheduler pass, which also recovers work
+    // after an application restart because this set is intentionally in memory.
+    private final Map<Long, Set<SessionClosedListener>> completedNotifications = new java.util.HashMap<>();
 
     /**
      * Creates the scheduler with the repository containing the sessions to check.
@@ -70,6 +78,8 @@ public class SessionScheduler {
             // time to close?
             if (session.getStatus() == SessionStatus.OPEN && !now.isBefore(session.getCloseAt())) {
                 closeAndNotify(session);
+            } else if (session.getStatus() == SessionStatus.CLOSED) {
+                notifyListeners(session);
             }
         }
     }
@@ -98,13 +108,21 @@ public class SessionScheduler {
         repository.save(session);
         log.info("Session " + session.getId() + " (" + session.getModuleCode() + ") closed");
 
-        // tell every listener
+        notifyListeners(session);
+    }
+
+    private void notifyListeners(FeedbackSession session) {
+        Set<SessionClosedListener> completed = completedNotifications.computeIfAbsent(
+                session.getId(), ignored -> Collections.newSetFromMap(new IdentityHashMap<>()));
         for (SessionClosedListener listener : listeners) {
+            if (completed.contains(listener)) continue;
             try {
                 listener.onSessionClosed(session);
+                completed.add(listener);
             } catch (RuntimeException e) {
-                // one broken listener must not stop the others
-                log.error("A listener failed for session " + session.getId() + ": " + e.getMessage());
+                // Keep it pending so the next scheduled pass can retry it.
+                log.error("A listener failed for session {} and will be retried: {}",
+                        session.getId(), e.getMessage());
             }
         }
     }

@@ -38,6 +38,18 @@ class SessionSchedulerTest {
         }
     }
 
+    private static class RecoveringListener implements SessionClosedListener {
+        int attempts = 0;
+        int successes = 0;
+
+        @Override
+        public void onSessionClosed(FeedbackSession session) {
+            attempts++;
+            if (attempts == 1) throw new IllegalStateException("temporary failure");
+            successes++;
+        }
+    }
+
     private InMemorySessionRepository repository;
     private SessionScheduler scheduler;
     private CountingListener counter;
@@ -130,6 +142,34 @@ class SessionSchedulerTest {
 
         assertEquals(1, counter.count);   // the listener before the broken one
         assertEquals(1, second.count);    // the listener after the broken one
+        assertEquals(SessionStatus.CLOSED, currentStatus());
+    }
+
+    @Test
+    void retriesFailedListenerAndDoesNotRepeatSuccessfulNotifications() {
+        RecoveringListener recovering = new RecoveringListener();
+        scheduler.addListener(recovering);
+
+        scheduler.updateStatuses(OPEN);
+        scheduler.updateStatuses(CLOSE); // first listener attempt fails
+        scheduler.updateStatuses(CLOSE.plusMinutes(1)); // closed session retries
+        scheduler.updateStatuses(CLOSE.plusMinutes(2)); // successful listener is not repeated
+
+        assertEquals(2, recovering.attempts);
+        assertEquals(1, recovering.successes);
+    }
+
+    @Test
+    void closedSessionsAreReprocessedAfterSchedulerRestart() {
+        scheduler.updateStatuses(OPEN);
+        scheduler.updateStatuses(CLOSE);
+
+        SessionScheduler restartedScheduler = new SessionScheduler(repository);
+        CountingListener recoveredListener = new CountingListener();
+        restartedScheduler.addListener(recoveredListener);
+        restartedScheduler.updateStatuses(CLOSE.plusMinutes(1));
+
+        assertEquals(1, recoveredListener.count);
         assertEquals(SessionStatus.CLOSED, currentStatus());
     }
 }

@@ -6,11 +6,11 @@ From the repository root, run `mvn test`. The full run also produces a JaCoCo re
 
 ## Coverage snapshot
 
-After `mvn package` on `main` on 19 Dec 2026 (BUILD SUCCESS; 133 tests):
+After `mvn test` on 19 Dec 2026 (BUILD SUCCESS; 135 tests):
 
 - Service package line coverage: **89.7%** (356 / 397 lines).
 - Analysis package line coverage: **96.5%** (250 / 259 lines).
-- Total suite: **133 tests, 0 failures, 0 errors, 0 skipped**.
+- Total suite: **135 tests, 0 failures, 0 errors, 0 skipped**.
 
 The master-data admin integration test also creates, edits, lists, and deletes synthetic module, lecturer, and semester records through the web routes.
 
