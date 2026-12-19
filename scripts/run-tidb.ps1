@@ -49,8 +49,7 @@ try {
     if (-not (Get-Command java -ErrorAction SilentlyContinue)) { throw 'Java was not found. Install Java 17 or newer, then try again.' }
     if (-not (Get-Command mvn -ErrorAction SilentlyContinue)) { throw 'Maven was not found. Install Maven 3.9 or newer, then try again.' }
 
-    $javaVersion = (& java -version 2>&1 | Select-Object -First 1) -join ''
-    Write-Host "Using $javaVersion"
+    Write-Host 'Java runtime detected.' -ForegroundColor Green
 
     if (Test-Path -LiteralPath $settingsPath) {
         $settings = Import-Clixml -LiteralPath $settingsPath
